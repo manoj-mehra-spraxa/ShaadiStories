@@ -18,8 +18,8 @@ This checklist tracks work that is not yet complete in the current repository. P
 
 ## P1 — Fix product and data-flow gaps
 
-- [ ] Require authentication before showing or mutating a user's private invitation dashboard when cloud mode is enabled. Track in [issue #1](https://github.com/manojmehra9014/ShaadiStories/issues/1).
-- [ ] Add explicit loading, empty, success and error states to dashboard, public invitation and RSVP views. Error notices have been added; dedicated loading states remain.
+- [x] Gate cloud dashboard and invitation creation/editing behind sign-in. Track remaining session/ownership integration tests in [issue #1](https://github.com/manojmehra9014/ShaadiStories/issues/1).
+- [ ] Add dedicated loading states to dashboard, public invitation and RSVP views. Error notices and empty states are present.
 - [x] Fix editor Preview mode so the editor panel hides correctly.
 - [ ] Refresh the RSVP list after new submissions and handle failed response loading visibly.
 - [ ] Add a server-backed unique-slug availability check before publishing (friendly database conflict message is implemented).
