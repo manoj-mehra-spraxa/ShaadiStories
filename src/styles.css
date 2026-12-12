@@ -576,3 +576,20 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){
  .invite-preview .invite-chapter,.invite-preview .invite-cover,.invite-preview .invite-cover img,.invite-preview .invite-inner h1,.invite-preview .invite-emblem,.invite-preview .gallery-tiles img,.invite-preview .invite-rsvp{will-change:auto}
 }
+
+
+/* Extended GSAP motion language: event choreography, floating botanicals and tactile controls */
+.invite-preview .event-row{will-change:transform,opacity;transform-origin:center}
+.invite-preview .story-copy{will-change:transform,opacity}
+.invite-preview .date-line,.invite-preview .countdown,.invite-preview .venue-line,.invite-preview .address-line,.invite-preview .invite-map-link{will-change:transform,opacity}
+.invite-preview .floating-petals i{display:inline-block;will-change:transform}
+.invite-preview .invite-inner h1 em{display:inline-block;transform-origin:50% 70%;will-change:transform,opacity}
+.invite-preview .ornament,.invite-preview .invite-bottom-ornament span{display:inline-block;transform-origin:center;will-change:transform,opacity}
+.invite-preview .invite-action,.invite-preview .invite-hashtag,.invite-preview .invite-map-link,.invite-preview .invite-rsvp{transform:translateZ(0);backface-visibility:hidden}
+@media(hover:none){
+ .invite-preview .invite-action,.invite-preview .invite-hashtag,.invite-preview .invite-map-link,.invite-preview .invite-rsvp{transition:transform .2s ease}
+ .invite-preview .invite-action:active,.invite-preview .invite-hashtag:active,.invite-preview .invite-map-link:active,.invite-preview .invite-rsvp:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+ .invite-preview .event-row,.invite-preview .story-copy,.invite-preview .date-line,.invite-preview .countdown,.invite-preview .venue-line,.invite-preview .address-line,.invite-preview .invite-map-link,.invite-preview .floating-petals i,.invite-preview .invite-inner h1 em,.invite-preview .ornament,.invite-preview .invite-bottom-ornament span{will-change:auto}
+}
