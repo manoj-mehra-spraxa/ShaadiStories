@@ -8,6 +8,13 @@ function makeSlug(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
 }
 
+const designPalettes: Record<string, { theme: string; accent: string }> = {
+  royal: { theme: '#f8eee8', accent: '#8c3948' },
+  blush: { theme: '#fff5ef', accent: '#bd796d' },
+  minimal: { theme: '#f5f0e8', accent: '#6e6a58' },
+  marigold: { theme: '#fff9e9', accent: '#a66c20' },
+};
+
 export default function Editor({ initial, onBack, onSaved }: {
   initial: Invitation;
   onBack: () => void;
@@ -113,16 +120,19 @@ export default function Editor({ initial, onBack, onSaved }: {
           </div>)}
         </div>}
         {tab === 'style' && <div className="form-stack">
-          <h2>Make it beautiful</h2><p className="muted">Choose your invitation's colors.</p>
-          <label>Template<select value={i.template} onChange={e => patch({ template: e.target.value })}><option value="royal">Royal heritage</option><option value="blush">Blush garden</option><option value="minimal">Modern minimal</option><option value="marigold">Marigold celebration</option></select></label>
+          <h2>Make it beautiful</h2><p className="muted">Choose a complete visual style. Each design has its own artwork, typography and decorative details.</p>
+          <label>Template<select value={i.template} onChange={e => { const template = e.target.value; patch({ template, ...(designPalettes[template] || {}) }); }}>
+            <option value="royal">The Royal Heirloom · Arch & gold</option><option value="blush">Blush Garden · Botanical florals</option><option value="minimal">Modern Minimal · Editorial lines</option><option value="marigold">Marigold Mehfil · Festive toran</option>
+          </select></label>
           <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
           <label>Cover image URL<input type="url" maxLength={1000} value={i.cover_image} onChange={e => patch({ cover_image: e.target.value })} placeholder="https://..."/></label>
           <label>Background music URL (optional)<input type="url" maxLength={1000} value={i.music_url} onChange={e => patch({ music_url: e.target.value })} placeholder="https://...mp3"/></label>
           <div className="template-swatches">
-            <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
-            <button type="button" onClick={() => patch({ theme: '#fff5ef', accent: '#bd796d' })}><i style={{ background: '#fff5ef' }}/><i style={{ background: '#bd796d' }}/>Blush</button>
-            <button type="button" onClick={() => patch({ theme: '#fff9e9', accent: '#a66c20' })}><i style={{ background: '#fff9e9' }}/><i style={{ background: '#a66c20' }}/>Marigold</button>
+            <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948', template: 'royal' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
+            <button type="button" onClick={() => patch({ theme: '#fff5ef', accent: '#bd796d', template: 'blush' })}><i style={{ background: '#fff5ef' }}/><i style={{ background: '#bd796d' }}/>Blush</button>
+            <button type="button" onClick={() => patch({ theme: '#f5f0e8', accent: '#6e6a58', template: 'minimal' })}><i style={{ background: '#f5f0e8' }}/><i style={{ background: '#6e6a58' }}/>Minimal</button>
+            <button type="button" onClick={() => patch({ theme: '#fff9e9', accent: '#a66c20', template: 'marigold' })}><i style={{ background: '#fff9e9' }}/><i style={{ background: '#a66c20' }}/>Marigold</button>
           </div>
         </div>}
         {msg && <p className="status-note" role="status">{msg}</p>}
