@@ -3,12 +3,12 @@
 ## Included in this build
 - React + TypeScript + Vite app structure
 - Responsive branded landing page and template selection
-- Invitation editor with details, event schedule, theme colors and live invitation preview
+- Invitation editor with details, event schedule, theme colors, validation and a working preview-only mode
 - Local draft persistence for demo use
 - Supabase client integration and SQL schema with Row Level Security
 - Email magic-link authentication UI
 - Public invitation route `/i/:slug`
-- Guest RSVP form and owner RSVP list
+- Guest RSVP form with input validation and owner RSVP list
 - Copy-link sharing and downloadable QR code
 - Netlify and Vercel SPA routing configuration
 
@@ -19,4 +19,4 @@
 - Payments, transactional email, custom domains, automated moderation, and admin/operator role management are future work
 
 ## Build verification
-Dependency installation could not complete in this execution environment (npm install timed out), so a production build has not yet been verified here. Run `npm install && npm run build` locally or in CI before deployment.
+A GitHub Actions workflow is configured to run `npm install` and `npm run build` on pushes to `main` and pull requests. Earlier workflow runs were cancelled while the workflow was being adjusted. The latest run is pending; do not treat the current branch as build-verified until it completes successfully.
