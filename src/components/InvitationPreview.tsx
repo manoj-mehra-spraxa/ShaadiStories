@@ -14,6 +14,7 @@ const dateLabel = (value: string, options: Intl.DateTimeFormatOptions, fallback:
   value ? new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', options) : fallback;
 
 function TopArtwork({ template }: { template: string }) {
+  if (template === 'sacred-union') return <div className="invite-top-art sacred-union-art" aria-hidden="true"><span className="union-sun">✺</span><span className="union-florals">❀　✿　❀</span><span className="union-rule"/></div>;
   if (template === 'blush') return <div className="invite-top-art blush-art" aria-hidden="true">
     <span className="botanical botanical-left">❧</span><span className="botanical botanical-right">❧</span>
     <span className="art-bloom bloom-one">✿</span><span className="art-bloom bloom-two">❀</span><span className="art-bloom bloom-three">✿</span>
@@ -48,7 +49,7 @@ function downloadCalendar(i: Invitation) {
 }
 
 export default function InvitationPreview({ invitation: i, compact = false, onRSVP }: Props) {
-  const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant'].includes(i.template) ? i.template : 'royal';
+  const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant', 'sacred-union'].includes(i.template) ? i.template : 'royal';
   const audioRef = useRef<HTMLAudioElement>(null);
   const previewRef = useRef<HTMLElement>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -176,7 +177,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
     <div className="invite-cover" aria-label="Wedding invitation artwork">
-      <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
+      <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', 'sacred-union': '/images/sacred-union.svg', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
       {!compact && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
     </div>
     <div className="invite-inner">
