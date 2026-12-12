@@ -1,6 +1,7 @@
 import type { Invitation } from '../types';
 import type { CSSProperties } from 'react';
 import { useLayoutEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -104,12 +105,6 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       });
       const gallery = root.querySelectorAll('.gallery-tiles img');
       if (gallery.length) gsap.from(gallery, { y: 85, rotate: (index) => index === 1 ? 0 : index === 0 ? -7 : 7, scale: .86, opacity: 0, stagger: .16, duration: 1, ease: 'back.out(1.35)', scrollTrigger: { trigger: '.memory-gallery', start: 'top 78%' } });
-      const eventRows = root.querySelectorAll('.event-row');
-      if (eventRows.length) gsap.from(eventRows, {
-        x: (index) => index % 2 === 0 ? -55 : 55, opacity: 0, clipPath: 'inset(0 0 0 0)',
-        stagger: .18, duration: .9, ease: 'power3.out',
-        scrollTrigger: { trigger: '.event-list', start: 'top 82%' }
-      });
       const dateAndVenue = root.querySelectorAll('.date-line, .invite-countdown, .venue-line, .address-line, .invite-map-link');
       if (dateAndVenue.length) gsap.from(dateAndVenue, {
         y: 24, opacity: 0, stagger: .1, duration: .75, ease: 'power2.out',
@@ -220,10 +215,36 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       {i.wedding_date && <Countdown date={i.wedding_date}/>}
       <div className="venue-card invite-chapter"><span className="venue-kicker">THE CELEBRATION</span><p className="venue-line">{i.venue}</p><p className="address-line">{i.address}</p>
       {hasLocation && <a className="invite-map-link" href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={14}/> View venue on map</a>}</div>
-      <div className="event-list invite-chapter">{i.events.map(e => <div className="event-row" key={e.id}>
-        <div><strong>{e.title}</strong><span>{dateLabel(e.date, { day: 'numeric', month: 'short' }, 'Date to be announced')} · {e.time}</span></div>
-        <div className="event-place">{e.venue}</div>
-      </div>)}</div>
+      <motion.section
+        className="celebrations-section invite-chapter"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.18 }}
+        variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.65, staggerChildren: 0.14, ease: [0.22, 1, 0.36, 1] } } }}
+      >
+        <motion.div className="celebrations-heading" variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>
+          <span>join us for</span>
+          <h2>The Celebrations</h2>
+          <i aria-hidden="true">✦　────────　✦</i>
+        </motion.div>
+        <div className="event-list">
+          {i.events.map((e, index) => <motion.article
+            className="event-row"
+            key={e.id}
+            variants={{ hidden: { opacity: 0, y: 30, scale: 0.97 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] } } }}
+            whileHover={{ y: -5, transition: { duration: 0.22 } }}
+            whileTap={{ scale: 0.985 }}
+          >
+            <span className="event-number">{String(index + 1).padStart(2, '0')}</span>
+            <div className="event-details">
+              <strong>{e.title}</strong>
+              <span className="event-date">{dateLabel(e.date, { weekday: 'short', day: 'numeric', month: 'long' }, 'Date to be announced')} <i>·</i> {e.time}</span>
+              <span className="event-place"><MapPin size={13}/>{e.venue}</span>
+            </div>
+            <span className="event-sparkle" aria-hidden="true">✧</span>
+          </motion.article>)}
+        </div>
+      </motion.section>
       <div className="story-copy invite-chapter">{i.story}</div>
       <section className="memory-gallery invite-chapter"><p className="gallery-script">moments we keep</p><h2>Our Gallery</h2><div className="gallery-tiles"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80" alt="Wedding memory"/><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Wedding flowers"/><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=500&q=80" alt="Wedding celebration"/></div><span className="gallery-count">A FEW MOMENTS TO REMEMBER</span></section>
       {i.hashtag && <button className="invite-hashtag" onClick={copyHashtag} title="Copy wedding hashtag"><span>{i.hashtag}</span>{copied ? <Check size={14}/> : <Copy size={14}/>}</button>}
