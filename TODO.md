@@ -31,9 +31,9 @@ This checklist tracks work that is not yet complete in the current repository. P
 
 ## P1 — Security and privacy
 
-- [ ] Add server-side rate limiting and CAPTCHA or equivalent abuse controls for public RSVP submissions. Track in [issue #2](https://github.com/manojmehra9014/ShaadiStories/issues/2).
-- [x] Add client-side length, required-field, URL and RSVP input validation.\n- [ ] Add server-side validation and sanitization for all public inputs.
-- [ ] Add RSVP spam monitoring and an owner action to remove inappropriate responses.
+- [x] Add a server-side RSVP Edge Function with validation and per-IP/per-invitation rate limiting (5 attempts per 10 minutes). Apply migration and deploy function before production. Track rollout verification in [issue #2](https://github.com/manojmehra9014/ShaadiStories/issues/2).
+- [x] Add client-side length, required-field, URL and RSVP input validation.\n- [x] Validate RSVP name, attendance, guest count and message in the server-side Edge Function.
+- [x] Add an owner dashboard action to remove inappropriate RSVP responses.\n- [ ] Add RSVP spam monitoring and alerting.
 - [ ] Review the public storage bucket decision; document which assets are public and avoid uploading private guest data.
 - [ ] Add image MIME/type/size validation and safe upload paths before enabling user uploads.
 - [ ] Add privacy policy, terms of service and a clear data-retention/deletion process.
