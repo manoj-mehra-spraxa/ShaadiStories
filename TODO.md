@@ -5,7 +5,7 @@ This checklist tracks work that is not yet complete in the current repository. P
 ## P0 — Verify the current foundation
 
 - [ ] Install dependencies and run `npm run build`; fix all TypeScript and Vite build errors.
-- [ ] Add a repeatable CI workflow that installs dependencies and runs the production build on every pull request.
+- [x] Add a GitHub Actions workflow that installs dependencies and runs the production build on pushes and pull requests.
 - [ ] Create a Supabase project for a test environment and apply `supabase/schema.sql`.
 - [ ] Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and Auth redirect URLs in local and hosting environments.
 - [ ] Verify email magic-link sign-in, session restoration and sign-out on mobile Safari and desktop browsers.
@@ -18,21 +18,21 @@ This checklist tracks work that is not yet complete in the current repository. P
 
 ## P1 — Fix product and data-flow gaps
 
-- [ ] Require authentication before showing or mutating a user's private invitation dashboard when cloud mode is enabled.
-- [ ] Add explicit loading, empty, success and error states to dashboard, public invitation and RSVP views.
-- [ ] Make the editor Preview action switch cleanly between editor and preview on desktop and mobile.
+- [ ] Require authentication before showing or mutating a user's private invitation dashboard when cloud mode is enabled. Track in [issue #1](https://github.com/manojmehra9014/ShaadiStories/issues/1).
+- [ ] Add explicit loading, empty, success and error states to dashboard, public invitation and RSVP views. Error notices have been added; dedicated loading states remain.
+- [x] Fix editor Preview mode so the editor panel hides correctly.
 - [ ] Refresh the RSVP list after new submissions and handle failed response loading visibly.
-- [ ] Add a unique-slug availability check and a friendly conflict message before publishing.
+- [ ] Add a server-backed unique-slug availability check before publishing (friendly database conflict message is implemented).
 - [ ] Ensure invitation and RSVP IDs use the database-generated UUID strategy consistently in cloud mode.
 - [ ] Review the `owner_id` default and insert/upsert behavior against the RLS policies; add integration coverage.
 - [ ] Decide and document whether local demo drafts can be migrated into a signed-in Supabase account.
-- [ ] Add a not-found/loading state for public invitation lookup failures and unavailable network responses.
+- [x] Show a clear notice when public invitation lookup fails or the network is unavailable.
 - [ ] Add accessible labels, keyboard focus states, dialog focus management and reduced-motion checks.
 
 ## P1 — Security and privacy
 
-- [ ] Add server-side rate limiting and CAPTCHA or equivalent abuse controls for public RSVP submissions.
-- [ ] Add input validation and sanitization rules for names, messages, slugs, event data and URLs.
+- [ ] Add server-side rate limiting and CAPTCHA or equivalent abuse controls for public RSVP submissions. Track in [issue #2](https://github.com/manojmehra9014/ShaadiStories/issues/2).
+- [x] Add client-side length, required-field, URL and RSVP input validation.\n- [ ] Add server-side validation and sanitization for all public inputs.
 - [ ] Add RSVP spam monitoring and an owner action to remove inappropriate responses.
 - [ ] Review the public storage bucket decision; document which assets are public and avoid uploading private guest data.
 - [ ] Add image MIME/type/size validation and safe upload paths before enabling user uploads.
