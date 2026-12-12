@@ -600,3 +600,27 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
    states only to the full-size interactive preview. */
 .invite-preview .invite-chapter{opacity:1;transform:none;filter:none}
 .invite-preview .memory-gallery .gallery-tiles img{opacity:1;transform:none}
+
+
+/* Reliability override: never hide the template catalogue if scroll timelines
+   are unsupported, interrupted, or restored at a hash anchor on mobile Safari. */
+#templates,.templates-section,#templates .template-grid,#templates .template-card,#templates .template-image,#templates .template-meta{
+  visibility:visible!important;
+}
+#templates .template-card{
+  opacity:1!important;
+  transform:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+#templates .template-image img{
+  opacity:1!important;
+  visibility:visible!important;
+  display:block;
+}
+@media(max-width:680px){
+  #templates{scroll-margin-top:76px;min-height:60vh}
+  #templates .template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  #templates .template-card{min-width:0}
+  #templates .template-image{min-height:180px}
+}
