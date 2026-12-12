@@ -49,12 +49,13 @@ This checklist tracks work that is not yet complete in the current repository. P
 - [ ] Add language/localization support, including Hindi and regional wedding copy.
 - [ ] Add guest RSVP export (CSV) and summary counts by attendance.
 - [ ] Add invitation preview metadata and social share image/title/description for messaging apps.
-- [ ] Add a countdown component and calendar event download.
+- [x] Add a live wedding countdown to invitation previews and public pages.
+- [ ] Add timezone-aware countdown handling and a calendar event download.
 
 ## P2 — Reliability and quality
 
 - [ ] Add unit tests for data helpers, slug generation and invitation model behavior.
-- [ ] Add component tests for editor fields, preview rendering and RSVP validation.
+- [ ] Add component tests for editor fields, preview rendering, countdown boundaries and RSVP validation.
 - [ ] Add end-to-end tests for create → publish → guest RSVP → owner review.
 - [ ] Test responsive layouts on common iPhone and Android viewport sizes.
 - [ ] Add error monitoring and structured client-side diagnostics without collecting unnecessary personal data.
