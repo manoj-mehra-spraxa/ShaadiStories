@@ -17,6 +17,7 @@ const designPalettes: Record<string, { theme: string; accent: string }> = {
   sacred: { theme: '#f8eee4', accent: '#963f36' },
   garden: { theme: '#f3f2e8', accent: '#687653' },
   elephant: { theme: '#f8e9e4', accent: '#a64f55' },
+  'sacred-union': { theme: '#fffaf2', accent: '#8e2638' },
 };
 
 export default function Editor({ initial, onBack, onSaved }: {
@@ -126,7 +127,7 @@ export default function Editor({ initial, onBack, onSaved }: {
         {tab === 'style' && <div className="form-stack">
           <h2>Make it beautiful</h2><p className="muted">Choose a complete visual style. Each design has its own artwork, typography and decorative details.</p>
           <label>Template<select value={i.template} onChange={e => { const template = e.target.value; patch({ template, ...(designPalettes[template] || {}) }); }}>
-            <option value="royal">The Royal Heirloom · Arch & gold</option><option value="blush">Blush Garden · Botanical florals</option><option value="minimal">Modern Minimal · Editorial lines</option><option value="marigold">Marigold Mehfil · Festive toran</option><option value="palace">The Palace Procession · Palace garden</option><option value="sacred">Sacred Vows · Temple heritage</option><option value="garden">Secret Garden · Botanical</option><option value="elephant">Royal Baraat · Procession</option>
+            <option value="royal">The Royal Heirloom · Arch & gold</option><option value="blush">Blush Garden · Botanical florals</option><option value="minimal">Modern Minimal · Editorial lines</option><option value="marigold">Marigold Mehfil · Festive toran</option><option value="palace">The Palace Procession · Palace garden</option><option value="sacred">Sacred Vows · Temple heritage</option><option value="garden">Secret Garden · Botanical</option><option value="elephant">Royal Baraat · Procession</option><option value="sacred-union">Sacred Union · Divine blue & crimson</option>
           </select></label>
           <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
