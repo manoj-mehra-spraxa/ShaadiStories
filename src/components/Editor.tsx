@@ -1,2 +1,137 @@
-import { useState } from 'react'; import { Plus, Trash2, Save, Eye, Globe, Copy, ArrowLeft } from 'lucide-react'; import type { EventItem, Invitation } from '../types'; import InvitationPreview from './InvitationPreview'; import { uid, saveInvitation } from '../lib/data';
-export default function Editor({initial,onBack,onSaved}:{initial:Invitation;onBack:()=>void;onSaved:(i:Invitation)=>void}){const [i,setI]=useState(initial);const [tab,setTab]=useState<'details'|'events'|'style'>('details');const [preview,setPreview]=useState(false);const [saving,setSaving]=useState(false);const [msg,setMsg]=useState('');const patch=(p:Partial<Invitation>)=>setI(v=>({...v,...p}));const patchEvent=(id:string,p:Partial<EventItem>)=>patch({events:i.events.map(e=>e.id===id?{...e,...p}:e)});async function save(publish=false){setSaving(true);setMsg('');try{const next={...i,published:publish||i.published,slug:(i.slug||`${i.couple_one}-weds-${i.couple_two}`).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};await saveInvitation(next);setI(next);onSaved(next);setMsg(publish?'Your invitation is published!':'Draft saved successfully.')}catch(e){setMsg(e instanceof Error?e.message:'Unable to save. Check your Supabase setup.')}finally{setSaving(false)}}return <div className="editor-shell"><header className="editor-header"><button className="icon-btn" onClick={onBack}><ArrowLeft size={18}/></button><div><b>Invitation editor</b><small>Changes are saved to your draft</small></div><div className="editor-actions"><button className="secondary-btn" onClick={()=>setPreview(!preview)}><Eye size={16}/>{preview?'Edit':'Preview'}</button><button className="primary-btn" disabled={saving} onClick={()=>save(false)}><Save size={16}/>Save draft</button><button className="publish-btn" disabled={saving} onClick={()=>save(true)}><Globe size={16}/>Publish</button></div></header><div className="editor-body"><section className="editor-panel"><div className="editor-tabs"><button className={tab==='details'?'active':''} onClick={()=>setTab('details')}>Details</button><button className={tab==='events'?'active':''} onClick={()=>setTab('events')}>Events</button><button className={tab==='style'?'active':''} onClick={()=>setTab('style')}>Style</button></div>{tab==='details'&&<div className="form-stack"><h2>Your celebration</h2><p className="muted">Make this invitation yours.</p><label>Partner one<input value={i.couple_one} onChange={e=>patch({couple_one:e.target.value})}/></label><label>Partner two<input value={i.couple_two} onChange={e=>patch({couple_two:e.target.value})}/></label><label>Family line<input value={i.family_line} onChange={e=>patch({family_line:e.target.value})}/></label><label>Welcome message<textarea rows={2} value={i.intro} onChange={e=>patch({intro:e.target.value})}/></label><label>Wedding date<input type="date" value={i.wedding_date||''} onChange={e=>patch({wedding_date:e.target.value})}/></label><label>Main venue<input value={i.venue} onChange={e=>patch({venue:e.target.value})}/></label><label>Address / city<input value={i.address} onChange={e=>patch({address:e.target.value})}/></label><label>Our story<textarea rows={3} value={i.story} onChange={e=>patch({story:e.target.value})}/></label><label>Wedding hashtag<input value={i.hashtag} onChange={e=>patch({hashtag:e.target.value})}/></label><label>Public invitation slug<input value={i.slug} onChange={e=>patch({slug:e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,'-')})}/></label></div>}{tab==='events'&&<div className="form-stack"><div className="section-heading"><div><h2>Wedding events</h2><p className="muted">Add every celebration to your invitation.</p></div><button className="small-add" onClick={()=>patch({events:[...i.events,{id:uid(),title:'New event',date:i.wedding_date,time:'6:00 PM',venue:'',address:''}]})}><Plus size={15}/> Add</button></div>{i.events.map((e,n)=><div className="event-edit" key={e.id}><div className="event-edit-head"><b>Event {n+1}</b><button className="icon-btn danger" onClick={()=>patch({events:i.events.filter(x=>x.id!==e.id)})}><Trash2 size={15}/></button></div><label>Event name<input value={e.title} onChange={x=>patchEvent(e.id,{title:x.target.value})}/></label><label>Date<input type="date" value={e.date} onChange={x=>patchEvent(e.id,{date:x.target.value})}/></label><label>Time<input value={e.time} onChange={x=>patchEvent(e.id,{time:x.target.value})}/></label><label>Venue<input value={e.venue} onChange={x=>patchEvent(e.id,{venue:x.target.value})}/></label><label>Address<input value={e.address} onChange={x=>patchEvent(e.id,{address:x.target.value})}/></label></div>)}</div>}{tab==='style'&&<div className="form-stack"><h2>Make it beautiful</h2><p className="muted">Choose your invitation's colors.</p><label>Template<select value={i.template} onChange={e=>patch({template:e.target.value})}><option value="royal">Royal heritage</option><option value="blush">Blush garden</option><option value="minimal">Modern minimal</option><option value="marigold">Marigold celebration</option></select></label><label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e=>patch({theme:e.target.value})}/><span>{i.theme}</span></div></label><label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e=>patch({accent:e.target.value})}/><span>{i.accent}</span></div></label><label>Cover image URL<input value={i.cover_image} onChange={e=>patch({cover_image:e.target.value})} placeholder="https://..."/></label><label>Background music URL (optional)<input value={i.music_url} onChange={e=>patch({music_url:e.target.value})} placeholder="https://...mp3"/></label><div className="template-swatches"><button onClick={()=>patch({theme:'#f8eee8',accent:'#8c3948'})}><i style={{background:'#f8eee8'}}/><i style={{background:'#8c3948'}}/>Royal rose</button><button onClick={()=>patch({theme:'#fff5ef',accent:'#bd796d'})}><i style={{background:'#fff5ef'}}/><i style={{background:'#bd796d'}}/>Blush</button><button onClick={()=>patch({theme:'#fff9e9',accent:'#a66c20'})}><i style={{background:'#fff9e9'}}/><i style={{background:'#a66c20'}}/>Marigold</button></div></div>}{msg&&<p className="status-note">{msg}</p>}</section><section className={`preview-stage ${preview?'preview-only':''}`}><div className="preview-toolbar"><span><Eye size={15}/> Live preview</span><span>Mobile invitation</span></div><div className="phone-frame"><InvitationPreview invitation={i}/></div></section></div></div>}
+import { useState } from 'react';
+import { Plus, Trash2, Save, Eye, Globe, ArrowLeft } from 'lucide-react';
+import type { EventItem, Invitation } from '../types';
+import InvitationPreview from './InvitationPreview';
+import { uid, saveInvitation } from '../lib/data';
+
+function makeSlug(value: string) {
+  return value.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
+}
+
+export default function Editor({ initial, onBack, onSaved }: {
+  initial: Invitation;
+  onBack: () => void;
+  onSaved: (invitation: Invitation) => void;
+}) {
+  const [i, setI] = useState(initial);
+  const [tab, setTab] = useState<'details' | 'events' | 'style'>('details');
+  const [preview, setPreview] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState('');
+  const patch = (p: Partial<Invitation>) => setI(v => ({ ...v, ...p }));
+  const patchEvent = (id: string, p: Partial<EventItem>) =>
+    setI(v => ({ ...v, events: v.events.map(event => event.id === id ? { ...event, ...p } : event) }));
+
+  async function save(publish = false) {
+    const first = i.couple_one.trim();
+    const second = i.couple_two.trim();
+    if (!first || !second) {
+      setMsg('Please enter both partners’ names before saving.');
+      setTab('details');
+      return;
+    }
+    if (publish && !i.wedding_date) {
+      setMsg('Add your wedding date before publishing.');
+      setTab('details');
+      return;
+    }
+    if (i.events.some(event => !event.title.trim())) {
+      setMsg('Every event needs a name. Update or remove the empty event.');
+      setTab('events');
+      return;
+    }
+    const typedSlug = makeSlug(i.slug);
+    const generatedSlug = makeSlug(`${first}-weds-${second}`);
+    const slug = typedSlug || `${generatedSlug || 'our-celebration'}-${uid().slice(0, 6)}`;
+    setSaving(true);
+    setMsg('');
+    try {
+      const next: Invitation = {
+        ...i,
+        couple_one: first,
+        couple_two: second,
+        slug,
+        events: i.events.map(event => ({ ...event, title: event.title.trim() })),
+        published: publish || i.published,
+      };
+      await saveInvitation(next);
+      setI(next);
+      onSaved(next);
+      setMsg(publish ? 'Your invitation is published!' : 'Draft saved successfully.');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unable to save your invitation.';
+      setMsg(/duplicate key|unique constraint|slug/i.test(message)
+        ? 'This invitation link is already taken. Change the slug and try again.'
+        : message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return <div className="editor-shell">
+    <header className="editor-header">
+      <button className="icon-btn" onClick={onBack} aria-label="Back to invitations"><ArrowLeft size={18}/></button>
+      <div><b>Invitation editor</b><small>Save your changes as you go</small></div>
+      <div className="editor-actions">
+        <button className="secondary-btn" onClick={() => setPreview(v => !v)} aria-pressed={preview}><Eye size={16}/>{preview ? 'Edit' : 'Preview'}</button>
+        <button className="primary-btn" disabled={saving} onClick={() => void save(false)}><Save size={16}/>{saving ? 'Saving…' : 'Save draft'}</button>
+        <button className="publish-btn" disabled={saving} onClick={() => void save(true)}><Globe size={16}/>{saving ? 'Saving…' : 'Publish'}</button>
+      </div>
+    </header>
+    <div className={`editor-body ${preview ? 'preview-mode' : ''}`}>
+      <section className="editor-panel">
+        <div className="editor-tabs">
+          <button className={tab === 'details' ? 'active' : ''} onClick={() => setTab('details')}>Details</button>
+          <button className={tab === 'events' ? 'active' : ''} onClick={() => setTab('events')}>Events</button>
+          <button className={tab === 'style' ? 'active' : ''} onClick={() => setTab('style')}>Style</button>
+        </div>
+        {tab === 'details' && <div className="form-stack">
+          <h2>Your celebration</h2><p className="muted">Make this invitation yours.</p>
+          <label>Partner one<input required maxLength={80} value={i.couple_one} onChange={e => patch({ couple_one: e.target.value })}/></label>
+          <label>Partner two<input required maxLength={80} value={i.couple_two} onChange={e => patch({ couple_two: e.target.value })}/></label>
+          <label>Family line<input maxLength={180} value={i.family_line} onChange={e => patch({ family_line: e.target.value })}/></label>
+          <label>Welcome message<textarea rows={2} maxLength={500} value={i.intro} onChange={e => patch({ intro: e.target.value })}/></label>
+          <label>Wedding date<input type="date" value={i.wedding_date || ''} onChange={e => patch({ wedding_date: e.target.value })}/></label>
+          <label>Main venue<input maxLength={160} value={i.venue} onChange={e => patch({ venue: e.target.value })}/></label>
+          <label>Address / city<input maxLength={240} value={i.address} onChange={e => patch({ address: e.target.value })}/></label>
+          <label>Our story<textarea rows={3} maxLength={1200} value={i.story} onChange={e => patch({ story: e.target.value })}/></label>
+          <label>Wedding hashtag<input maxLength={80} value={i.hashtag} onChange={e => patch({ hashtag: e.target.value })}/></label>
+          <label>Public invitation slug<input maxLength={90} value={i.slug} onChange={e => patch({ slug: makeSlug(e.target.value) })} placeholder="partner-one-weds-partner-two"/></label>
+          <small className="muted">Your public link will use this slug. Leave it blank to generate a unique one.</small>
+        </div>}
+        {tab === 'events' && <div className="form-stack">
+          <div className="section-heading"><div><h2>Wedding events</h2><p className="muted">Add every celebration to your invitation.</p></div>
+            <button className="small-add" onClick={() => patch({ events: [...i.events, { id: uid(), title: '', date: i.wedding_date, time: '6:00 PM', venue: '', address: '' }] })}><Plus size={15}/> Add</button>
+          </div>
+          {i.events.map((event, index) => <div className="event-edit" key={event.id}>
+            <div className="event-edit-head"><b>Event {index + 1}</b><button className="icon-btn danger" aria-label={`Remove event ${index + 1}`} onClick={() => patch({ events: i.events.filter(x => x.id !== event.id) })}><Trash2 size={15}/></button></div>
+            <label>Event name<input required maxLength={100} value={event.title} onChange={e => patchEvent(event.id, { title: e.target.value })}/></label>
+            <label>Date<input type="date" value={event.date || ''} onChange={e => patchEvent(event.id, { date: e.target.value })}/></label>
+            <label>Time<input maxLength={50} value={event.time} onChange={e => patchEvent(event.id, { time: e.target.value })}/></label>
+            <label>Venue<input maxLength={160} value={event.venue} onChange={e => patchEvent(event.id, { venue: e.target.value })}/></label>
+            <label>Address<input maxLength={240} value={event.address} onChange={e => patchEvent(event.id, { address: e.target.value })}/></label>
+          </div>)}
+        </div>}
+        {tab === 'style' && <div className="form-stack">
+          <h2>Make it beautiful</h2><p className="muted">Choose your invitation's colors.</p>
+          <label>Template<select value={i.template} onChange={e => patch({ template: e.target.value })}><option value="royal">Royal heritage</option><option value="blush">Blush garden</option><option value="minimal">Modern minimal</option><option value="marigold">Marigold celebration</option></select></label>
+          <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
+          <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
+          <label>Cover image URL<input type="url" maxLength={1000} value={i.cover_image} onChange={e => patch({ cover_image: e.target.value })} placeholder="https://..."/></label>
+          <label>Background music URL (optional)<input type="url" maxLength={1000} value={i.music_url} onChange={e => patch({ music_url: e.target.value })} placeholder="https://...mp3"/></label>
+          <div className="template-swatches">
+            <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
+            <button type="button" onClick={() => patch({ theme: '#fff5ef', accent: '#bd796d' })}><i style={{ background: '#fff5ef' }}/><i style={{ background: '#bd796d' }}/>Blush</button>
+            <button type="button" onClick={() => patch({ theme: '#fff9e9', accent: '#a66c20' })}><i style={{ background: '#fff9e9' }}/><i style={{ background: '#a66c20' }}/>Marigold</button>
+          </div>
+        </div>}
+        {msg && <p className="status-note" role="status">{msg}</p>}
+      </section>
+      <section className="preview-stage">
+        <div className="preview-toolbar"><span><Eye size={15}/> Live preview</span><span>Mobile invitation</span></div>
+        <div className="phone-frame"><InvitationPreview invitation={i}/></div>
+      </section>
+    </div>
+  </div>;
+}
