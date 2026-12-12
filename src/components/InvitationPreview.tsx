@@ -127,19 +127,20 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
           action.removeEventListener('blur', settle);
         });
       });
-      const cover = root.querySelector('.invite-cover');
-      if (cover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const move = (event: PointerEvent) => {
-          if (event.pointerType === 'touch') return;
-          const rect = cover.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - .5;
-          const y = (event.clientY - rect.top) / rect.height - .5;
-          gsap.to(cover, { rotateY: x * 4, rotateX: -y * 3, transformPerspective: 900, transformOrigin: 'center center', duration: .65, ease: 'power2.out', overwrite: true });
+      const coverTilt = root.querySelector('.invite-cover') as HTMLElement | null;
+      if (coverTilt && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const move = (event: Event) => {
+          const pointer = event as PointerEvent;
+          if (pointer.pointerType === 'touch') return;
+          const rect = coverTilt.getBoundingClientRect();
+          const x = (pointer.clientX - rect.left) / rect.width - .5;
+          const y = (pointer.clientY - rect.top) / rect.height - .5;
+          gsap.to(coverTilt, { rotateY: x * 4, rotateX: -y * 3, transformPerspective: 900, transformOrigin: 'center center', duration: .65, ease: 'power2.out', overwrite: true });
         };
-        const reset = () => gsap.to(cover, { rotateX: 0, rotateY: 0, duration: .9, ease: 'elastic.out(1,.55)', overwrite: true });
-        cover.addEventListener('pointermove', move);
-        cover.addEventListener('pointerleave', reset);
-        ctx.add(() => { cover.removeEventListener('pointermove', move); cover.removeEventListener('pointerleave', reset); });
+        const reset = () => gsap.to(coverTilt, { rotateX: 0, rotateY: 0, duration: .9, ease: 'elastic.out(1,.55)', overwrite: true });
+        coverTilt.addEventListener('pointermove', move);
+        coverTilt.addEventListener('pointerleave', reset);
+        ctx.add(() => { coverTilt.removeEventListener('pointermove', move); coverTilt.removeEventListener('pointerleave', reset); });
       }
       const titleAccent = root.querySelector('.invite-inner h1 em');
       if (titleAccent) gsap.from(titleAccent, {
