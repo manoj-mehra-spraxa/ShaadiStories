@@ -84,6 +84,53 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       });
       const gallery = root.querySelectorAll('.gallery-tiles img');
       if (gallery.length) gsap.from(gallery, { y: 85, rotate: (index) => index === 1 ? 0 : index === 0 ? -7 : 7, scale: .86, opacity: 0, stagger: .16, duration: 1, ease: 'back.out(1.35)', scrollTrigger: { trigger: '.memory-gallery', start: 'top 78%' } });
+      const eventRows = root.querySelectorAll('.event-row');
+      if (eventRows.length) gsap.from(eventRows, {
+        x: (index) => index % 2 === 0 ? -55 : 55, opacity: 0, clipPath: 'inset(0 0 0 0)',
+        stagger: .18, duration: .9, ease: 'power3.out',
+        scrollTrigger: { trigger: '.event-list', start: 'top 82%' }
+      });
+      const story = root.querySelector('.story-copy');
+      if (story) gsap.from(story, {
+        y: 35, opacity: 0, letterSpacing: '2px', duration: 1.1, ease: 'power3.out',
+        scrollTrigger: { trigger: story, start: 'top 84%' }
+      });
+      const dateAndVenue = root.querySelectorAll('.date-line, .countdown, .venue-line, .address-line, .invite-map-link');
+      if (dateAndVenue.length) gsap.from(dateAndVenue, {
+        y: 24, opacity: 0, stagger: .1, duration: .75, ease: 'power2.out',
+        scrollTrigger: { trigger: '.date-line', start: 'top 83%' }
+      });
+      const ornaments = root.querySelectorAll('.ornament, .invite-bottom-ornament span');
+      ornaments.forEach((ornament, index) => {
+        gsap.from(ornament, {
+          scale: .3, rotation: index % 2 ? 45 : -45, opacity: 0, duration: .8, ease: 'back.out(2)',
+          scrollTrigger: { trigger: ornament, start: 'top 92%' }
+        });
+      });
+      const floatingPetals = root.querySelectorAll('.floating-petals i');
+      floatingPetals.forEach((petal, index) => {
+        gsap.to(petal, { y: index % 2 ? -17 : 14, x: index % 2 ? 8 : -7, rotation: index % 2 ? 18 : -14, duration: 2.8 + index * .35, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: index * .16 });
+      });
+      const actions = root.querySelectorAll('.invite-action, .invite-hashtag, .invite-map-link, .invite-rsvp');
+      actions.forEach((action) => {
+        const lift = () => gsap.to(action, { y: -4, scale: 1.025, duration: .25, ease: 'power2.out', overwrite: true });
+        const settle = () => gsap.to(action, { y: 0, scale: 1, duration: .35, ease: 'elastic.out(1,.55)', overwrite: true });
+        action.addEventListener('pointerenter', lift);
+        action.addEventListener('pointerleave', settle);
+        action.addEventListener('focus', lift);
+        action.addEventListener('blur', settle);
+        ctx.add(() => {
+          action.removeEventListener('pointerenter', lift);
+          action.removeEventListener('pointerleave', settle);
+          action.removeEventListener('focus', lift);
+          action.removeEventListener('blur', settle);
+        });
+      });
+      const titleAccent = root.querySelector('.invite-inner h1 em');
+      if (titleAccent) gsap.from(titleAccent, {
+        scale: 0, rotation: -35, opacity: 0, duration: .65, ease: 'back.out(2)',
+        delay: .85
+      });
       const thankYou = root.querySelector('.invite-thankyou h2');
       if (thankYou) gsap.from(thankYou, { y: 45, letterSpacing: '18px', opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: thankYou, start: 'top 85%' } });
       const rsvp = root.querySelector('.invite-rsvp');
