@@ -9,6 +9,8 @@ create table if not exists public.rsvp_rate_limits (
 );
 alter table public.rsvp_rate_limits enable row level security;
 revoke all on public.rsvp_rate_limits from anon, authenticated, public;
+grant all on public.rsvp_rate_limits to service_role;
+grant select, insert on public.rsvps to service_role;
 
 create or replace function public.consume_rsvp_rate_limit(
   p_ip_hash text,
@@ -64,5 +66,5 @@ create policy "Owners can delete RSVP responses" on public.rsvps
 for delete to authenticated
 using (exists (
   select 1 from public.invitations i
-  where i.id = invitation_id and i.owner_id = auth.uid()
+  where i.id = public.rsvps.invitation_id and i.owner_id = auth.uid()
 ));
