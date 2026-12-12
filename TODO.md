@@ -1,0 +1,88 @@
+# ShaadiStories — TODO and Roadmap
+
+This checklist tracks work that is not yet complete in the current repository. Priorities are suggested engineering order, not delivery commitments.
+
+## P0 — Verify the current foundation
+
+- [ ] Install dependencies and run `npm run build`; fix all TypeScript and Vite build errors.
+- [ ] Add a repeatable CI workflow that installs dependencies and runs the production build on every pull request.
+- [ ] Create a Supabase project for a test environment and apply `supabase/schema.sql`.
+- [ ] Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and Auth redirect URLs in local and hosting environments.
+- [ ] Verify email magic-link sign-in, session restoration and sign-out on mobile Safari and desktop browsers.
+- [ ] Verify create, edit, save, publish, reload and delete flows using real Supabase persistence.
+- [ ] Verify a public `/i/:slug` page loads in a fresh/incognito browser and only published invitations are visible.
+- [ ] Verify guest RSVP submission and owner-only RSVP reading with separate guest and owner accounts.
+- [ ] Review and test every RLS policy using anonymous and authenticated test sessions.
+- [ ] Confirm invitation ownership is assigned to the authenticated user and that one user cannot read, update or delete another user's records.
+- [ ] Test duplicate slugs, missing fields, invalid dates, long text and network/API failures.
+
+## P1 — Fix product and data-flow gaps
+
+- [ ] Require authentication before showing or mutating a user's private invitation dashboard when cloud mode is enabled.
+- [ ] Add explicit loading, empty, success and error states to dashboard, public invitation and RSVP views.
+- [ ] Make the editor Preview action switch cleanly between editor and preview on desktop and mobile.
+- [ ] Refresh the RSVP list after new submissions and handle failed response loading visibly.
+- [ ] Add a unique-slug availability check and a friendly conflict message before publishing.
+- [ ] Ensure invitation and RSVP IDs use the database-generated UUID strategy consistently in cloud mode.
+- [ ] Review the `owner_id` default and insert/upsert behavior against the RLS policies; add integration coverage.
+- [ ] Decide and document whether local demo drafts can be migrated into a signed-in Supabase account.
+- [ ] Add a not-found/loading state for public invitation lookup failures and unavailable network responses.
+- [ ] Add accessible labels, keyboard focus states, dialog focus management and reduced-motion checks.
+
+## P1 — Security and privacy
+
+- [ ] Add server-side rate limiting and CAPTCHA or equivalent abuse controls for public RSVP submissions.
+- [ ] Add input validation and sanitization rules for names, messages, slugs, event data and URLs.
+- [ ] Add RSVP spam monitoring and an owner action to remove inappropriate responses.
+- [ ] Review the public storage bucket decision; document which assets are public and avoid uploading private guest data.
+- [ ] Add image MIME/type/size validation and safe upload paths before enabling user uploads.
+- [ ] Add privacy policy, terms of service and a clear data-retention/deletion process.
+- [ ] Ensure no Supabase service-role key or other secret is bundled into client assets.
+
+## P2 — Core invitation experience
+
+- [ ] Implement real image upload, preview, crop and replacement using Supabase Storage.
+- [ ] Render the selected cover image in the invitation preview and public page.
+- [ ] Implement optional music playback with user-controlled play/pause and sensible mobile behavior.
+- [ ] Add richer invitation sections such as photo gallery, family details, map/directions link and dress code.
+- [ ] Add more editable templates and ensure template changes preserve invitation content.
+- [ ] Add language/localization support, including Hindi and regional wedding copy.
+- [ ] Add guest RSVP export (CSV) and summary counts by attendance.
+- [ ] Add invitation preview metadata and social share image/title/description for messaging apps.
+- [ ] Add a countdown component and calendar event download.
+
+## P2 — Reliability and quality
+
+- [ ] Add unit tests for data helpers, slug generation and invitation model behavior.
+- [ ] Add component tests for editor fields, preview rendering and RSVP validation.
+- [ ] Add end-to-end tests for create → publish → guest RSVP → owner review.
+- [ ] Test responsive layouts on common iPhone and Android viewport sizes.
+- [ ] Add error monitoring and structured client-side diagnostics without collecting unnecessary personal data.
+- [ ] Add database backup and recovery notes for the Supabase project.
+- [ ] Add dependency update and vulnerability review cadence.
+
+## P3 — Business and scale features
+
+- [ ] Define pricing, free-tier limits and paid feature boundaries.
+- [ ] Integrate payments only after pricing, tax, refund, webhook and subscription lifecycle requirements are documented.
+- [ ] Add transactional email notifications for new RSVPs and invitation updates.
+- [ ] Add custom domains and domain verification for published invitations.
+- [ ] Add invitation analytics with privacy-aware view and RSVP metrics.
+- [ ] Add admin/support workflows and audit logs for sensitive operations.
+- [ ] Add quotas for storage, invitations and RSVP volume.
+
+## Release checklist
+
+- [ ] Production build passes in CI.
+- [ ] Supabase schema and RLS have been reviewed and tested.
+- [ ] Production environment variables and Auth redirect URLs are configured.
+- [ ] Public invitation and RSVP flows pass end-to-end tests.
+- [ ] Privacy, terms and support contact are published.
+- [ ] Hosting deployment and deep-link refresh behavior are verified.
+- [ ] Monitoring, backups and rollback procedure are documented.
+
+## Working agreement
+
+- Move an item to Done only after the feature is implemented and verified.
+- Keep architecture documentation in [ARCHITECTURE.md](./ARCHITECTURE.md) aligned with shipped code.
+- Do not mark a feature complete based only on a UI mock or placeholder field.
