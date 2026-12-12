@@ -563,3 +563,16 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
  .invite-preview .invite-emblem,.invite-preview .ganesh,.cover-scroll-cue i,.cover-scroll-cue b,.invite-preview .invite-rsvp:before{animation:none}
  .three-cover-scene{opacity:.22}
 }
+
+
+/* GSAP choreography support */
+.invite-preview .invite-chapter{will-change:transform,opacity,filter}
+.invite-preview .invite-cover{transform-origin:50% 0%;will-change:clip-path}
+.invite-preview .invite-cover img{will-change:transform,filter}
+.invite-preview .invite-inner h1{will-change:transform,opacity,filter}
+.invite-preview .invite-emblem{transform-origin:50% 50%;will-change:transform}
+.invite-preview .gallery-tiles img{will-change:transform,opacity}
+.invite-preview .invite-rsvp{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+ .invite-preview .invite-chapter,.invite-preview .invite-cover,.invite-preview .invite-cover img,.invite-preview .invite-inner h1,.invite-preview .invite-emblem,.invite-preview .gallery-tiles img,.invite-preview .invite-rsvp{will-change:auto}
+}
