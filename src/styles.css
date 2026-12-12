@@ -9,3 +9,10 @@
 .invite-countdown strong{font:24px 'Playfair Display',serif;font-weight:500;font-variant-numeric:tabular-nums}
 .invite-countdown small{font:8px 'DM Sans',sans-serif;color:#78665d}
 .countdown-finished{font:italic 13px 'Playfair Display',serif;margin:4px 0 22px;color:var(--accent)}
+
+
+/* Editor preview mode: hide the previous sibling explicitly via parent state. */
+.editor-body.preview-mode{grid-template-columns:minmax(0,1fr)}
+.editor-body.preview-mode .editor-panel{display:none}
+.editor-body.preview-mode .preview-stage{grid-column:1/-1}
+.status-note{overflow-wrap:anywhere}
