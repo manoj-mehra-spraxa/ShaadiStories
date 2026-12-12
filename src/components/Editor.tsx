@@ -143,7 +143,7 @@ export default function Editor({ initial, onBack, onSaved }: {
       </section>
       <section className="preview-stage">
         <div className="preview-toolbar"><span><Eye size={15}/> Live preview</span><span>Mobile invitation</span></div>
-        <div className="phone-frame"><InvitationPreview invitation={i}/></div>
+        <div className="phone-frame"><InvitationPreview invitation={i} compact/></div>
       </section>
     </div>
   </div>;
