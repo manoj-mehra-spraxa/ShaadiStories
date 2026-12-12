@@ -786,3 +786,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
  .design-sacred-union .sacred-union-photo-cover{width:calc(100% - 28px);aspect-ratio:4/5;margin:12px auto 20px}
  .design-sacred-union .sacred-hand-photo{height:72%}
 }
+
+/* While GSAP drives the published invitation, CSS must not also animate the same elements. */
+.invite-preview.gsap-motion .invite-inner>:not(.invite-heart),.invite-preview.gsap-motion .invite-top-art,.invite-preview.gsap-motion .invite-emblem,.invite-preview.gsap-motion .invite-cover img,.invite-preview.gsap-motion .invite-chapter,.invite-preview.gsap-motion .event-row,.invite-preview.gsap-motion .gallery-tiles img{animation:none;transition:none}
+/* The decorative 3D hero canvas bleeds past its column; keep it from widening the page on phones. */
+.app-shell{overflow-x:clip}

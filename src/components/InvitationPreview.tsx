@@ -1,6 +1,6 @@
 import type { Invitation } from '../types';
 import type { CSSProperties } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -56,19 +56,23 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (compact || !opened) return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const root = previewRef.current;
     if (!root) return;
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const cleanups: (() => void)[] = [];
+      // Stops the CSS entrance animations from overriding the GSAP tweens.
+      root.classList.add('gsap-motion');
+      cleanups.push(() => root.classList.remove('gsap-motion'));
       const cover = root.querySelector('.invite-cover');
       const coverImage = root.querySelector('.invite-cover img');
       const artwork = root.querySelector('.invite-top-art');
       const emblem = root.querySelector('.invite-emblem');
       const title = root.querySelector('.invite-inner h1');
-      const splitNames = title ? new SplitText(title, { type: 'chars', charsClass: 'invite-name-char' }) : null;
-      if (splitNames) ctx.add(() => splitNames.revert());
+      const splitNames = title ? new SplitText(title, { type: 'words,chars', charsClass: 'invite-name-char' }) : null;
       const intro = root.querySelectorAll('.invite-inner > .eyebrow, .invite-inner > .family, .invite-inner > .intro');
       const petals = root.querySelectorAll('.floating-petals i');
       const chapters = root.querySelectorAll('.invite-chapter');
@@ -96,12 +100,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         stagger: .18, duration: .9, ease: 'power3.out',
         scrollTrigger: { trigger: '.event-list', start: 'top 82%' }
       });
-      const story = root.querySelector('.story-copy');
-      if (story) gsap.from(story, {
-        y: 35, opacity: 0, letterSpacing: '2px', duration: 1.1, ease: 'power3.out',
-        scrollTrigger: { trigger: story, start: 'top 84%' }
-      });
-      const dateAndVenue = root.querySelectorAll('.date-line, .countdown, .venue-line, .address-line, .invite-map-link');
+      const dateAndVenue = root.querySelectorAll('.date-line, .invite-countdown, .venue-line, .address-line, .invite-map-link');
       if (dateAndVenue.length) gsap.from(dateAndVenue, {
         y: 24, opacity: 0, stagger: .1, duration: .75, ease: 'power2.out',
         scrollTrigger: { trigger: '.date-line', start: 'top 83%' }
@@ -125,7 +124,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         action.addEventListener('pointerleave', settle);
         action.addEventListener('focus', lift);
         action.addEventListener('blur', settle);
-        ctx.add(() => {
+        cleanups.push(() => {
           action.removeEventListener('pointerenter', lift);
           action.removeEventListener('pointerleave', settle);
           action.removeEventListener('focus', lift);
@@ -133,7 +132,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         });
       });
       const coverTilt = root.querySelector('.invite-cover') as HTMLElement | null;
-      if (coverTilt && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (coverTilt) {
         const move = (event: Event) => {
           const pointer = event as PointerEvent;
           if (pointer.pointerType === 'touch') return;
@@ -145,7 +144,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         const reset = () => gsap.to(coverTilt, { rotateX: 0, rotateY: 0, duration: .9, ease: 'elastic.out(1,.55)', overwrite: true });
         coverTilt.addEventListener('pointermove', move);
         coverTilt.addEventListener('pointerleave', reset);
-        ctx.add(() => { coverTilt.removeEventListener('pointermove', move); coverTilt.removeEventListener('pointerleave', reset); });
+        cleanups.push(() => { coverTilt.removeEventListener('pointermove', move); coverTilt.removeEventListener('pointerleave', reset); });
       }
       const titleAccent = root.querySelector('.invite-inner h1 em');
       if (titleAccent) gsap.from(titleAccent, {
@@ -156,8 +155,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       if (thankYou) gsap.from(thankYou, { y: 45, letterSpacing: '18px', opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: thankYou, start: 'top 85%' } });
       const rsvp = root.querySelector('.invite-rsvp');
       if (rsvp) gsap.from(rsvp, { y: 30, scale: .92, opacity: 0, duration: .8, ease: 'back.out(1.7)', scrollTrigger: { trigger: rsvp, start: 'top 92%' } });
+      return () => cleanups.forEach(cleanup => cleanup());
     }, root);
-    return () => ctx.revert();
+    return () => media.revert();
   }, [i.id, compact, opened]);
   async function toggleMusic() {
     const audio = audioRef.current;
@@ -173,7 +173,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
     {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN</span></button>}
     <div className='invitation-content'>
-    {!compact && <ThreeDecor theme={template}/>}
+    {!compact && opened && <ThreeDecor theme={template}/>}
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
     <div className={`invite-cover ${template === 'sacred-union' ? 'sacred-union-photo-cover' : ''}`} aria-label="Wedding invitation artwork">
@@ -184,7 +184,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         <div className="sacred-union-heading"><span>WEDDING</span><span>INVITATION</span></div>
       </> : <>
         <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
-        {!compact && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
+        {!compact && opened && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
       </>}
     </div>
     <div className="invite-inner">

@@ -108,7 +108,7 @@ export default function Editor({ initial, onBack, onSaved }: {
           <label>Address / city<input maxLength={240} value={i.address} onChange={e => patch({ address: e.target.value })}/></label>
           <label>Our story<textarea rows={3} maxLength={1200} value={i.story} onChange={e => patch({ story: e.target.value })}/></label>
           <label>Wedding hashtag<input maxLength={80} value={i.hashtag} onChange={e => patch({ hashtag: e.target.value })}/></label>
-          <label>Public invitation slug<input maxLength={90} value={i.slug} onChange={e => patch({ slug: makeSlug(e.target.value) })} placeholder="partner-one-weds-partner-two"/></label>
+          <label>Public invitation slug<input maxLength={90} value={i.slug} onChange={e => patch({ slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-') })} placeholder="partner-one-weds-partner-two"/></label>
           <small className="muted">Your public link will use this slug. Leave it blank to generate a unique one.</small>
         </div>}
         {tab === 'events' && <div className="form-stack">
