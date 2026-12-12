@@ -56,8 +56,8 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
   useEffect(() => {
-    if (compact) return;
-    gsap.registerPlugin(ScrollTrigger);
+    if (compact || !opened) return;
+    gsap.registerPlugin(ScrollTrigger, SplitText);
     const root = previewRef.current;
     if (!root) return;
     const ctx = gsap.context(() => {
@@ -168,7 +168,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     try { await navigator.clipboard.writeText(i.hashtag); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
-  return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
+  return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
     {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN</span></button>}
     <div className='invitation-content'>
     {!compact && <ThreeDecor theme={template}/>}
