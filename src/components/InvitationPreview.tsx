@@ -66,7 +66,8 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       const artwork = root.querySelector('.invite-top-art');
       const emblem = root.querySelector('.invite-emblem');
       const title = root.querySelector('.invite-inner h1');
-      const splitNames = title ? new SplitText(title, { type: 'chars', charsClass: 'invite-name-char' }) : null;\n      if (splitNames) ctx.add(() => splitNames.revert());
+      const splitNames = title ? new SplitText(title, { type: 'chars', charsClass: 'invite-name-char' }) : null;
+      if (splitNames) ctx.add(() => splitNames.revert());
       const intro = root.querySelectorAll('.invite-inner > .eyebrow, .invite-inner > .family, .invite-inner > .intro');
       const petals = root.querySelectorAll('.floating-petals i');
       const chapters = root.querySelectorAll('.invite-chapter');
@@ -207,5 +208,6 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
     </div>
     <div className="invite-bottom-ornament" aria-hidden="true"><span>✦</span><i/><span>{template === 'marigold' ? '✿' : '❀'}</span><i/><span>✦</span></div>
-    </div>\n  </article>;
+    </div>
+  </article>;
 }
