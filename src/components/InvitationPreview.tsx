@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { useRef, useState } from 'react';
 import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Music2, Pause, Play, Copy, Check } from 'lucide-react';
 import Countdown from './Countdown';
+import ThreeDecor from './ThreeDecor';
 
 type Props = { invitation: Invitation; compact?: boolean; onRSVP?: () => void };
 const dateLabel = (value: string, options: Intl.DateTimeFormatOptions, fallback: string) =>
@@ -56,6 +57,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
   return <article className={`invite-preview design-${template} ${compact ? 'compact' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
+    <ThreeDecor theme={template} compact={compact}/>
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
     <div className="invite-inner">
