@@ -176,9 +176,16 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     {!compact && <ThreeDecor theme={template}/>}
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
-    <div className="invite-cover" aria-label="Wedding invitation artwork">
-      <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', 'sacred-union': '/images/sacred-union.svg', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
-      {!compact && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
+    <div className={`invite-cover ${template === 'sacred-union' ? 'sacred-union-photo-cover' : ''}`} aria-label="Wedding invitation artwork">
+      {template === 'sacred-union' ? <>
+        <div className="sacred-hand-photo sacred-groom-photo"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/8164351/pexels-photo-8164351.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Groom's hand and embroidered traditional wedding sleeve"/></div>
+        <div className="sacred-hand-photo sacred-bride-photo"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/29169309/pexels-photo-29169309.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Bride's mehndi-adorned hands with wedding bangles"/></div>
+        <div className="sacred-union-seal" aria-hidden="true">✦</div>
+        <div className="sacred-union-heading"><span>WEDDING</span><span>INVITATION</span></div>
+      </> : <>
+        <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
+        {!compact && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
+      </>}
     </div>
     <div className="invite-inner">
       {template !== 'minimal' && <div className="ganesh">{template === 'marigold' ? 'शुभ विवाह' : 'ॐ श्री गणेशाय नमः'}</div>}
