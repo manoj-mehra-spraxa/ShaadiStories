@@ -42,7 +42,7 @@ The schema enables RLS: authenticated owners manage their own invitations, publi
 
 ## Current implementation scope
 - Landing page, four template starting points, responsive dashboard and invitation editor
-- Live preview with names, family line, date, venue, events, story, hashtag and theme colors
+- Live preview with names, family line, date, venue, events, story, hashtag, theme colors and a live wedding countdown
 - Draft save, publish state, slug-based public invitation, guest RSVP and response list
 - Email magic-link sign-in when Supabase is configured
 - LocalStorage fallback for design/demo testing
