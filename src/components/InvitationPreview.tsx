@@ -17,6 +17,10 @@ function TopArtwork({ template }: { template: string }) {
   if (template === 'minimal') return <div className="invite-top-art minimal-art" aria-hidden="true">
     <span className="minimal-sun">✳</span><span className="minimal-rule"/><span className="minimal-corner corner-left"/><span className="minimal-corner corner-right"/>
   </div>;
+  if (template === 'palace') return <div className="invite-top-art palace-art" aria-hidden="true"><span className="palace-sun">✺</span><span className="palace-arch">⌂</span><span className="palace-vines">❧　✿　❧</span></div>;
+  if (template === 'sacred') return <div className="invite-top-art sacred-art" aria-hidden="true"><span className="sacred-toran">✿　❋　✿　❋　✿</span><span className="sacred-diya">ॐ</span><span className="sacred-border"/></div>;
+  if (template === 'garden') return <div className="invite-top-art garden-art" aria-hidden="true"><span className="garden-vine vine-a">❧</span><span className="garden-vine vine-b">❧</span><span className="garden-bloom">✿　❀　✿</span></div>;
+  if (template === 'elephant') return <div className="invite-top-art elephant-art" aria-hidden="true"><span className="elephant-medallion">✺</span><span className="elephant-procession">♞　♞</span><span className="elephant-flower">✿</span></div>;
   if (template === 'marigold') return <div className="invite-top-art marigold-art" aria-hidden="true">
     <span className="toran-line"/><span className="toran-flower">✿　✿　✿　✿　✿</span>
     <span className="marigold-hang hang-left">❋<i/>❋</span><span className="marigold-hang hang-right">❋<i/>❋</span><span className="marigold-sun">✺</span>
@@ -60,12 +64,16 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     <ThreeDecor theme={template} compact={compact}/>
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
+    <div className="invite-cover" aria-label="Wedding invitation artwork">
+      <img src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
+      <span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span>
+    </div>
     <div className="invite-inner">
       {template !== 'minimal' && <div className="ganesh">{template === 'marigold' ? 'शुभ विवाह' : 'ॐ श्री गणेशाय नमः'}</div>}
       <div className="invite-emblem">{template === 'minimal' ? <Sparkles size={22} strokeWidth={1}/> : <Flower2 size={25} strokeWidth={1.15}/>}</div>
       <p className="eyebrow">{template === 'minimal' ? 'A CELEBRATION OF LOVE' : 'THE WEDDING CELEBRATION OF'}</p>
       <h1>{i.couple_one || 'Your Name'} <em>&</em><br/>{i.couple_two || 'Your Name'}</h1>
-      <p className="family">{i.family_line}</p><p className="intro">{i.intro}</p>
+      <p className="family">{i.family_line}</p><p className="intro">{i.intro}</p><div className="family-blessing"><span>WITH THE BLESSINGS OF</span><b>{i.family_line || "Together with our families"}</b><small>request the honour of your presence</small></div>
       <div className="ornament" aria-hidden="true">{template === 'minimal' ? '—  ✳  —' : template === 'blush' ? '❀  ·  ❧  ·  ❀' : template === 'marigold' ? '✺  ✿  ✺  ✿  ✺' : '✧ ───── ❀ ───── ✧'}</div>
       <p className="date-line">{dateLabel(i.wedding_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</p>
       {i.wedding_date && <Countdown date={i.wedding_date}/>}
@@ -76,8 +84,10 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         <div className="event-place">{e.venue}</div>
       </div>)}</div>
       <div className="story-copy">{i.story}</div>
+      <section className="memory-gallery"><p className="gallery-script">moments we keep</p><h2>Our Gallery</h2><div className="gallery-tiles"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80" alt="Wedding memory"/><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Wedding flowers"/><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=500&q=80" alt="Wedding celebration"/></div><span className="gallery-count">A FEW MOMENTS TO REMEMBER</span></section>
       {i.hashtag && <button className="invite-hashtag" onClick={copyHashtag} title="Copy wedding hashtag"><span>{i.hashtag}</span>{copied ? <Check size={14}/> : <Copy size={14}/>}</button>}
       <Heart className="invite-heart" size={19} fill="currentColor"/>
+      <section className="invite-thankyou"><span>with love and gratitude</span><h2>Thank you</h2><p>for being part of our story</p></section>
       <p className="footer-note">WITH LOVE & BLESSINGS · SHAADISTORIES</p>
       <div className="invite-interactions">
         {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
