@@ -45,6 +45,7 @@ export default function UnionScene() {
     gem.position.y = 30;
     right.add(gem);
     rings.add(left, right);
+    rings.visible = Boolean(card.querySelector('.union-seal'));
     scene.add(rings);
 
     // Curved petal shape, instanced so all petals cost one draw call.

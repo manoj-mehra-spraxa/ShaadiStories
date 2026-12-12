@@ -803,3 +803,44 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .union-title b{background:linear-gradient(105deg,#3f3440 40%,#d4aa59 48%,#fff1c4 50%,#d4aa59 52%,#3f3440 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
 .gsap-motion .union-title b{animation:union-foil 6s ease-in-out 1.6s infinite}
 @keyframes union-foil{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+
+/* Rajwada: an illustrated, story-style invitation */
+.invite-preview.design-rajwada{--paper:#fdf3e4;padding:0;border:0;background:var(--paper)}
+.invite-preview.design-rajwada:before{display:none}
+.raj{color:#5a3a35;text-align:center;overflow:hidden;background:var(--paper)}
+.raj-hero>svg,.raj-divider,.raj-pond{display:block;width:100%;height:auto}
+.raj-hero{position:relative}
+.raj-hero>svg{aspect-ratio:600/780}
+.raj-arch{margin:-34px 14px 0;position:relative;z-index:4;padding:78px 20px 38px;background:#fffaf0;border:2px solid #d3a957;border-bottom-width:1px;border-radius:50% 50% 14px 14px/130px 130px 14px 14px;box-shadow:0 -8px 30px #7a3d2a1f,inset 0 0 0 6px #fffaf0,inset 0 0 0 7px #d3a95799}
+.raj p{margin:8px 0}
+.raj-shri{font-size:18px;color:var(--accent);font-weight:600}
+.raj-shloka{font-size:12px;line-height:1.9;color:#8a5a44}
+.raj-kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9a7350}
+.raj .raj-kicker{margin-top:22px}
+.raj h1,.raj h2,.raj h3{font-family:'Playfair Display',serif;font-weight:500;color:var(--accent);margin:6px 0;text-wrap:balance;overflow-wrap:anywhere}
+.raj h1,.raj .raj-signature{display:flex;flex-direction:column;font-size:clamp(40px,12vw,58px);line-height:1.12;margin:16px 0}
+.raj h1 i,.raj-signature i,.raj-script{font-family:'Great Vibes',cursive;font-style:normal;color:#b07a45}
+.raj h1 i,.raj-signature i{font-size:.62em}
+.raj .raj-script{font-size:27px;margin:0}
+.raj h2{font-size:clamp(27px,8vw,38px);line-height:1.2}
+.raj-family{font:19px/1.5 'Playfair Display',serif}
+.raj-text{font-size:14px;line-height:1.8;max-width:420px;margin-inline:auto!important}
+.raj-block{padding:40px 22px}
+.raj .invite-countdown{margin:24px auto 0;max-width:340px}
+.raj-event{margin:16px auto 0;max-width:400px;padding:20px 16px;border:1px solid #d3a957aa;border-radius:120px 120px 12px 12px/44px 44px 12px 12px;background:#fffaf0;box-shadow:0 10px 24px #7a3d2a14}
+.raj h3{font-size:21px}
+.raj-event p{font-size:13px;margin:4px 0}
+.raj-event small{font-size:12px;color:#8a6a55}
+.raj-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px;border:1px solid #d3a957;border-radius:30px;background:#fffaf0;color:var(--accent);font-size:12px;cursor:pointer}
+.raj-share{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.raj-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px}
+.raj-gallery{padding:34px 0}
+.raj-track{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 16%;scrollbar-width:none}
+.raj-track::-webkit-scrollbar{display:none}
+.raj-track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:3/4;border:6px solid #fffaf0;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px #7a3d2a2b;transform:scale(.9);opacity:.65;transition:transform .45s,opacity .45s;background:#ecdcc4}
+.raj-track figure.active{transform:scale(1);opacity:1}
+.raj-track img{width:100%;height:100%;object-fit:cover}
+.raj-controls{display:flex;align-items:center;justify-content:center;gap:20px;font-size:13px}
+.raj-controls button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #d3a95788;background:#fffaf0;color:var(--accent);cursor:pointer}
+.raj-pond{margin-top:-20px;aspect-ratio:600/260}
+@media(prefers-reduced-motion:reduce){.raj-track figure{transition:none}}

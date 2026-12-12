@@ -9,6 +9,7 @@ import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
 import ThreeCoverScene from './ThreeCoverScene';
 import UnionScene from './UnionScene';
+import RajwadaInvitation from './RajwadaInvitation';
 
 type Props = { invitation: Invitation; compact?: boolean; onRSVP?: () => void };
 const dateLabel = (value: string, options: Intl.DateTimeFormatOptions, fallback: string) =>
@@ -50,7 +51,7 @@ function downloadCalendar(i: Invitation) {
 }
 
 export default function InvitationPreview({ invitation: i, compact = false, onRSVP }: Props) {
-  const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant', 'sacred-union'].includes(i.template) ? i.template : 'royal';
+  const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant', 'sacred-union', 'rajwada'].includes(i.template) ? i.template : 'royal';
   const audioRef = useRef<HTMLAudioElement>(null);
   const previewRef = useRef<HTMLElement>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -58,7 +59,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
   useLayoutEffect(() => {
-    if (compact || !opened) return;
+    if (compact || !opened || template === 'rajwada') return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const root = previewRef.current;
     if (!root) return;
@@ -169,7 +170,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       return () => cleanups.forEach(cleanup => cleanup());
     }, root);
     return () => media.revert();
-  }, [i.id, compact, opened]);
+  }, [i.id, compact, opened, template]);
   async function toggleMusic() {
     const audio = audioRef.current;
     if (!audio || !i.music_url) return;
@@ -181,9 +182,18 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     try { await navigator.clipboard.writeText(i.hashtag); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
+  const controls = <>
+      <div className="invite-interactions">
+        {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
+        {i.music_url && <button className="invite-action" onClick={() => void toggleMusic()}>{musicPlaying ? <Pause size={15}/> : <Music2 size={15}/>} {musicPlaying ? 'Pause music' : 'Play our song'}</button>}
+      </div>
+      {i.music_url && <audio ref={audioRef} src={i.music_url} loop onEnded={() => setMusicPlaying(false)} onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)}/>}
+      {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
+  </>;
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
     {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN</span></button>}
     <div className='invitation-content'>
+    {template === 'rajwada' ? <RajwadaInvitation invitation={i} compact={compact} opened={opened} actions={controls}/> : <>
     {!compact && opened && template !== 'sacred-union' && <ThreeDecor theme={template}/>}
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
@@ -222,14 +232,10 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       <Heart className="invite-heart" size={19} fill="currentColor"/>
       <section className="invite-thankyou invite-chapter"><span>with love and gratitude</span><h2>Thank you</h2><p>for being part of our story</p></section>
       <p className="footer-note">WITH LOVE & BLESSINGS · SHAADISTORIES</p>
-      <div className="invite-interactions">
-        {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
-        {i.music_url && <button className="invite-action" onClick={() => void toggleMusic()}>{musicPlaying ? <Pause size={15}/> : <Music2 size={15}/>} {musicPlaying ? 'Pause music' : 'Play our song'}</button>}
-      </div>
-      {i.music_url && <audio ref={audioRef} src={i.music_url} loop onEnded={() => setMusicPlaying(false)} onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)}/>}
-      {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
+      {controls}
     </div>
     <div className="invite-bottom-ornament" aria-hidden="true"><span>✦</span><i/><span>{template === 'marigold' ? '✿' : '❀'}</span><i/><span>✦</span></div>
+    </>}
     </div>
   </article>;
 }
