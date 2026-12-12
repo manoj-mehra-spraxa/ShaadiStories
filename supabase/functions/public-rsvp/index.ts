@@ -25,7 +25,7 @@ Deno.serve(async (req: Request) => {
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  const ipSalt = Deno.env.get('RSVP_RATE_LIMIT_SALT');
+  const ipSalt = Deno.env.get('RSVP_RATE_LIMIT_SALT') ?? serviceRoleKey;
   if (!supabaseUrl || !serviceRoleKey || !ipSalt) {
     return response(503, { error: 'RSVP service is not configured.' });
   }
