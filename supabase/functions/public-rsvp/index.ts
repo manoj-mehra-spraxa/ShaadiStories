@@ -37,6 +37,12 @@ Deno.serve(async (req: Request) => {
     return response(400, { error: 'Invalid JSON body.' });
   }
 
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return response(400, { error: 'Expected an RSVP object.' });
+  }
+  const contentLength = Number(req.headers.get('content-length') || 0);
+  if (contentLength > 8192) return response(413, { error: 'RSVP request is too large.' });
+
   const invitationId = typeof payload.invitation_id === 'string' ? payload.invitation_id : '';
   const guestName = typeof payload.guest_name === 'string' ? payload.guest_name.trim() : '';
   const attendance = payload.attendance;
