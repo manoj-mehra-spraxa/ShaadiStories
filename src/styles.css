@@ -152,3 +152,53 @@
 .invite-heart:hover{transform:scale(1.25)}
 @media(prefers-reduced-motion:reduce){.invite-preview,.invite-preview *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:680px){.invite-interactions{gap:7px}.invite-action{padding:9px 11px;font-size:9px}.invite-map-link{margin-bottom:20px}.floating-petals i{animation-duration:18s}}
+
+
+/* Celebration motion layer — subtle, polished and touch-friendly */
+.invite-preview .invite-top-art{animation:art-unveil 1.15s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 100%}
+@keyframes art-unveil{from{opacity:.35;clip-path:inset(0 0 100% 0);transform:scale(1.035)}to{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}}
+.invite-preview .arch,.invite-preview .royal-inner-arch{animation:arch-glow 5s ease-in-out infinite alternate}
+@keyframes arch-glow{from{filter:drop-shadow(0 0 0 transparent);opacity:.45}to{filter:drop-shadow(0 0 7px #b18a4a55);opacity:.85}}
+.invite-preview .top-flower,.invite-preview .minimal-sun,.invite-preview .marigold-sun{animation:flower-turn 24s linear infinite}
+@keyframes flower-turn{to{transform:rotate(360deg)}}
+.invite-preview .botanical-left{animation:leaf-sway 6s ease-in-out infinite alternate;transform-origin:bottom left}
+.invite-preview .botanical-right{animation:leaf-sway-right 6.5s ease-in-out infinite alternate;transform-origin:bottom right}
+@keyframes leaf-sway{from{rotate:-3deg}to{rotate:4deg}}
+@keyframes leaf-sway-right{from{rotate:3deg}to{rotate:-4deg}}
+.invite-preview .art-bloom{animation:bloom-breathe 4s ease-in-out infinite alternate}
+.invite-preview .bloom-two{animation-delay:1s}.invite-preview .bloom-three{animation-delay:2s}
+@keyframes bloom-breathe{from{transform:scale(.88) rotate(-8deg);opacity:.7}to{transform:scale(1.12) rotate(8deg);opacity:1}}
+.invite-preview .toran-flower{animation:toran-sparkle 3s ease-in-out infinite alternate}
+@keyframes toran-sparkle{from{filter:brightness(.9);letter-spacing:2px}to{filter:brightness(1.25);letter-spacing:3px}}
+.invite-preview .marigold-hang{transform-origin:top center;animation:hang-swing 4.5s ease-in-out infinite alternate}
+.invite-preview .hang-right{animation-delay:1.1s}
+@keyframes hang-swing{from{rotate:-3deg}to{rotate:3deg}}
+.invite-preview .invite-inner>*{animation-name:invite-rise;animation-duration:.72s;animation-fill-mode:both}
+.invite-preview .invite-inner>*:nth-child(6){animation-delay:.24s}
+.invite-preview .invite-inner>*:nth-child(7){animation-delay:.28s}
+.invite-preview .invite-inner>*:nth-child(8){animation-delay:.32s}
+.invite-preview .invite-inner>*:nth-child(9){animation-delay:.36s}
+.invite-preview .invite-inner>*:nth-child(10){animation-delay:.4s}
+.invite-preview .invite-inner>*:nth-child(11){animation-delay:.44s}
+.invite-preview .invite-inner>*:nth-child(12){animation-delay:.48s}
+.invite-preview .event-row{animation:event-arrive .65s both}
+.invite-preview .event-row:nth-child(2){animation-delay:.12s}
+.invite-preview .event-row:nth-child(3){animation-delay:.24s}
+@keyframes event-arrive{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.invite-preview .invite-countdown strong{display:inline-block;animation:countdown-breathe 2.8s ease-in-out infinite}
+.invite-preview .invite-countdown span:nth-child(2) strong{animation-delay:.2s}
+.invite-preview .invite-countdown span:nth-child(3) strong{animation-delay:.4s}
+.invite-preview .invite-countdown span:nth-child(4) strong{animation-delay:.6s}
+@keyframes countdown-breathe{0%,100%{transform:translateY(0);text-shadow:0 0 0 transparent}50%{transform:translateY(-2px);text-shadow:0 5px 18px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.invite-preview .invite-emblem{animation:emblem-float 4s ease-in-out infinite}
+@keyframes emblem-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.invite-preview .invite-rsvp{position:relative;overflow:hidden}
+.invite-preview .invite-rsvp:after{content:"";position:absolute;top:-60%;left:-35%;width:22%;height:220%;background:#ffffff55;transform:rotate(25deg);transition:left .65s ease}
+.invite-preview .invite-rsvp:hover:after,.invite-preview .invite-rsvp:focus-visible:after{left:125%}
+.invite-preview .invite-action:active,.invite-preview .invite-rsvp:active,.invite-preview .invite-hashtag:active{transform:scale(.97)}
+.invite-preview .invite-bottom-ornament i{transform-origin:left center;animation:rule-grow 1.2s .35s both}
+@keyframes rule-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.invite-preview .invite-heart{animation:heart-beat 2.4s ease-in-out infinite}
+@keyframes heart-beat{0%,45%,100%{transform:scale(1)}10%,25%{transform:scale(1.13)}}
+@media(hover:none){.invite-preview:not(.compact):hover{transform:none;box-shadow:0 18px 50px #40251a16}}
+@media(prefers-reduced-motion:reduce){.invite-preview .invite-top-art,.invite-preview .arch,.invite-preview .royal-inner-arch,.invite-preview .top-flower,.invite-preview .minimal-sun,.invite-preview .marigold-sun,.invite-preview .botanical-left,.invite-preview .botanical-right,.invite-preview .art-bloom,.invite-preview .toran-flower,.invite-preview .marigold-hang,.invite-preview .event-row,.invite-preview .invite-countdown strong,.invite-preview .invite-emblem,.invite-preview .invite-heart{animation:none!important}}
