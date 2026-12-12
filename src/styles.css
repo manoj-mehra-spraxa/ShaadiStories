@@ -757,37 +757,49 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 /* Sacred Union: preserve the full portrait artwork and remove the generic cover overlays. */
 .design-sacred-union .invite-top-art{display:none}
-.design-sacred-union .invite-cover{height:auto!important;min-height:0!important;aspect-ratio:4/5;margin:0 0 22px;background:#fffaf2;overflow:hidden}
-.design-sacred-union .invite-cover img{width:100%;height:100%;object-fit:contain;object-position:center;animation:none!important;transform:none!important;filter:none!important}
-.design-sacred-union .invite-cover:after,.design-sacred-union .three-cover-scene,.design-sacred-union .cover-caption,.design-sacred-union .cover-scroll-cue{display:none!important}
 .design-sacred-union .invite-inner{background:#fffaf2}
 .design-sacred-union .invite-emblem{border-radius:50%;padding:12px}
-@media(max-width:680px){.design-sacred-union .invite-cover{height:auto!important;min-height:0!important;aspect-ratio:4/5}}
 
 /* Sacred Union photo-led layout: two independent licensed Pexels photographs */
 .design-sacred-union .invite-top-art{display:none}
-.design-sacred-union .sacred-union-photo-cover{height:auto!important;min-height:0!important;aspect-ratio:4/5;margin:18px auto 26px;width:calc(100% - 44px);max-width:620px;overflow:hidden;background:linear-gradient(145deg,#fffdf8,#f6eee2);border:1px solid #d8bd8a;display:grid;grid-template-columns:1fr 1fr;align-items:center;isolation:isolate;position:relative}
-.design-sacred-union .sacred-hand-photo{height:78%;width:100%;overflow:hidden;position:relative}
-.design-sacred-union .sacred-hand-photo img{display:block;width:100%;height:100%;object-fit:cover;animation:none!important;transform:none!important;filter:none!important}
-.design-sacred-union .sacred-groom-photo{border-radius:0 48% 48% 0;transform:translateX(5%)}
-.design-sacred-union .sacred-groom-photo img{object-position:58% center}
-.design-sacred-union .sacred-bride-photo{border-radius:48% 0 0 48%;transform:translateX(-5%)}
-.design-sacred-union .sacred-bride-photo img{object-position:48% center}
-.design-sacred-union .sacred-union-photo-cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fffaf2 0%,transparent 20%,transparent 78%,#fffaf2 100%);z-index:2}
-.design-sacred-union .sacred-union-seal{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(48px,11vw,76px);height:clamp(48px,11vw,76px);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff4d3,#c99b4b);border:3px double #9b702e;color:#79521f;font-size:24px;box-shadow:0 8px 24px #42271335}
-.design-sacred-union .sacred-union-heading{position:absolute;z-index:4;top:5%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#4a3028;text-shadow:0 1px 0 #fff;font-family:Georgia,serif}
-.design-sacred-union .sacred-union-heading span:first-child{font-size:clamp(20px,5vw,34px);letter-spacing:.22em}
-.design-sacred-union .sacred-union-heading span:last-child{font:10px 'DM Sans',sans-serif;letter-spacing:.42em}
-.design-sacred-union .invite-cover:after{display:none!important}
 .design-sacred-union .invite-inner{background:#fffaf2}
 .design-sacred-union .invite-inner h1{color:#572632}
 .design-sacred-union .invite-inner h1 em{color:#b6873c}
 @media(max-width:680px){
- .design-sacred-union .sacred-union-photo-cover{width:calc(100% - 28px);aspect-ratio:4/5;margin:12px auto 20px}
- .design-sacred-union .sacred-hand-photo{height:72%}
 }
 
 /* While GSAP drives the published invitation, CSS must not also animate the same elements. */
 .invite-preview.gsap-motion .invite-inner>:not(.invite-heart),.invite-preview.gsap-motion .invite-top-art,.invite-preview.gsap-motion .invite-emblem,.invite-preview.gsap-motion .invite-cover img,.invite-preview.gsap-motion .invite-chapter,.invite-preview.gsap-motion .event-row,.invite-preview.gsap-motion .gallery-tiles img{animation:none;transition:none}
 /* The decorative 3D hero canvas bleeds past its column; keep it from widening the page on phones. */
 .app-shell{overflow-x:clip}
+
+/* Sacred Union: an editorial paper card. Header, picture and names sit in separate rows so text never covers the photo. */
+.design-sacred-union .invite-cover.union-card{height:auto;min-height:0;aspect-ratio:auto;width:calc(100% - 36px);margin:18px auto 24px;padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:18px;background:#fffdf9;border:1px solid #e3d3b5;color:#3f3440}
+.design-sacred-union .union-card:after{display:none}
+.union-title{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;text-transform:uppercase}
+.union-title b{font-weight:200;font-size:clamp(34px,11vw,58px);line-height:1;letter-spacing:.12em;margin-right:-.12em}
+.union-title span{font-size:10px;letter-spacing:.55em;margin-right:-.55em;color:#8a7560}
+.union-picture{position:relative;width:100%;aspect-ratio:1;display:flex;gap:3px;border-radius:999px 999px 4px 4px;overflow:hidden;background:#f1e8db}
+.design-sacred-union .invite-cover.union-card .union-picture img{flex:1;min-width:0;width:100%;height:100%;object-fit:cover}
+.union-seal{width:46px;height:46px;flex:none;margin-top:-41px;position:relative;z-index:2;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f4e2ae,#b8914a);border:3px solid #fffdf9;color:#5f431c}
+.union-names{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere}
+.union-names strong{font:500 clamp(24px,7vw,36px)/1.2 'Playfair Display',serif;color:#572632}
+.union-names strong i{color:#b6873c;font-weight:400}
+.union-names small{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#8a7560}
+
+/* iOS Safari gives date inputs their own intrinsic width; make them match the other fields. */
+.editor-shell .form-stack input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%}
+.editor-shell .form-stack input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+
+.design-sacred-union .invite-cover.union-card{position:relative;isolation:isolate;box-shadow:0 2px 4px #4a2c1c14,0 24px 50px -18px #4a2c1c55}
+.union-card:before{content:"";position:absolute;inset:8px;border:1px solid #c9a35f88;pointer-events:none}
+.union-title,.union-picture,.union-names{position:relative;z-index:1}
+.union-scene{position:absolute;inset:0;z-index:3;pointer-events:none}
+.union-scene canvas{display:block;width:100%;height:100%}
+.union-card.has-scene .union-seal{visibility:hidden}
+.union-card .union-seal{margin-bottom:8px}
+.union-card.has-scene .union-seal{height:70px;margin-top:-30px;margin-bottom:0}
+/* Gold foil sweep across the title */
+.union-title b{background:linear-gradient(105deg,#3f3440 40%,#d4aa59 48%,#fff1c4 50%,#d4aa59 52%,#3f3440 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
+.gsap-motion .union-title b{animation:union-foil 6s ease-in-out 1.6s infinite}
+@keyframes union-foil{0%{background-position:100% 0}45%,100%{background-position:0 0}}

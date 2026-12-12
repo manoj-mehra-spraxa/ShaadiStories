@@ -8,6 +8,7 @@ import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Music2, Pause, Play, Co
 import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
 import ThreeCoverScene from './ThreeCoverScene';
+import UnionScene from './UnionScene';
 
 type Props = { invitation: Invitation; compact?: boolean; onRSVP?: () => void };
 const dateLabel = (value: string, options: Intl.DateTimeFormatOptions, fallback: string) =>
@@ -67,8 +68,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       // Stops the CSS entrance animations from overriding the GSAP tweens.
       root.classList.add('gsap-motion');
       cleanups.push(() => root.classList.remove('gsap-motion'));
+      const unionCard = root.querySelector<HTMLElement>('.union-card');
       const cover = root.querySelector('.invite-cover');
-      const coverImage = root.querySelector('.invite-cover img');
+      const coverImage = root.querySelector('.invite-cover:not(.union-card) img');
       const artwork = root.querySelector('.invite-top-art');
       const emblem = root.querySelector('.invite-emblem');
       const title = root.querySelector('.invite-inner h1');
@@ -77,10 +79,19 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       const petals = root.querySelectorAll('.floating-petals i');
       const chapters = root.querySelectorAll('.invite-chapter');
       const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      entrance.from(cover, { clipPath: 'inset(0 0 100% 0)', duration: 1.15 })
-        .from(coverImage, { scale: 1.22, filter: 'blur(8px)', duration: 1.7 }, '-=.85')
-        .from(artwork, { y: -35, opacity: 0, duration: .9 }, '-=1.1')
-        .from(emblem, { scale: 0, rotation: -90, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, '-=.5')
+      if (unionCard) {
+        entrance.from(unionCard, { rotateY: -24, rotateX: 8, y: 50, opacity: 0, transformPerspective: 900, duration: 1.3 })
+          .from('.union-title b', { letterSpacing: '.55em', opacity: 0, duration: 1.2 }, '-=.9')
+          .from('.union-title span', { y: 12, opacity: 0, duration: .6 }, '-=.6')
+          .from('.union-picture', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power4.inOut' }, '-=.7')
+          .from('.union-picture img', { scale: 1.3, duration: 1.8 }, '<')
+          .from('.union-names > *', { y: 26, opacity: 0, stagger: .14, duration: .8 }, '-=.9');
+      } else {
+        entrance.from(cover, { clipPath: 'inset(0 0 100% 0)', duration: 1.15 })
+          .from(coverImage, { scale: 1.22, filter: 'blur(8px)', duration: 1.7 }, '-=.85')
+          .from(artwork, { y: -35, opacity: 0, duration: .9 }, '-=1.1');
+      }
+      entrance.from(emblem, { scale: 0, rotation: -90, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, '-=.5')
         .from(splitNames?.chars || title, { y: 55, opacity: 0, filter: 'blur(9px)', stagger: .035, duration: .8 }, '-=.35')
         .from(intro, { y: 18, opacity: 0, stagger: .12, duration: .65 }, '-=.55')
         .from(petals, { y: -30, opacity: 0, scale: .4, stagger: .1, duration: .75 }, '-=.8');
@@ -173,20 +184,23 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
     {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN</span></button>}
     <div className='invitation-content'>
-    {!compact && opened && <ThreeDecor theme={template}/>}
+    {!compact && opened && template !== 'sacred-union' && <ThreeDecor theme={template}/>}
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
-    <div className={`invite-cover ${template === 'sacred-union' ? 'sacred-union-photo-cover' : ''}`} aria-label="Wedding invitation artwork">
-      {template === 'sacred-union' ? <>
-        <div className="sacred-hand-photo sacred-groom-photo"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/8164351/pexels-photo-8164351.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Groom's hand and embroidered traditional wedding sleeve"/></div>
-        <div className="sacred-hand-photo sacred-bride-photo"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/29169309/pexels-photo-29169309.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Bride's mehndi-adorned hands with wedding bangles"/></div>
-        <div className="sacred-union-seal" aria-hidden="true">✦</div>
-        <div className="sacred-union-heading"><span>WEDDING</span><span>INVITATION</span></div>
-      </> : <>
+    {template === 'sacred-union' ? <div className="invite-cover union-card">
+      <div className="union-title"><b>Wedding</b><span>Invitation</span></div>
+      <div className="union-picture">{i.cover_image ? <img loading="lazy" decoding="async" src={i.cover_image} alt={`${i.couple_one} and ${i.couple_two}`}/> : <>
+        <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/8164351/pexels-photo-8164351.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Groom's hand and embroidered traditional wedding sleeve"/>
+        <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/29169309/pexels-photo-29169309.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Bride's mehndi-adorned hands with wedding bangles"/>
+      </>}</div>
+      <div className="union-seal" aria-hidden="true">✦</div>
+      {!compact && opened && <UnionScene/>}
+      <div className="union-names"><strong>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</strong><small>{dateLabel(i.wedding_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</small></div>
+    </div> : <div className="invite-cover" aria-label="Wedding invitation artwork">
+
         <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
         {!compact && opened && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
-      </>}
-    </div>
+    </div>}
     <div className="invite-inner">
       {template !== 'minimal' && <div className="ganesh">{template === 'marigold' ? 'शुभ विवाह' : 'ॐ श्री गणेशाय नमः'}</div>}
       <div className="invite-emblem">{template === 'minimal' ? <Sparkles size={22} strokeWidth={1}/> : <Flower2 size={25} strokeWidth={1.15}/>}</div>
