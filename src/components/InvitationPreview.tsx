@@ -1,6 +1,8 @@
 import type { Invitation } from '../types';
 import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Music2, Pause, Play, Copy, Check } from 'lucide-react';
 import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
@@ -51,13 +53,44 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [copied, setCopied] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
   useEffect(() => {
-    const root = document.querySelector('.invite-preview:not(.compact)') || document.querySelector('.invite-preview');
+    if (compact) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const root = document.querySelector('.invite-preview:not(.compact)') as HTMLElement | null;
     if (!root) return;
-    const chapters = root.querySelectorAll('.invite-chapter');
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('chapter-visible'); observer.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
-    chapters.forEach(chapter => observer.observe(chapter));
-    return () => observer.disconnect();
-  }, [i.id]);
+    const ctx = gsap.context(() => {
+      const cover = root.querySelector('.invite-cover');
+      const coverImage = root.querySelector('.invite-cover img');
+      const artwork = root.querySelector('.invite-top-art');
+      const emblem = root.querySelector('.invite-emblem');
+      const title = root.querySelector('.invite-inner h1');
+      const intro = root.querySelectorAll('.invite-inner > .eyebrow, .invite-inner > .family, .invite-inner > .intro');
+      const petals = root.querySelectorAll('.floating-petals i');
+      const chapters = root.querySelectorAll('.invite-chapter');
+      const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      entrance.from(cover, { clipPath: 'inset(0 0 100% 0)', duration: 1.15 })
+        .from(coverImage, { scale: 1.22, filter: 'blur(8px)', duration: 1.7 }, '-=.85')
+        .from(artwork, { y: -35, opacity: 0, duration: .9 }, '-=1.1')
+        .from(emblem, { scale: 0, rotation: -90, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, '-=.5')
+        .from(title, { y: 55, opacity: 0, filter: 'blur(9px)', duration: 1.1 }, '-=.35')
+        .from(intro, { y: 18, opacity: 0, stagger: .12, duration: .65 }, '-=.55')
+        .from(petals, { y: -30, opacity: 0, scale: .4, stagger: .1, duration: .75 }, '-=.8');
+      if (coverImage) gsap.to(coverImage, { yPercent: 12, scale: 1.16, ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: 1 } });
+      chapters.forEach((chapter, index) => {
+        gsap.fromTo(chapter, { y: 65, opacity: 0, scale: .975, filter: 'blur(7px)' }, {
+          y: 0, opacity: 1, scale: 1, filter: 'blur(0px)', duration: .95, ease: 'power3.out',
+          scrollTrigger: { trigger: chapter, start: 'top 88%', end: 'top 54%', toggleActions: 'play none none reverse' },
+          delay: index * .025
+        });
+      });
+      const gallery = root.querySelectorAll('.gallery-tiles img');
+      if (gallery.length) gsap.from(gallery, { y: 85, rotate: (index) => index === 1 ? 0 : index === 0 ? -7 : 7, scale: .86, opacity: 0, stagger: .16, duration: 1, ease: 'back.out(1.35)', scrollTrigger: { trigger: '.memory-gallery', start: 'top 78%' } });
+      const thankYou = root.querySelector('.invite-thankyou h2');
+      if (thankYou) gsap.from(thankYou, { y: 45, letterSpacing: '18px', opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: thankYou, start: 'top 85%' } });
+      const rsvp = root.querySelector('.invite-rsvp');
+      if (rsvp) gsap.from(rsvp, { y: 30, scale: .92, opacity: 0, duration: .8, ease: 'back.out(1.7)', scrollTrigger: { trigger: rsvp, start: 'top 92%' } });
+    }, root);
+    return () => ctx.revert();
+  }, [i.id, compact]);
   async function toggleMusic() {
     const audio = audioRef.current;
     if (!audio || !i.music_url) return;
