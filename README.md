@@ -1,2 +1,59 @@
 # ShaadiStories
-Wedding Invitation Studio – React, TypeScript &amp; Supabase.
+
+A mobile-first digital wedding invitation studio built with React, TypeScript, Vite and Supabase. Customers can create invitation pages, customize names/dates/events/colors, publish a public slug, share a link and collect RSVP responses. Includes a dashboard and RSVP management view.
+
+## Stack
+- React 19 + TypeScript + Vite
+- Supabase Auth (email magic link), Postgres, Row Level Security and Storage
+- Local browser fallback when Supabase environment variables are not configured
+- Lucide icons and QR-ready public URL structure
+
+## Run locally
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+Open the Vite URL printed in the terminal. The app works in local demo mode without Supabase; demo drafts and RSVP replies are stored in the current browser's localStorage. This is for preview only, not production persistence.
+
+## Connect Supabase
+1. Create a free Supabase project.
+2. Open SQL Editor and run `supabase/schema.sql`.
+3. Copy Project URL and anon/public key from Project Settings → API.
+4. Put them in `.env.local`:
+   ```env
+   VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+   ```
+5. In Authentication → URL Configuration, add your local URL and production domain to allowed redirect URLs.
+6. Configure email delivery for production. Supabase's default email service is rate limited; use an SMTP provider for real customer traffic.
+7. Restart `npm run dev`.
+
+The schema enables RLS: authenticated owners manage their own invitations, public visitors can only read published invitations, and guests can submit RSVP responses only for published invitations. Owners can read RSVP responses for their own invitations.
+
+## Deploy (Netlify / Vercel)
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the hosting provider's environment variables.
+- Add an SPA fallback rewrite so deep links such as `/i/aarav-weds-anaya` serve `index.html`.
+- Configure the production domain in Supabase Auth redirect URLs.
+
+`netlify.toml` and `vercel.json` are included for SPA routing. Never put a Supabase service-role key in frontend environment variables. Only the anon key belongs in this client app; RLS is the security boundary.
+
+## Current implementation scope
+- Landing page, four template starting points, responsive dashboard and invitation editor
+- Live preview with names, family line, date, venue, events, story, hashtag and theme colors
+- Draft save, publish state, slug-based public invitation, guest RSVP and response list
+- Email magic-link sign-in when Supabase is configured
+- LocalStorage fallback for design/demo testing
+
+## Production hardening before taking payments
+- Add server-side image uploads and validation, image moderation and storage quotas
+- Add rate limiting / CAPTCHA for public RSVP endpoints
+- Add custom-domain support, SEO metadata per invitation and social share cards
+- Add transactional email notifications and RSVP export
+- Add payment provider only after pricing, tax, refund and webhook handling are defined
+- Add automated tests, error monitoring, backups and privacy/terms pages
+
+## License
+Private project starter. Replace sample imagery and copy with assets you own or are licensed to use before commercial launch.
