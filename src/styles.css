@@ -659,3 +659,21 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
  .invite-preview .invite-cover img{animation:none!important;transition:none!important}
  .invite-preview .invite-top-art:before{animation:none!important}
 }
+
+
+/* Interactive invitation envelope — same entry moment in editor and guest view. */
+.invitation-content{display:none;animation:invite-unfold .9s cubic-bezier(.2,.75,.2,1) both}
+.invite-preview.is-opened .invitation-content{display:block}
+.invite-envelope{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;min-height:520px;padding:48px 24px 40px;border:0;overflow:hidden;isolation:isolate;color:#f8eee4;background:radial-gradient(ellipse at 50% 35%,#8d4b54 0%,#602d3b 52%,#351e29 100%);perspective:1000px}
+.invite-envelope:before,.invite-envelope:after{content:"";position:absolute;inset:22px;border:1px solid #d9bd8a88;pointer-events:none}
+.invite-envelope:after{inset:31px;border-color:#e8d4ad33;transform:translateZ(-1px)}
+.envelope-kicker,.envelope-hint{font:10px 'DM Sans',sans-serif;letter-spacing:4px;color:#e9d5b4}
+.envelope-monogram{width:74px;height:74px;display:grid;place-items:center;border:1px solid #d8b67c;border-radius:50%;color:#e4c68e;box-shadow:0 0 0 8px #d8b67c14,0 0 38px #e6c98a25}
+.envelope-names{max-width:100%;font:clamp(24px,6vw,36px)/1.35 'Playfair Display',serif;text-align:center;overflow-wrap:anywhere;color:#fff8ef}
+.envelope-names i{font-size:.7em;color:#e0bd7c;font-weight:400}
+.envelope-seal{width:48px;height:48px;display:grid;place-items:center;margin-top:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9b77b,#9d6c3e 72%);border:2px solid #e7d09e;color:#fff1d4;font-size:23px;box-shadow:0 8px 24px #170e16aa;transform:translateZ(35px);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.invite-envelope:active .envelope-seal{transform:translateZ(65px) scale(1.12) rotate(12deg);box-shadow:0 16px 34px #170e16cc}
+.envelope-hint{margin-top:18px;font-size:9px}
+@keyframes invite-unfold{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:430px){.invite-envelope{min-height:420px;padding:36px 20px}.envelope-kicker{font-size:9px;letter-spacing:3px}}
+@media(prefers-reduced-motion:reduce){.invitation-content{animation:none}.envelope-seal{transition:none}}
