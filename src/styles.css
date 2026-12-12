@@ -754,3 +754,12 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .sacred-union-art .union-florals{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:5px}
 .sacred-union-art .union-rule{position:absolute;bottom:13px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#c7a05b,transparent)}
 @media(prefers-reduced-motion:reduce){.design-sacred-union *{scroll-behavior:auto}}
+
+/* Sacred Union: preserve the full portrait artwork and remove the generic cover overlays. */
+.design-sacred-union .invite-top-art{display:none}
+.design-sacred-union .invite-cover{height:auto!important;min-height:0!important;aspect-ratio:4/5;margin:0 0 22px;background:#fffaf2;overflow:hidden}
+.design-sacred-union .invite-cover img{width:100%;height:100%;object-fit:contain;object-position:center;animation:none!important;transform:none!important;filter:none!important}
+.design-sacred-union .invite-cover:after,.design-sacred-union .three-cover-scene,.design-sacred-union .cover-caption,.design-sacred-union .cover-scroll-cue{display:none!important}
+.design-sacred-union .invite-inner{background:#fffaf2}
+.design-sacred-union .invite-emblem{border-radius:50%;padding:12px}
+@media(max-width:680px){.design-sacred-union .invite-cover{height:auto!important;min-height:0!important;aspect-ratio:4/5}}
