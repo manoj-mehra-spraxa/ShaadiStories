@@ -737,3 +737,20 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(max-width:600px){.templates-section{padding-top:78px;padding-bottom:75px}.templates-section .template-grid{grid-template-columns:repeat(1,minmax(0,1fr));gap:22px;max-width:430px;margin:0 auto}.template-card{padding:8px 8px 14px}.template-image{aspect-ratio:4/5}.template-image>button{left:12px;right:12px;bottom:12px;min-height:44px;opacity:1;transform:none}.template-meta{min-height:76px;padding:14px 4px 4px}.template-meta h3{font-size:20px}.template-card:active{transform:scale(.985);box-shadow:0 9px 22px #42291b1c}.template-card:hover{transform:none}}
 @media(hover:none){.template-image>button{opacity:1;transform:none}.template-card:hover{transform:none}.template-card:hover .template-image img{transform:none}}
 @media(prefers-reduced-motion:reduce){.template-card,.template-card:before,.template-image img,.template-image>button,.template-card-rule{transition:none!important;animation:none!important}.template-card,.template-card:hover,.template-card:focus-within{transform:none!important}.template-card:hover:before,.template-card:focus-within:before{opacity:1}}
+
+/* Sacred Union — blue, crimson and heirloom-gold invitation */
+.design-sacred-union{--paper:#fffaf2;--accent:#8e2638}
+.design-sacred-union .invite-cover{background:#fffaf2}
+.design-sacred-union .invite-cover img{object-fit:cover;object-position:center}
+.design-sacred-union .invite-emblem{color:#a87831;border:1px solid #caa65e;background:#fff8e8}
+.design-sacred-union .ganesh{color:#8e2638}
+.design-sacred-union .invite-inner h1{color:#572632}
+.design-sacred-union .invite-inner h1 em{color:#b6873c}
+.design-sacred-union .ornament,.design-sacred-union .footer-note{color:#a87831}
+.design-sacred-union .venue-card{border-color:#c9a66a;background:linear-gradient(145deg,#fffdf8,#f6eee1)}
+.design-sacred-union .invite-rsvp{background:#8e2638;color:#fff8ed}
+.sacred-union-art{position:relative;height:100px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:#b48742}
+.sacred-union-art .union-sun{font-size:34px}
+.sacred-union-art .union-florals{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:5px}
+.sacred-union-art .union-rule{position:absolute;bottom:13px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#c7a05b,transparent)}
+@media(prefers-reduced-motion:reduce){.design-sacred-union *{scroll-behavior:auto}}
