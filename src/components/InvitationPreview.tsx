@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Music2, Pause, Play, Copy, Check } from 'lucide-react';
 import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
@@ -64,7 +65,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       const coverImage = root.querySelector('.invite-cover img');
       const artwork = root.querySelector('.invite-top-art');
       const emblem = root.querySelector('.invite-emblem');
-      const title = root.querySelector('.invite-inner h1');
+      const title = root.querySelector('.invite-inner h1');\n      const splitNames = title ? new SplitText(title, { type: 'chars', charsClass: 'invite-name-char' }) : null;\n      if (splitNames) ctx.add(() => splitNames.revert());
       const intro = root.querySelectorAll('.invite-inner > .eyebrow, .invite-inner > .family, .invite-inner > .intro');
       const petals = root.querySelectorAll('.floating-petals i');
       const chapters = root.querySelectorAll('.invite-chapter');
@@ -73,7 +74,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         .from(coverImage, { scale: 1.22, filter: 'blur(8px)', duration: 1.7 }, '-=.85')
         .from(artwork, { y: -35, opacity: 0, duration: .9 }, '-=1.1')
         .from(emblem, { scale: 0, rotation: -90, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, '-=.5')
-        .from(title, { y: 55, opacity: 0, filter: 'blur(9px)', duration: 1.1 }, '-=.35')
+        .from(splitNames?.chars || title, { y: 55, opacity: 0, filter: 'blur(9px)', stagger: .035, duration: .8 }, '-=.35')
         .from(intro, { y: 18, opacity: 0, stagger: .12, duration: .65 }, '-=.55')
         .from(petals, { y: -30, opacity: 0, scale: .4, stagger: .1, duration: .75 }, '-=.8');
       if (coverImage) gsap.to(coverImage, { yPercent: 12, scale: 1.16, ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: 1 } });
@@ -154,7 +155,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       if (rsvp) gsap.from(rsvp, { y: 30, scale: .92, opacity: 0, duration: .8, ease: 'back.out(1.7)', scrollTrigger: { trigger: rsvp, start: 'top 92%' } });
     }, root);
     return () => ctx.revert();
-  }, [i.id, compact]);
+  }, [i.id, compact, opened]);
   async function toggleMusic() {
     const audio = audioRef.current;
     if (!audio || !i.music_url) return;
@@ -171,7 +172,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
     <div className="invite-cover" aria-label="Wedding invitation artwork">
-      <img src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
+      <img loading="lazy" decoding="async" src={i.cover_image || ({ palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&q=88', sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?w=1200&q=88', garden: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88', elephant: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=88', blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=88', minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=88' } as Record<string,string>)[template] || 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=88'} alt="Wedding celebration scene"/>
       {!compact && <ThreeCoverScene theme={template}/>}<span className="cover-caption">A CELEBRATION OF TWO FAMILIES</span><span className="cover-scroll-cue"><i/> SCROLL TO EXPLORE <b>↓</b></span>
     </div>
     <div className="invite-inner">
@@ -190,7 +191,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
         <div className="event-place">{e.venue}</div>
       </div>)}</div>
       <div className="story-copy invite-chapter">{i.story}</div>
-      <section className="memory-gallery invite-chapter"><p className="gallery-script">moments we keep</p><h2>Our Gallery</h2><div className="gallery-tiles"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80" alt="Wedding memory"/><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Wedding flowers"/><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=500&q=80" alt="Wedding celebration"/></div><span className="gallery-count">A FEW MOMENTS TO REMEMBER</span></section>
+      <section className="memory-gallery invite-chapter"><p className="gallery-script">moments we keep</p><h2>Our Gallery</h2><div className="gallery-tiles"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80" alt="Wedding memory"/><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Wedding flowers"/><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=500&q=80" alt="Wedding celebration"/></div><span className="gallery-count">A FEW MOMENTS TO REMEMBER</span></section>
       {i.hashtag && <button className="invite-hashtag" onClick={copyHashtag} title="Copy wedding hashtag"><span>{i.hashtag}</span>{copied ? <Check size={14}/> : <Copy size={14}/>}</button>}
       <Heart className="invite-heart" size={19} fill="currentColor"/>
       <section className="invite-thankyou invite-chapter"><span>with love and gratitude</span><h2>Thank you</h2><p>for being part of our story</p></section>
