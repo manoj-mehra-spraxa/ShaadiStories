@@ -290,3 +290,141 @@
  .hero-image-main,.template-card,.feature-card{transition:none!important}
  .hero-three-scene{opacity:.12}
 }
+
+
+/* Photo-led Indian wedding invitation collections — mobile first */
+.invite-preview{width:100%;max-width:760px;margin-inline:auto;border-radius:3px;background:var(--paper);box-shadow:0 18px 55px #4a2c1c18;overflow:hidden}
+.invite-preview .invite-top-art{height:clamp(105px,25vw,210px);margin:0}
+.invite-cover{height:clamp(210px,66vw,510px);position:relative;overflow:hidden;margin:0 0 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--paper)),var(--paper))}
+.invite-cover:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#24171188)}
+.invite-cover img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;animation:cover-slow-zoom 24s ease-in-out infinite alternate}
+@keyframes cover-slow-zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.cover-caption{position:absolute;z-index:1;bottom:18px;left:16px;right:16px;text-align:center;color:#fff;font:9px 'DM Sans';letter-spacing:3px;text-shadow:0 2px 12px #0008}
+.invite-preview .invite-inner{padding:24px clamp(18px,6vw,66px) 38px}
+.invite-preview .ganesh{letter-spacing:2px}
+.family-blessing{margin:34px auto 30px;padding:25px 15px;border-top:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,transparent);max-width:500px;display:grid;gap:11px;text-align:center}
+.family-blessing span,.gallery-count{font:9px 'DM Sans';letter-spacing:3px;color:color-mix(in srgb,var(--accent) 78%,#6d6258)}
+.family-blessing b{font:clamp(16px,3vw,22px) 'Playfair Display';font-weight:500;line-height:1.5;color:var(--accent)}
+.family-blessing small{font:italic 14px 'Playfair Display';color:#86766c}
+.memory-gallery{margin:46px auto 32px;max-width:560px;text-align:center}
+.gallery-script{font:italic 18px 'Playfair Display';color:var(--accent);margin:0 0 5px}
+.memory-gallery h2{font:500 clamp(25px,5vw,38px) 'Playfair Display';color:var(--accent);margin:0 0 22px}
+.gallery-tiles{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:7px;align-items:center}
+.gallery-tiles img{width:100%;height:clamp(100px,28vw,190px);object-fit:cover;border-radius:2px;box-shadow:0 8px 22px #38231a18;transition:transform .5s,filter .5s}
+.gallery-tiles img:nth-child(1){transform:translateY(12px) rotate(-3deg)}
+.gallery-tiles img:nth-child(2){height:clamp(140px,38vw,245px);z-index:1}
+.gallery-tiles img:nth-child(3){transform:translateY(12px) rotate(3deg)}
+.gallery-tiles img:hover{transform:translateY(-5px) scale(1.035);filter:saturate(1.1)}
+.gallery-count{display:block;margin-top:23px;font-size:8px}
+.invite-thankyou{margin:44px auto 26px;text-align:center}
+.invite-thankyou span{font:italic 17px 'Playfair Display';color:var(--accent)}
+.invite-thankyou h2{font:500 clamp(35px,7vw,56px) 'Playfair Display';color:var(--accent);margin:8px 0}
+.invite-thankyou p{font:11px 'DM Sans';letter-spacing:2px;color:#8a7a70}
+.design-palace{--accent:#a66b45;background:linear-gradient(180deg,#f8e6d3,var(--paper) 36%);border-color:#d4b28e}
+.palace-art{background:linear-gradient(180deg,#e8c9a7,#f6e9da);position:relative;display:grid;place-items:center;color:#9e6d43}
+.palace-arch{font:clamp(90px,22vw,180px)/1 'Playfair Display';transform:scaleX(1.7);text-shadow:0 3px #fff8}
+.palace-sun{position:absolute;top:15%;font-size:30px;animation:flower-turn 30s linear infinite}
+.palace-vines{position:absolute;bottom:13%;font-size:clamp(17px,4vw,27px);letter-spacing:7px}
+.design-sacred{background:linear-gradient(180deg,#f2d9bd,var(--paper) 34%);border-color:#c9975f}
+.sacred-art{position:relative;background:linear-gradient(180deg,#e9c69a,#f7ead8);display:grid;place-items:center;color:#983f36}
+.sacred-toran{position:absolute;top:13%;font-size:clamp(14px,4vw,24px);letter-spacing:2px}
+.sacred-diya{font:clamp(65px,15vw,105px) 'Playfair Display';color:#a34b36;text-shadow:0 3px 0 #e6bd7e}
+.sacred-border{position:absolute;inset:12px;border:1px solid #b98a55;outline:1px solid #b98a5555;outline-offset:4px}
+.design-garden{background:linear-gradient(180deg,#e6eadb,var(--paper) 35%);border-color:#a8b092}
+.garden-art{position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#dbe2cc,#f2e9d9);color:#60734e}
+.garden-vine{position:absolute;font-size:clamp(75px,18vw,130px);opacity:.65}
+.vine-a{left:3%;top:4%;transform:rotate(-28deg)}.vine-b{right:3%;top:4%;transform:scaleX(-1) rotate(-28deg)}
+.garden-bloom{font-size:clamp(22px,6vw,38px);letter-spacing:7px}
+.design-elephant{background:linear-gradient(180deg,#f0d6ce,var(--paper) 35%);border-color:#bd8a72}
+.elephant-art{position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#e9c7bb,#f7e8dc);color:#a64f55}
+.elephant-medallion{width:clamp(70px,18vw,110px);height:clamp(70px,18vw,110px);border:2px double #b88c59;border-radius:50%;display:grid;place-items:center;font-size:42px;background:#f5dfc7;box-shadow:0 9px 25px #5b30251c}
+.elephant-procession{position:absolute;bottom:10%;font-size:clamp(25px,7vw,48px);letter-spacing:12px;color:#9a6550}
+.elephant-flower{position:absolute;top:12%;font-size:23px;color:#b36d72}
+.design-palace .invite-rsvp,.design-sacred .invite-rsvp,.design-garden .invite-rsvp,.design-elephant .invite-rsvp{border-color:var(--accent);color:var(--accent)}
+.design-palace .invite-rsvp:hover,.design-sacred .invite-rsvp:hover,.design-garden .invite-rsvp:hover,.design-elephant .invite-rsvp:hover{background:var(--accent);color:var(--paper)}
+/* Mobile-first layout: thumb-friendly controls and full-width editorial sections */
+@media(max-width:680px){
+ .site-header{height:66px;padding:0 17px}
+ .brand{font-size:19px;gap:8px}.brand-mark{width:34px;height:34px}
+ .brand small{font-size:7px;letter-spacing:1.1px}
+ .mobile-menu{display:grid;place-items:center;width:42px;height:42px;color:var(--wine)}
+ .site-header nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px;background:#fffdfa;box-shadow:0 18px 28px #35231a18;gap:0;align-items:stretch}
+ .site-header nav.open{display:flex;flex-direction:column}
+ .site-header nav>a,.site-header nav>button{padding:14px 9px;border-bottom:1px solid #eee5de;justify-content:flex-start}
+ .page-wrap{padding-left:19px;padding-right:19px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:25px;min-height:auto;padding-top:39px;padding-bottom:42px}
+ .hero h1{font-size:clamp(43px,12vw,58px);letter-spacing:-1.8px;margin:21px 0 14px}
+ .hero-copy>p{font-size:14px;line-height:1.75}
+ .hero-actions{gap:17px;flex-wrap:wrap;margin-top:23px}
+ .hero-actions .primary-btn{min-height:48px}
+ .hero-proof{margin-top:27px}
+ .hero-visual{height:390px;width:100%;padding:0 16px 0 0}
+ .hero-image-main{width:92%;border-radius:145px 145px 4px 4px}
+ .floating-note{right:-2px;bottom:47px;padding:12px 14px}
+ .hero-stamp{right:1px;top:25px;width:70px;height:70px;font-size:7px}
+ .hero-side-label{display:none}
+ .trust-strip{height:auto;padding:17px 20px;gap:10px 15px;flex-wrap:wrap;font-size:9px}
+ .trust-strip>span{width:100%;text-align:center}
+ .atelier-band{padding:67px 18px}
+ .atelier-band h2{font-size:clamp(30px,8vw,40px)}
+ .templates-section{padding-top:68px;padding-bottom:65px}
+ .section-intro{display:block;margin-bottom:26px}
+ .section-intro h2,.features-copy h2{font-size:38px}
+ .section-intro>p{font-size:12px;margin-top:15px}
+ .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .template-image{height:clamp(180px,58vw,270px)}
+ .template-image>button{opacity:1;transform:none;left:8px;right:8px;bottom:8px;padding:10px 6px;font-size:10px}
+ .template-image>span{top:8px;left:8px;padding:6px 8px;font-size:8px}
+ .template-meta{align-items:flex-start;gap:6px;padding-top:10px}
+ .template-meta h3{font-size:16px;line-height:1.2}
+ .template-meta p{font-size:9px;line-height:1.45}
+ .swatch-pair{display:none}
+ .how-section{padding:68px 0}
+ .steps-grid{grid-template-columns:1fr;gap:25px;margin-top:36px}
+ .steps-grid article{padding-top:19px}
+ .steps-grid article>span{top:18px}
+ .steps-grid h3{font-size:21px}
+ .features-section{grid-template-columns:1fr;gap:38px;padding-top:70px;padding-bottom:78px}
+ .feature-photo{height:300px}
+ .feature-detail{left:9px;bottom:20px;min-width:0;max-width:90%;padding:16px}
+ .feature-detail b{font-size:18px}
+ .closing-cta{padding:70px 18px}
+ .closing-cta h2{font-size:42px}
+ .site-footer{padding:25px 19px;gap:12px;flex-wrap:wrap}
+ .site-footer p{order:3;width:100%;margin:0}
+ .dashboard{padding-top:38px;padding-bottom:65px}
+ .dash-head{align-items:flex-start;gap:18px;flex-direction:column}
+ .dash-head h1,.dashboard>h1{font-size:39px}
+ .stats-grid{gap:8px;margin:25px 0}
+ .stats-grid>div{padding:12px 9px;grid-template-columns:1fr;gap:7px}
+ .stats-grid>div>span{width:30px;height:30px}.stats-grid b{font-size:22px}.stats-grid small{font-size:9px}
+ .invitation-grid{grid-template-columns:1fr}
+ .list-toolbar{gap:12px;align-items:flex-start;flex-direction:column}
+ .search-box,.search-box input{width:100%}
+ .editor-header{height:auto;min-height:64px;padding:9px 12px;gap:8px;flex-wrap:wrap}
+ .editor-header>div:nth-child(2){font-size:13px}
+ .editor-actions{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .editor-actions button{padding:11px 6px;font-size:10px;min-height:42px}
+ .editor-body{display:flex;flex-direction:column;padding:0 12px 90px;gap:16px}
+ .editor-panel{width:100%;order:1;padding:16px 14px}
+ .preview-stage{width:100%;order:2;padding:12px 0}
+ .preview-toolbar{font-size:10px}
+ .phone-frame{width:100%;max-width:440px;margin:auto;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+ .phone-frame .invite-preview{width:100%;border-radius:3px}
+ .editor-shell .editor-tabs{position:sticky;top:0;z-index:8;background:#fffdfa}
+ .editor-shell .form-stack{gap:13px}
+ .editor-shell .form-stack input,.editor-shell .form-stack textarea,.editor-shell .form-stack select{min-height:45px;font-size:16px}
+ .public-page{padding:12px 10px 35px}
+ .public-page .invite-preview{border-radius:3px}
+ .public-actions{padding:5px 3px 12px}
+ .public-bottom{padding:18px 3px}
+ .rsvp-row{grid-template-columns:1fr auto;gap:10px}
+}
+@media(min-width:681px) and (max-width:980px){
+ .template-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{gap:4%;min-height:570px}
+ .hero-visual{height:430px}
+ .site-header{padding-inline:28px}
+ .site-header nav{gap:17px}
+}
+@media(prefers-reduced-motion:reduce){.invite-cover img{animation:none}.gallery-tiles img{transition:none}}
