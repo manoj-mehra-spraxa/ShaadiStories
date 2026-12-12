@@ -5,8 +5,7 @@ import InvitationPreview from './InvitationPreview';
 import { uid, saveInvitation } from '../lib/data';
 
 function makeSlug(value: string) {
-  return value.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
 }
 
 export default function Editor({ initial, onBack, onSaved }: {
