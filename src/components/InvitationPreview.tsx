@@ -49,13 +49,14 @@ function downloadCalendar(i: Invitation) {
 export default function InvitationPreview({ invitation: i, compact = false, onRSVP }: Props) {
   const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant'].includes(i.template) ? i.template : 'royal';
   const audioRef = useRef<HTMLAudioElement>(null);
+  const previewRef = useRef<HTMLElement>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
   useEffect(() => {
     if (compact) return;
     gsap.registerPlugin(ScrollTrigger);
-    const root = document.querySelector('.invite-preview:not(.compact)') as HTMLElement | null;
+    const root = previewRef.current;
     if (!root) return;
     const ctx = gsap.context(() => {
       const cover = root.querySelector('.invite-cover');
@@ -126,6 +127,20 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
           action.removeEventListener('blur', settle);
         });
       });
+      const cover = root.querySelector('.invite-cover');
+      if (cover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const move = (event: PointerEvent) => {
+          if (event.pointerType === 'touch') return;
+          const rect = cover.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          gsap.to(cover, { rotateY: x * 4, rotateX: -y * 3, transformPerspective: 900, transformOrigin: 'center center', duration: .65, ease: 'power2.out', overwrite: true });
+        };
+        const reset = () => gsap.to(cover, { rotateX: 0, rotateY: 0, duration: .9, ease: 'elastic.out(1,.55)', overwrite: true });
+        cover.addEventListener('pointermove', move);
+        cover.addEventListener('pointerleave', reset);
+        ctx.add(() => { cover.removeEventListener('pointermove', move); cover.removeEventListener('pointerleave', reset); });
+      }
       const titleAccent = root.querySelector('.invite-inner h1 em');
       if (titleAccent) gsap.from(titleAccent, {
         scale: 0, rotation: -35, opacity: 0, duration: .65, ease: 'back.out(2)',
@@ -149,7 +164,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     try { await navigator.clipboard.writeText(i.hashtag); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
-  return <article className={`invite-preview design-${template} ${compact ? 'compact' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
+  return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
     <ThreeDecor theme={template} compact={compact}/>
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
