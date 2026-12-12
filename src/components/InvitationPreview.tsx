@@ -178,7 +178,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       <div className="invite-emblem">{template === 'minimal' ? <Sparkles size={22} strokeWidth={1}/> : <Flower2 size={25} strokeWidth={1.15}/>}</div>
       <p className="eyebrow">{template === 'minimal' ? 'A CELEBRATION OF LOVE' : 'THE WEDDING CELEBRATION OF'}</p>
       <h1>{i.couple_one || 'Your Name'} <em>&</em><br/>{i.couple_two || 'Your Name'}</h1>
-      <p className="family">{i.family_line}</p><p className="intro">{i.intro}</p><div className="family-blessing invite-chapter"><span>WITH THE BLESSINGS OF</span><b>{i.family_line || "Together with our families"}</b><small>request the honour of your presence</small></div>
+      <p className="intro">{i.intro}</p><div className="family-blessing invite-chapter"><span>WITH THE BLESSINGS OF</span><b>{i.family_line || "Together with our families"}</b><small>request the honour of your presence</small></div>
       <div className="ornament" aria-hidden="true">{template === 'minimal' ? '—  ✳  —' : template === 'blush' ? '❀  ·  ❧  ·  ❀' : template === 'marigold' ? '✺  ✿  ✺  ✿  ✺' : '✧ ───── ❀ ───── ✧'}</div>
       <p className="date-line">{dateLabel(i.wedding_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</p>
       {i.wedding_date && <Countdown date={i.wedding_date}/>}
