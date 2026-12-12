@@ -677,3 +677,34 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 @keyframes invite-unfold{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media(max-width:430px){.invite-envelope{min-height:420px;padding:36px 20px}.envelope-kicker{font-size:9px;letter-spacing:3px}}
 @media(prefers-reduced-motion:reduce){.invitation-content{animation:none}.envelope-seal{transition:none}}
+
+
+/* Cinematic chapter treatments: tactile countdown, venue, timeline and gallery. */
+.invite-preview .venue-card{width:100%;margin:22px auto 28px;padding:24px 18px 20px;text-align:center;border:1px solid color-mix(in srgb,var(--accent) 28%,#c7a36b);background:linear-gradient(145deg,#fffaf4aa,#ead9c533);box-shadow:0 14px 36px #482b1a12;transition:transform .6s,box-shadow .6s}
+.invite-preview .venue-card.chapter-visible{transform:translateY(-3px);box-shadow:0 20px 42px #482b1a1c}
+.invite-preview .venue-kicker{font:10px 'DM Sans';letter-spacing:2.5px;color:var(--accent)}
+.invite-preview .venue-line{font:clamp(18px,4vw,25px) 'Playfair Display';line-height:1.35;margin:12px 0 5px;color:#49342f}
+.invite-preview .address-line{font-size:12px;line-height:1.6;margin-bottom:13px}
+.invite-preview .invite-map-link{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid color-mix(in srgb,var(--accent) 35%,#c7a36b);border-radius:30px;font-size:11px;color:var(--accent)}
+.invite-preview .invite-map-link svg{animation:pin-drop 2.4s ease-in-out infinite}
+@keyframes pin-drop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-6px)}88%{transform:translateY(1px)}}
+.invite-preview .invite-countdown>div{perspective:700px}
+.invite-preview .invite-countdown span{padding:10px 4px 8px;background:linear-gradient(145deg,#fffaf3,#eadbc9);border:1px solid #c9a87988;border-radius:4px;box-shadow:0 5px 12px #4b2b1a16;transform-style:preserve-3d}
+.invite-preview .invite-countdown strong{font-size:clamp(20px,5vw,29px);color:#5d3038}
+.invite-preview .invite-countdown small{font-size:9px;letter-spacing:1px;color:#765f51}
+.invite-preview .event-list{position:relative;border:0;padding-left:22px}
+.invite-preview .event-list:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(#b18a4a,#8c3948,#b18a4a)}
+.invite-preview .event-row{position:relative;padding:17px 13px;margin:0 0 12px;border:1px solid #cbb18d77;background:linear-gradient(120deg,#fffaf5,#f2e7db);box-shadow:0 8px 20px #4b2b1a0d;transition:transform .55s,box-shadow .55s}
+.invite-preview .event-row:before{content:"";position:absolute;left:-22px;top:23px;width:9px;height:9px;border:2px solid #b18a4a;border-radius:50%;background:var(--paper)}
+.invite-preview .event-row strong{font-size:16px;color:#57343b}
+.invite-preview .event-row span,.invite-preview .event-place{font-size:11px;line-height:1.5;color:#66534a}
+.invite-preview .gallery-tiles{perspective:900px;gap:10px}
+.invite-preview .gallery-tiles img{border:3px solid #fff9f1;box-shadow:0 12px 28px #3c241a22;object-fit:cover}
+.invite-preview .gallery-tiles img:nth-child(1){transform:translateY(10px) rotateY(13deg) rotateZ(-4deg) scale(.94)}
+.invite-preview .gallery-tiles img:nth-child(2){transform:translateZ(28px) scale(1.04);z-index:1}
+.invite-preview .gallery-tiles img:nth-child(3){transform:translateY(10px) rotateY(-13deg) rotateZ(4deg) scale(.94)}
+.invite-preview .invite-heart{margin:20px auto;color:var(--accent);animation:heart-beat 2.4s ease-in-out infinite}
+@keyframes heart-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}}
+.invite-preview .invite-hashtag{display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid color-mix(in srgb,var(--accent) 36%,#c7a36b);background:#fff9f1;color:var(--accent);font-size:12px}
+@media(max-width:360px){.invite-preview .invite-inner{padding-left:15px;padding-right:15px}.invite-preview .event-row{gap:7px;padding:13px 9px}.invite-preview .event-row strong{font-size:14px}.invite-preview .event-row span,.invite-preview .event-place{font-size:10px}.invite-preview .invite-countdown>div{gap:4px}.invite-preview .invite-countdown strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.invite-preview .invite-map-link svg,.invite-preview .invite-heart{animation:none}.invite-preview .venue-card,.invite-preview .event-row{transition:none}}
