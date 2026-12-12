@@ -184,8 +184,8 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       <div className="ornament" aria-hidden="true">{template === 'minimal' ? '—  ✳  —' : template === 'blush' ? '❀  ·  ❧  ·  ❀' : template === 'marigold' ? '✺  ✿  ✺  ✿  ✺' : '✧ ───── ❀ ───── ✧'}</div>
       <p className="date-line">{dateLabel(i.wedding_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</p>
       {i.wedding_date && <Countdown date={i.wedding_date}/>}
-      <p className="venue-line">{i.venue}</p><p className="address-line">{i.address}</p>
-      {hasLocation && <a className="invite-map-link" href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={14}/> View venue on map</a>}
+      <div className="venue-card invite-chapter"><span className="venue-kicker">THE CELEBRATION</span><p className="venue-line">{i.venue}</p><p className="address-line">{i.address}</p>
+      {hasLocation && <a className="invite-map-link" href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={14}/> View venue on map</a>}</div>
       <div className="event-list invite-chapter">{i.events.map(e => <div className="event-row" key={e.id}>
         <div><strong>{e.title}</strong><span>{dateLabel(e.date, { day: 'numeric', month: 'short' }, 'Date to be announced')} · {e.time}</span></div>
         <div className="event-place">{e.venue}</div>
