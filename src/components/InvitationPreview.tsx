@@ -44,7 +44,7 @@ function downloadCalendar(i: Invitation) {
 }
 
 export default function InvitationPreview({ invitation: i, compact = false, onRSVP }: Props) {
-  const template = ['royal', 'blush', 'minimal', 'marigold'].includes(i.template) ? i.template : 'royal';
+  const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant'].includes(i.template) ? i.template : 'royal';
   const audioRef = useRef<HTMLAudioElement>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
