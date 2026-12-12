@@ -14,7 +14,7 @@
 
 ## Not yet production-connected
 - Supabase project credentials and schema have not been applied to a real Supabase project
-- No live deployment or repository push has been performed
+- GitHub repository commits are being made directly through the connected GitHub integration; live hosting deployment has not been verified
 - Local demo mode uses the browser's localStorage and is not shared between devices
 - Payments, transactional email, custom domains, automated moderation, and admin/operator role management are future work
 
