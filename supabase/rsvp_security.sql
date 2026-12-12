@@ -58,3 +58,11 @@ grant execute on function public.consume_rsvp_rate_limit(text, uuid, integer, in
 drop policy if exists "Guests can submit RSVP to published invitations" on public.rsvps;
 revoke insert on public.rsvps from anon, authenticated;
 grant select on public.rsvps to authenticated;
+
+drop policy if exists "Owners can delete RSVP responses" on public.rsvps;
+create policy "Owners can delete RSVP responses" on public.rsvps
+for delete to authenticated
+using (exists (
+  select 1 from public.invitations i
+  where i.id = invitation_id and i.owner_id = auth.uid()
+));
