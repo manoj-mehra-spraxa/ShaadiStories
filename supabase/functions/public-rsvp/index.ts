@@ -73,8 +73,7 @@ Deno.serve(async (req: Request) => {
   if (invitationError) return response(500, { error: 'Could not verify this invitation.' });
   if (!invitation) return response(404, { error: 'This invitation is unavailable.' });
 
-  const forwardedFor = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '';
-  const clientIp = forwardedFor || req.headers.get('x-real-ip') || 'unknown';
+  const clientIp = req.headers.get('cf-connecting-ip') || req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   const ipHash = await sha256(ipSalt + ':' + clientIp);
 
   const { data: allowed, error: limitError } = await supabase.rpc('consume_rsvp_rate_limit', {
