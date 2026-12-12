@@ -84,7 +84,7 @@ export default function Editor({ initial, onBack, onSaved }: {
   return <div className="editor-shell">
     <header className="editor-header">
       <button className="icon-btn" onClick={onBack} aria-label="Back to invitations"><ArrowLeft size={18}/></button>
-      <div><b>Invitation editor</b><small>Save your changes as you go</small></div>
+      <div className="editor-heading"><b>Invitation editor</b><small>Live preview updates as you edit</small></div>
       <div className="editor-actions">
         <button className="secondary-btn" onClick={() => setPreview(v => !v)} aria-pressed={preview}><Eye size={16}/>{preview ? 'Edit' : 'Preview'}</button>
         <button className="primary-btn" disabled={saving} onClick={() => void save(false)}><Save size={16}/>{saving ? 'Saving…' : 'Save draft'}</button>
@@ -126,13 +126,12 @@ export default function Editor({ initial, onBack, onSaved }: {
           </div>)}
         </div>}
         {tab === 'style' && <div className="form-stack">
-          <h2>Make it beautiful</h2><p className="muted">Choose a complete visual style. Each design has its own artwork, typography and decorative details.</p>
+          <h2>Make it beautiful</h2><p className="muted">Choose a complete visual style. Your invitation cover is crafted with elegant CSS artwork, not background photos.</p><div className="cover-style-note"><span aria-hidden="true">✦</span><div><b>Photo-free by design</b><small>Layered borders, soft gradients and ornamental details keep the focus on your names.</small></div></div>
           <label>Template<select value={i.template} onChange={e => { const template = e.target.value; patch({ template, ...(designPalettes[template] || {}) }); }}>
             <option value="rajwada">Rajwada · Illustrated palace story</option><option value="royal">The Royal Heirloom · Arch & gold</option><option value="blush">Blush Garden · Botanical florals</option><option value="minimal">Modern Minimal · Editorial lines</option><option value="marigold">Marigold Mehfil · Festive toran</option><option value="palace">The Palace Procession · Palace garden</option><option value="sacred">Sacred Vows · Temple heritage</option><option value="garden">Secret Garden · Botanical</option><option value="elephant">Royal Baraat · Procession</option><option value="sacred-union">Sacred Union · Divine blue & crimson</option>
           </select></label>
           <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
-          <label>Cover image URL<input type="url" maxLength={1000} value={i.cover_image} onChange={e => patch({ cover_image: e.target.value })} placeholder="https://..."/></label>
           <label>Background music URL (optional)<input type="url" maxLength={1000} value={i.music_url} onChange={e => patch({ music_url: e.target.value })} placeholder="https://...mp3"/></label>
           <div className="template-swatches">
             <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948', template: 'royal' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
