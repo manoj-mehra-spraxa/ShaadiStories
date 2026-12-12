@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Copy, Check, MapPin, MessageCircle, Mail, Sh
 import type { Invitation } from '../types';
 import Countdown from './Countdown';
 import UnionScene from './UnionScene';
-import { GardenDivider, LotusPond, PalaceScene } from './RajwadaArt';
+import { GatewayFrame, PhotoBand, rajwadaPhotos } from './RajwadaArt';
 
 type Props = { invitation: Invitation; compact: boolean; opened: boolean; actions: ReactNode };
 const photos = [
@@ -33,17 +33,15 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.raj-layer, .raj-toran', { y: (n: number) => 40 + n * 22, opacity: 0, duration: 1.3, stagger: .12, ease: 'power3.out' });
-      gsap.utils.toArray<SVGGElement>('.raj-layer').forEach(layer => {
-        gsap.to(layer, { yPercent: Number(layer.dataset.depth) / 6, ease: 'none', scrollTrigger: { trigger: '.raj-hero', start: 'top top', end: 'bottom top', scrub: .6 } });
-      });
+      gsap.from('.raj-photo', { scale: 1.25, duration: 2.2, ease: 'power3.out' });
+      gsap.from('.raj-frame', { scale: 1.12, opacity: 0, transformOrigin: '50% 30%', duration: 1.5, ease: 'power3.out' });
+      gsap.to('.raj-photo', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.raj-hero', start: 'top top', end: 'bottom top', scrub: .6 } });
       gsap.utils.toArray<HTMLElement>('.raj-reveal').forEach(section => {
         gsap.from(section.children, { y: 36, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 85%' } });
       });
-      gsap.utils.toArray<SVGElement>('.raj-divider').forEach(art => {
-        gsap.from(art, { scale: .9, opacity: 0, transformOrigin: '50% 100%', duration: 1.1, scrollTrigger: { trigger: art, start: 'top 92%' } });
+      gsap.utils.toArray<HTMLElement>('.raj-band').forEach(band => {
+        gsap.fromTo(band.querySelector('img'), { yPercent: -8, scale: 1.18 }, { yPercent: 8, scale: 1.18, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: .6 } });
       });
-      gsap.to('.raj-flame', { scaleY: 1.25, transformOrigin: '50% 100%', duration: .45, repeat: -1, yoyo: true, stagger: .13 });
     }, node);
     return () => media.revert();
   }, [i.id, compact, opened]);
@@ -69,7 +67,8 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
 
   return <div className="raj" ref={root}>
     <header className="raj-hero">
-      <PalaceScene/>
+      <img className="raj-photo" decoding="async" src={i.cover_image || rajwadaPhotos.palace} alt="Wedding venue"/>
+      <GatewayFrame/>
       {!compact && opened && <UnionScene/>}
     </header>
 
@@ -82,7 +81,7 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
       <p className="raj-text">{i.intro}</p>
     </section>
 
-    <GardenDivider/>
+    <PhotoBand arch src={rajwadaPhotos.arches}/>
     <section className="raj-block raj-reveal">
       <p className="raj-script">save the date</p>
       <h2>{dateLabel(i.wedding_date, { day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</h2>
@@ -107,7 +106,6 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
       <a className="raj-pill" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`}><MapPin size={15}/> View on map</a>
     </section>}
 
-    <GardenDivider/>
     {i.story && <section className="raj-block raj-reveal"><p className="raj-script">how it began</p><h2>Our Story</h2><p className="raj-text">{i.story}</p></section>}
 
     <section className="raj-gallery">
@@ -139,6 +137,6 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
         </div>
       </>}
     </section>
-    <LotusPond/>
+    <PhotoBand src={rajwadaPhotos.lotus}/>
   </div>;
 }
