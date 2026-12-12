@@ -65,7 +65,8 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       const coverImage = root.querySelector('.invite-cover img');
       const artwork = root.querySelector('.invite-top-art');
       const emblem = root.querySelector('.invite-emblem');
-      const title = root.querySelector('.invite-inner h1');\n      const splitNames = title ? new SplitText(title, { type: 'chars', charsClass: 'invite-name-char' }) : null;\n      if (splitNames) ctx.add(() => splitNames.revert());
+      const title = root.querySelector('.invite-inner h1');
+      const splitNames = title ? new SplitText(title, { type: 'chars', charsClass: 'invite-name-char' }) : null;\n      if (splitNames) ctx.add(() => splitNames.revert());
       const intro = root.querySelectorAll('.invite-inner > .eyebrow, .invite-inner > .family, .invite-inner > .intro');
       const petals = root.querySelectorAll('.floating-petals i');
       const chapters = root.querySelectorAll('.invite-chapter');
@@ -167,7 +168,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     try { await navigator.clipboard.writeText(i.hashtag); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
-  return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>\n    {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN</span></button>}\n    <div className='invitation-content'>
+  return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
+    {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN</span></button>}
+    <div className='invitation-content'>
     {!compact && <ThreeDecor theme={template}/>}
     <div className="floating-petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✦</i><i>✿</i></div>
     <TopArtwork template={template}/>
