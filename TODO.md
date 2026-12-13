@@ -87,3 +87,51 @@ This checklist tracks work that is not yet complete in the current repository. P
 - Move an item to Done only after the feature is implemented and verified.
 - Keep architecture documentation in [ARCHITECTURE.md](./ARCHITECTURE.md) aligned with shipped code.
 - Do not mark a feature complete based only on a UI mock or placeholder field.
+
+## P1 — Visual direction and experience redesign (next design milestone)
+
+### Design direction — approved constraints
+- [ ] Move the landing page toward a premium, editorial wedding-studio experience: clear story-first hierarchy, fewer competing decorative elements, stronger photography and calmer whitespace.
+- [ ] Use **AI-generated, photorealistic wedding photography and visual assets** as the primary imagery. Do not use illustrated artwork, clip-art, hand-drawn floral ornaments, emoji/glyph decorations or generic vector wedding art.
+- [ ] Create a consistent AI image set for the hero, each template card, feature section and invitation cover/gallery. Keep real people, Indian wedding settings, fabric, jewellery, architecture, lighting and skin tones natural; avoid text, logos, watermarks and artificial-looking faces inside generated images.
+- [ ] Replace the current mixed Unsplash/placeholder/SVG image set with owned, consistently art-directed AI-generated assets. Keep image URLs/assets centralized so they can be replaced without editing page markup.
+- [ ] Treat UI elements as interface components, not artwork: use real image crops, typography, borders, subtle gradients and restrained CSS geometry. Remove ornamental Unicode symbols where they act as fake illustrations.
+
+### Proposed landing-page layout
+- [ ] **Header:** compact sticky navigation, clear primary action (“Create invitation”), secondary “Explore designs”; mobile menu remains accessible and easy to close.
+- [ ] **Hero:** two-column editorial composition on desktop (copy + one strong AI wedding photograph); on mobile stack copy, CTA and image in that order. Keep one primary CTA and one low-emphasis preview/explore link.
+- [ ] **Trust strip:** concise proof points directly after hero; avoid decorative filler.
+- [ ] **Template discovery:** section intro + category filters + responsive image-led cards. Desktop 3–4 columns, tablet 2 columns, mobile 2 columns only when card text and CTA remain readable; otherwise 1 column. Use consistent image ratios and visible touch-friendly actions.
+- [ ] **How it works:** three short numbered steps with simple line icons and clear outcomes.
+- [ ] **Feature showcase:** one large real product preview/editor screenshot paired with concise benefits; avoid floating UI fragments that do not demonstrate the product.
+- [ ] **Closing CTA + footer:** one decisive action, compact footer, no oversized decorative flower/ornament artwork.
+- [ ] **Dashboard/editor/public invitation:** use the same type, spacing, color and button system; prioritize task clarity and preview visibility over ornamental styling.
+
+### Motion system — purposeful, restrained and performant
+- [ ] Define one motion language across the landing page, template cards, editor and public invitation. Motion must explain hierarchy or state, not decorate every element.
+- [ ] Hero entrance: 500–700 ms total, opacity + 16–24 px vertical movement; stagger children by 70–100 ms. Avoid large 3D rotations and long intro delays.
+- [ ] Scroll reveals: 450–650 ms, translateY 20–28 px, once per section; avoid reversing/replaying content on every small scroll movement.
+- [ ] Template cards: hover lift 3–4 px and image scale 1.02–1.035 over 220–300 ms; no card tilt on touch devices. Keep CTA visible on keyboard focus and touch.
+- [ ] Primary buttons: 160–220 ms color/position feedback; pressed scale 0.98. Never delay the action behind animation.
+- [ ] Invitation opening: one short cover reveal (700–1000 ms), then names and event details; scroll sections use subtle fade/translate only. Avoid continuous floating petals, repeated rotations and competing entrance effects.
+- [ ] Three.js scene: optional progressive enhancement only. Pause rendering when off-screen or tab-hidden, respect reduced motion, and provide a static photographic fallback on low-power/mobile devices.
+- [ ] Respect `prefers-reduced-motion` in every animation system (GSAP, CSS, Three.js and Framer Motion); remove continuous loops and parallax when enabled.
+- [ ] Keep animations on transform/opacity where possible; avoid animating layout dimensions, heavy blur, large filters or expensive clip-path effects on mobile.
+
+### Design-system and responsive acceptance checks
+- [ ] Establish 8 pt spacing tokens; base page gutters 24 px mobile / 40 px tablet / 64 px desktop; content max-width 1280 px.
+- [ ] Typography: display 48–64 px desktop / 36–44 px mobile; body 15–16 px; supporting copy never below 12 px for essential content.
+- [ ] Use a restrained palette: paper `#FCFAF6`, ink `#292225`, wine `#692C40`, muted text `#766B6B`, gold accent `#B68D58`, border `#E9E0D7`. Verify text contrast before release.
+- [ ] Standardize radii (12 px controls, 16–20 px cards), focus rings, hover/pressed/disabled states and 44 px minimum touch targets.
+- [ ] Define and test loading, empty, error, disabled and success states for dashboard, template loading, editor save/publish and RSVP flows.
+- [ ] Verify layouts at 360 px, 390 px, 768 px, 1024 px and 1440 px; test keyboard navigation, visible focus, screen-reader labels and reduced motion.
+
+### Codebase review findings to resolve during redesign
+- [ ] Consolidate overlapping styling layers in `src/styles.css` and `src/premium.css`; remove duplicate/conflicting rules after visual regression checks.
+- [ ] Audit the current GSAP + CSS + Framer Motion animation ownership to prevent multiple systems animating the same element.
+- [ ] Fix the Three.js scene lifecycle: stop its animation loop when off-screen/tab-hidden, avoid continuous work under reduced motion, and ensure renderer/material/geometry cleanup remains complete.
+- [ ] Replace decorative glyph-based invitation headers in `InvitationPreview.tsx` and related template components with image-led, AI-generated visual compositions; retain accessible text content and editable invitation data.
+- [ ] Remove duplicate template imagery and ensure every template has its own art-directed image, alt text and responsive crop.
+- [ ] Add visual regression screenshots for landing, template gallery, dashboard, editor, public invitation and RSVP states before and after the redesign.
+
+**Asset rule:** AI-generated photography and photo-real visual elements only for decorative/hero/template imagery. No stock artwork, illustration packs, clip art, ornamental SVG drawings or text baked into images. Product UI controls and functional icons remain native components.
