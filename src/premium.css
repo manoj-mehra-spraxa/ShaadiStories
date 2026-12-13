@@ -690,7 +690,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
  .preview-controls{width:100%;justify-content:space-between}
  .preview-controls button{flex:1;min-height:40px;padding-inline:7px}
  .preview-controls .preview-reset{flex:0 0 40px}
- .phone-frame{max-width:min(100%,400px)!important;border-width:6px;border-radius:27px}
+ .phone-frame{max-width:100%!important;border-width:6px;border-radius:27px}
  .phone-frame .invite-inner{padding-left:20px;padding-right:20px}
  .phone-frame .invite-inner h1{font-size:clamp(28px,8vw,38px)}
  .phone-frame .invite-envelope{min-height:460px;padding:38px 22px}
@@ -741,4 +741,18 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 }
 @media(prefers-reduced-motion:reduce){
   .editor-actions button,.phone-frame{transition:none!important}
+}
+
+
+/* Keep preview-size controls meaningful on mobile: inline width is the selected device size. */
+@media(max-width:680px){
+  .preview-stage .phone-frame{width:100%;max-width:100%!important;margin-inline:auto}
+  .preview-stage .phone-frame[style*="max-width: 320px"]{max-width:min(320px,100%)!important}
+  .preview-stage .phone-frame[style*="max-width: 360px"]{max-width:min(360px,100%)!important}
+  .preview-stage .phone-frame[style*="max-width: 400px"]{max-width:min(400px,100%)!important}
+}
+@media(max-width:380px){
+  .preview-stage .phone-frame[style*="max-width: 320px"],
+  .preview-stage .phone-frame[style*="max-width: 360px"],
+  .preview-stage .phone-frame[style*="max-width: 400px"]{max-width:100%!important}
 }
