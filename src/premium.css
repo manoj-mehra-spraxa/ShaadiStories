@@ -793,13 +793,16 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 
 .music-library{display:grid;gap:12px;margin-top:8px}
 .music-library-results{display:grid;gap:8px;max-height:340px;overflow:auto}
-.music-library-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e8ddd2;border-radius:12px;background:#fffdf9}
-.music-library-result>div{display:grid;gap:4px;min-width:0}
+.music-library-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e8ddd2;border-radius:12px;background:#fffdf9;transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease}
+.music-library-result.is-selected{border:2px solid #8e394f;background:#fff7f3;box-shadow:0 0 0 3px rgba(142,57,79,.09)}
+.music-library-result>div{display:grid;gap:6px;min-width:0;flex:1}
 .music-library-result b,.music-selected b{font-size:13px;color:#382c2b}
 .music-library-result span,.music-selected span{font-size:11px;color:#766b6b}
-.music-library-result button{flex:none;min-height:40px;padding:8px 12px;border:1px solid #d9c3b7;border-radius:999px;background:#fff;color:#692c40;font-size:12px;font-weight:700}
+.music-track-audio{display:block;width:min(100%,280px);height:36px;margin-top:3px;accent-color:#78354b}
+.music-library-result button{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:44px;padding:8px 12px;border:1px solid #d9c3b7;border-radius:999px;background:#fff;color:#692c40;font-size:12px;font-weight:700}
+.music-library-result button.is-selected{border-color:#8e394f;background:#8e394f;color:#fff}
 .music-selected{display:grid;gap:5px;padding:12px;border:1px solid #cdb69f;border-radius:12px;background:#fffaf2}
 .music-selected a,.music-attribution a{color:#692c40;font-size:12px;text-decoration:underline}
 .music-attribution{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto;color:#766b6b;font-size:11px;text-align:center}
 .music-library-result button:focus-visible,.music-library button:focus-visible{outline:3px solid #b68d58;outline-offset:3px}
-@media(max-width:600px){.music-library-result{align-items:flex-start}.music-library-result button{min-height:44px}}
+@media(max-width:600px){.music-library-result{align-items:flex-start;flex-wrap:wrap}.music-library-result>div{flex-basis:100%}.music-library-result button{min-height:44px;margin-left:auto}.music-track-audio{width:100%}}
