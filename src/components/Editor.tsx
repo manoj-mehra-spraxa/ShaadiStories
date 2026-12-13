@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Youtube } from 'lucide-react';
+import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Youtube, Check } from 'lucide-react';
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
 import { uid, saveInvitation } from '../lib/data';
@@ -164,7 +164,7 @@ export default function Editor({ initial, onBack, onSaved }: {
 <label>Search by mood, genre or instrument<input value={musicQuery} onChange={e=>setMusicQuery(e.target.value)} placeholder="romantic piano, acoustic guitar"/></label>
 <button type="button" className="youtube-preview-toggle" disabled={musicSearching} onClick={()=>void searchLibrary()}>{musicSearching ? 'Searching…' : 'Search free music'}</button>
 {musicSearchError && <small role="status">{musicSearchError}</small>}
-{musicResults.map((track:any)=><article className="music-library-result" key={track.id}><div><b>{track.title || 'Untitled track'}</b><span>{track.creator || 'Unknown artist'} · {String(track.license).toUpperCase()}</span></div><button type="button" onClick={()=>patch({music_track_url:track.url,music_track_title:track.title || 'Untitled track',music_track_artist:track.creator || 'Unknown artist',music_track_license:track.license,music_track_license_url:track.license_url,music_track_page_url:track.foreign_landing_url})}>Use track</button></article>)}
+{musicResults.map((track:any)=>{const selected=i.music_source === 'library' && i.music_track_url === track.url;return <article className={`music-library-result ${selected ? 'is-selected' : ''}`} key={track.id}><div className="music-track-info"><b>{track.title || 'Untitled track'}</b><span>{track.creator || 'Unknown artist'} · {String(track.license).toUpperCase()}</span><audio className="music-track-audio" controls preload="none" src={track.url} aria-label={`Preview ${track.title || 'audio track'}`}>Your browser does not support audio playback.</audio></div><button type="button" aria-pressed={selected} className={selected ? 'is-selected' : ''} onClick={()=>patch({music_track_url:track.url,music_track_title:track.title || 'Untitled track',music_track_artist:track.creator || 'Unknown artist',music_track_license:track.license,music_track_license_url:track.license_url,music_track_page_url:track.foreign_landing_url})}>{selected ? <><Check size={14}/> Selected</> : 'Use track'}</button></article>})}
 {i.music_track_url && <div className="music-selected"><b>Selected: {i.music_track_title}</b><span>{i.music_track_artist}</span><a href={i.music_track_page_url} target="_blank" rel="noreferrer">View source and licence</a></div>}
 <small className="muted">CC0 and CC BY commercial-use tracks only. Audio streams from its source; no files are stored by ShaadiStories.</small>
 </div> : <>
