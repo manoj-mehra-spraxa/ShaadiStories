@@ -72,7 +72,10 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [audioNeedsTap, setAudioNeedsTap] = useState(false);
   const youtubeId = parseYouTubeVideoId(i.music_url);
+  const usesLibraryTrack = i.music_source === 'library' && Boolean(i.music_track_url);
   const youtubeEmbedUrl = youtubeId ? buildYouTubeEmbedUrl(youtubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, true) : '';
   const youtubeWatchUrl = youtubeId ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(youtubeId) : '';
   useLayoutEffect(() => {
@@ -186,16 +189,23 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     try { await navigator.clipboard.writeText(i.hashtag); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
+  function openInvitation() {
+    setOpened(true);
+    if (usesLibraryTrack && audioRef.current) void audioRef.current.play().then(() => setAudioNeedsTap(false)).catch(() => setAudioNeedsTap(true));
+    else if (youtubeEmbedUrl) setYoutubeOpen(true);
+  }
   const controls = <>
       <div className="invite-interactions">
         {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
         {youtubeEmbedUrl && <button className="invite-action" onClick={() => setYoutubeOpen(v => !v)}>{youtubeOpen ? <Pause size={15}/> : <Play size={15}/>} {youtubeOpen ? "Close music player" : "Listen to our song"}</button>}
       </div>
       {youtubeOpen && youtubeEmbedUrl && <div className="youtube-player-wrap"><div className="youtube-player-heading"><b>Our wedding soundtrack</b><span>Tap play inside the YouTube player to listen.</span></div><iframe title={`Wedding soundtrack for ${i.couple_one} and ${i.couple_two}`} src={youtubeEmbedUrl} loading="eager" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><div className="youtube-player-footer"><span>Playback is provided by YouTube.</span><a href={youtubeWatchUrl} target="_blank" rel="noopener noreferrer">Open in YouTube <span aria-hidden="true">↗</span></a></div></div>}
+      {usesLibraryTrack && audioNeedsTap && <button type="button" className="invite-action" onClick={() => void audioRef.current?.play().then(() => setAudioNeedsTap(false)).catch(() => setAudioNeedsTap(true))}><Play size={15}/> Play music</button>}
+      {usesLibraryTrack && <div className="music-attribution"><span>♪ {i.music_track_title} · {i.music_track_artist}</span>{i.music_track_license === 'by' && <a href={i.music_track_license_url} target="_blank" rel="noreferrer">Creative Commons Attribution</a>}<a href={i.music_track_page_url} target="_blank" rel="noreferrer">Track source</a></div>}
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
   </>;
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
-    {!opened && <button className='invite-envelope' type='button' onClick={() => setOpened(true)} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-family'>{i.family_line || 'Together with their families'}</span><span className='envelope-date'>{dateLabel(i.wedding_date, { day: 'numeric', month: 'long', year: 'numeric' }, 'A day to remember')}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN <i aria-hidden='true'>↓</i></span></button>}
+    {!opened && <button className='invite-envelope' type='button' onClick={openInvitation} aria-label='Open wedding invitation'><span className='envelope-kicker'>YOU ARE INVITED</span><span className='envelope-monogram'><Flower2 size={27}/></span><span className='envelope-names'>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span><span className='envelope-family'>{i.family_line || 'Together with their families'}</span><span className='envelope-date'>{dateLabel(i.wedding_date, { day: 'numeric', month: 'long', year: 'numeric' }, 'A day to remember')}</span><span className='envelope-seal'>✿</span><span className='envelope-hint'>TAP TO OPEN <i aria-hidden='true'>↓</i></span></button>}
     <div className='invitation-content'>
     {template === 'rajwada' ? <RajwadaInvitation invitation={i} compact={compact} opened={opened} actions={controls}/> : <>
     {!compact && opened && template !== 'sacred-union' && <ThreeDecor theme={template}/>}
@@ -268,5 +278,6 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     <div className="invite-bottom-ornament" aria-hidden="true"><span>✦</span><i/><span>{template === 'marigold' ? '✿' : '❀'}</span><i/><span>✦</span></div>
     </>}
     </div>
+    {usesLibraryTrack && <audio ref={audioRef} src={i.music_track_url} preload="none" loop aria-label="Wedding background music" />}
   </article>;
 }
