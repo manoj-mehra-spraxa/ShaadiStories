@@ -199,7 +199,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
           else void audio.play().then(() => { setAudioNeedsTap(false); setAudioPlaying(true); }).catch(() => { setAudioNeedsTap(true); setAudioPlaying(false); });
         }}>{audioPlaying ? <Pause size={15}/> : <Play size={15}/>} {audioPlaying ? 'Pause music' : 'Play wedding music'}</button>}
       </div>
-      {usesLibraryTrack && <div className="music-attribution"><span>♪ {i.music_track_title} · {i.music_track_artist}</span>{i.music_track_license === 'by' && <a href={i.music_track_license_url} target="_blank" rel="noreferrer">Creative Commons Attribution</a>}<a href={i.music_track_page_url} target="_blank" rel="noreferrer">Track source</a></div>}
+      {usesLibraryTrack && <div className="music-attribution"><span>♪ {i.music_track_title} · {i.music_track_artist}</span>{i.music_track_attribution && <span>{i.music_track_attribution}</span>}<a href={i.music_track_license_url || i.music_track_page_url} target="_blank" rel="noreferrer">{i.music_track_license.toUpperCase()} licence</a><a href={i.music_track_page_url} target="_blank" rel="noreferrer">Track source</a></div>}
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
   </>;
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
