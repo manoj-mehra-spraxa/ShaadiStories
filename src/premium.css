@@ -806,3 +806,14 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .music-attribution{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto;color:#766b6b;font-size:11px;text-align:center}
 .music-library-result button:focus-visible,.music-library button:focus-visible{outline:3px solid #b68d58;outline-offset:3px}
 @media(max-width:600px){.music-library-result{align-items:flex-start;flex-wrap:wrap}.music-library-result>div{flex-basis:100%}.music-library-result button{min-height:44px;margin-left:auto}.music-track-audio{width:100%}}
+
+
+/* Regional music library filters */
+.music-category-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.music-category-chips button{min-height:40px;padding:8px 14px;border:1px solid #e3d7cc;border-radius:999px;background:#fffdf9;color:#62514f;font:inherit;font-size:14px;cursor:pointer}
+.music-category-chips button.active{background:#71384c;border-color:#71384c;color:#fff}
+.music-category-chips button:focus-visible,.music-library-result button:focus-visible{outline:3px solid #b98a62;outline-offset:3px}
+.music-selected{border:1.5px solid #bda98f;background:#fffaf2;border-radius:18px;padding:16px;display:grid;gap:8px}
+.music-selected b{display:flex;align-items:center;gap:8px}
+.music-library-result.is-selected{border-color:#8c3948;background:#fff8f4;box-shadow:0 0 0 2px #8c39481c}
+@media(prefers-reduced-motion:no-preference){.music-library-result{transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}}
