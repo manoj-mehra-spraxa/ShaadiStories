@@ -35,8 +35,26 @@ export default function Editor({ initial, onBack, onSaved }: {
   const [previewWidth, setPreviewWidth] = useState(360);
   const [previewRevision, setPreviewRevision] = useState(0);
   const [youtubePreviewOpen, setYoutubePreviewOpen] = useState(false);
+  const [musicQuery, setMusicQuery] = useState('romantic piano');
+  const [musicResults, setMusicResults] = useState<any[]>([]);
+  const [musicSearching, setMusicSearching] = useState(false);
+  const [musicSearchError, setMusicSearchError] = useState('');
   const patch = (p: Partial<Invitation>) => setI(v => ({ ...v, ...p }));
   const validYouTubeId = parseYouTubeVideoId(i.music_url);
+  async function searchLibrary() {
+    if (!musicQuery.trim()) return;
+    setMusicSearching(true); setMusicSearchError(''); setMusicResults([]);
+    try {
+      const params = new URLSearchParams({ q: musicQuery.trim(), category: 'music', license: 'cc0,by', license_type: 'commercial', page_size: '12', filter_dead: 'true' });
+      const response = await fetch('https://api.openverse.org/v1/audio/?' + params.toString());
+      if (!response.ok) throw new Error('Music library is temporarily unavailable.');
+      const payload = await response.json();
+      const results = (payload.results || []).filter((track: any) => track.url && track.url.startsWith('https://') && ['cc0','by'].includes(track.license));
+      setMusicResults(results);
+      if (!results.length) setMusicSearchError('No CC0 or CC BY tracks found. Try another search.');
+    } catch (error) { setMusicSearchError(error instanceof Error ? error.message : 'Music search failed.'); }
+    finally { setMusicSearching(false); }
+  }
   const patchEvent = (id: string, p: Partial<EventItem>) =>
     setI(v => ({ ...v, events: v.events.map(event => event.id === id ? { ...event, ...p } : event) }));
 
@@ -48,8 +66,8 @@ export default function Editor({ initial, onBack, onSaved }: {
       setTab('details');
       return;
     }
-    if (i.music_url.trim() && !validYouTubeId) { setMsg('Enter a valid YouTube video URL, or clear the field to remove music.'); setTab('style'); return; }
-    if (i.music_url.trim() && (!Number.isInteger(i.music_start_seconds) || !Number.isInteger(i.music_end_seconds) || i.music_start_seconds < 0 || i.music_end_seconds < 0 || i.music_start_seconds > MAX_YOUTUBE_SECONDS || i.music_end_seconds > MAX_YOUTUBE_SECONDS || (i.music_end_seconds > 0 && i.music_end_seconds <= i.music_start_seconds))) { setMsg('Check the soundtrack trim: use whole seconds, and make the end later than the start. Set end to 0 to play to the end.'); setTab('style'); return; }
+    if (i.music_source !== 'library' && i.music_url.trim() && !validYouTubeId) { setMsg('Enter a valid YouTube video URL, or clear the field to remove music.'); setTab('style'); return; }
+    if (i.music_source !== 'library' && i.music_url.trim() && (!Number.isInteger(i.music_start_seconds) || !Number.isInteger(i.music_end_seconds) || i.music_start_seconds < 0 || i.music_end_seconds < 0 || i.music_start_seconds > MAX_YOUTUBE_SECONDS || i.music_end_seconds > MAX_YOUTUBE_SECONDS || (i.music_end_seconds > 0 && i.music_end_seconds <= i.music_start_seconds))) { setMsg('Check the soundtrack trim: use whole seconds, and make the end later than the start. Set end to 0 to play to the end.'); setTab('style'); return; }
     if (publish && !i.wedding_date) {
       setMsg('Add your wedding date before publishing.');
       setTab('details');
@@ -139,8 +157,24 @@ export default function Editor({ initial, onBack, onSaved }: {
           </select></label>
           <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
-          <div className="youtube-music-editor"><div className="youtube-music-heading"><Youtube size={19}/><div><b>Wedding soundtrack</b><small>YouTube only. Choose the section guests will hear.</small></div></div><label>YouTube video URL<input type="url" inputMode="url" autoCapitalize="none" maxLength={1000} value={i.music_url} onChange={e => { patch({ music_url: e.target.value }); setYoutubePreviewOpen(false); }} placeholder="https://www.youtube.com/watch?v=..."/></label><div className="youtube-trim-grid"><label>Start · seconds<input type="number" min={0} max={MAX_YOUTUBE_SECONDS} step={1} inputMode="numeric" value={i.music_start_seconds ?? 0} onChange={e => patch({ music_start_seconds: Math.min(MAX_YOUTUBE_SECONDS, Math.max(0, Math.floor(Number(e.target.value) || 0))) })}/></label><label>End · seconds<input type="number" min={0} max={MAX_YOUTUBE_SECONDS} step={1} inputMode="numeric" value={i.music_end_seconds ?? 60} onChange={e => patch({ music_end_seconds: Math.min(MAX_YOUTUBE_SECONDS, Math.max(0, Math.floor(Number(e.target.value) || 0))) })}/></label></div><small className="muted">Use seconds. Example: 35 to 95 plays a 60-second section. Set End to 0 to play until the video ends. Playback uses YouTube’s official player.</small>{i.music_url && <div className={validYouTubeId ? "youtube-url-status valid" : "youtube-url-status invalid"} role="status">{validYouTubeId ? "YouTube video link recognised" : "This link is not a supported YouTube video URL"}</div>}{validYouTubeId && <><button type="button" className="youtube-preview-toggle" aria-expanded={youtubePreviewOpen} onClick={() => setYoutubePreviewOpen(v => !v)}>{youtubePreviewOpen ? "Hide clip preview" : "Preview selected clip"}</button>{youtubePreviewOpen && <div className="youtube-editor-preview"><iframe title="Preview selected wedding soundtrack clip" src={buildYouTubeEmbedUrl(validYouTubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, true)} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><small>Preview starts at {i.music_start_seconds ?? 0}s and {i.music_end_seconds ? `ends at ${i.music_end_seconds}s` : "plays to the end"}.</small></div>}</>}<button type="button" className="youtube-clear" onClick={() => { patch({ music_url: "", music_start_seconds: 0, music_end_seconds: 60 }); setYoutubePreviewOpen(false); }}>Remove background music</button></div>
-          <div className="template-swatches">
+          <div className="youtube-music-editor">
+<div className="youtube-music-heading"><Youtube size={19}/><div><b>Wedding soundtrack</b><small>YouTube or free, openly licensed music.</small></div></div>
+<label>Music source<select value={i.music_source || 'youtube'} onChange={e => patch({music_source:e.target.value as 'youtube'|'library'})}><option value="youtube">YouTube video</option><option value="library">Free music library</option></select></label>
+{i.music_source === 'library' ? <div className="music-library">
+<label>Search by mood, genre or instrument<input value={musicQuery} onChange={e=>setMusicQuery(e.target.value)} placeholder="romantic piano, acoustic guitar"/></label>
+<button type="button" className="youtube-preview-toggle" disabled={musicSearching} onClick={()=>void searchLibrary()}>{musicSearching ? 'Searching…' : 'Search free music'}</button>
+{musicSearchError && <small role="status">{musicSearchError}</small>}
+{musicResults.map((track:any)=><article className="music-library-result" key={track.id}><div><b>{track.title || 'Untitled track'}</b><span>{track.creator || 'Unknown artist'} · {String(track.license).toUpperCase()}</span></div><button type="button" onClick={()=>patch({music_track_url:track.url,music_track_title:track.title || 'Untitled track',music_track_artist:track.creator || 'Unknown artist',music_track_license:track.license,music_track_license_url:track.license_url,music_track_page_url:track.foreign_landing_url})}>Use track</button></article>)}
+{i.music_track_url && <div className="music-selected"><b>Selected: {i.music_track_title}</b><span>{i.music_track_artist}</span><a href={i.music_track_page_url} target="_blank" rel="noreferrer">View source and licence</a></div>}
+<small className="muted">CC0 and CC BY commercial-use tracks only. Audio streams from its source; no files are stored by ShaadiStories.</small>
+</div> : <>
+<label>YouTube video URL<input type="url" inputMode="url" autoCapitalize="none" maxLength={1000} value={i.music_url} onChange={e=>{patch({music_url:e.target.value});setYoutubePreviewOpen(false)}} placeholder="https://www.youtube.com/watch?v=..."/></label>
+<div className="youtube-trim-grid"><label>Start · seconds<input type="number" min={0} max={MAX_YOUTUBE_SECONDS} step={1} value={i.music_start_seconds ?? 0} onChange={e=>patch({music_start_seconds:Math.max(0,Math.floor(Number(e.target.value)||0))})}/></label><label>End · seconds<input type="number" min={0} max={MAX_YOUTUBE_SECONDS} step={1} value={i.music_end_seconds ?? 60} onChange={e=>patch({music_end_seconds:Math.max(0,Math.floor(Number(e.target.value)||0))})}/></label></div>
+{validYouTubeId && <button type="button" className="youtube-preview-toggle" onClick={()=>setYoutubePreviewOpen(v=>!v)}>{youtubePreviewOpen ? 'Hide clip preview' : 'Preview selected clip'}</button>}
+{validYouTubeId && youtubePreviewOpen && <div className="youtube-editor-preview"><iframe title="YouTube music preview" src={buildYouTubeEmbedUrl(validYouTubeId,i.music_start_seconds ?? 0,i.music_end_seconds ?? 60,true)} allow="autoplay; encrypted-media"/></div>}
+</>}
+<button type="button" className="youtube-clear" onClick={()=>patch({music_url:'',music_source:'youtube',music_track_url:'',music_track_title:'',music_track_artist:'',music_track_license:'',music_track_license_url:'',music_track_page_url:'',music_start_seconds:0,music_end_seconds:60})}>Remove background music</button>
+</div><div className="template-swatches">
             <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948', template: 'royal' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
             <button type="button" onClick={() => patch({ theme: '#fff5ef', accent: '#bd796d', template: 'blush' })}><i style={{ background: '#fff5ef' }}/><i style={{ background: '#bd796d' }}/>Blush</button>
             <button type="button" onClick={() => patch({ theme: '#f5f0e8', accent: '#6e6a58', template: 'minimal' })}><i style={{ background: '#f5f0e8' }}/><i style={{ background: '#6e6a58' }}/>Minimal</button>
