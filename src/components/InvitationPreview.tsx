@@ -12,6 +12,20 @@ import UnionScene from './UnionScene';
 import RajwadaInvitation from './RajwadaInvitation';
 
 type Props = { invitation: Invitation; compact?: boolean; onRSVP?: () => void };
+
+const coverPhotos: Record<string, string> = {
+  rajwada: 'https://images.unsplash.com/photo-1649878920043-785e8410536d?auto=format&fit=crop&w=1200&q=85',
+  royal: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=85',
+  blush: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
+  minimal: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85',
+  marigold: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85',
+  palace: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1200&q=85',
+  sacred: 'https://images.unsplash.com/photo-1597157639073-69284dc0fdaf?auto=format&fit=crop&w=1200&q=85',
+  garden: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
+  elephant: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=85',
+  'sacred-union': 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
+};
+
 const dateLabel = (value: string, options: Intl.DateTimeFormatOptions, fallback: string) =>
   value ? new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', options) : fallback;
 
@@ -196,7 +210,8 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       <div className="union-seal" aria-hidden="true">✦</div>
       {!compact && opened && <UnionScene/>}
       <div className="union-names"><strong>{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</strong><small>{dateLabel(i.wedding_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</small></div>
-    </div> : <div className={`invite-cover cover-art cover-art-${template}`} aria-label={`Decorative wedding invitation cover for ${i.couple_one} and ${i.couple_two}`}>
+    </div> : <div className={`invite-cover cover-art cover-art-${template}`}>
+        <img className="cover-photo" src={coverPhotos[template]} alt={`Indian wedding setting for ${i.couple_one || "the couple"} and ${i.couple_two || "the couple"}`} loading="lazy" decoding="async"/>
         <span className="cover-art-kicker">THE WEDDING CELEBRATION</span>
         <span className="cover-art-medallion"><Flower2 size={42} strokeWidth={1}/></span>
         <span className="cover-art-names">{i.couple_one || 'Your Name'} <i>&</i> {i.couple_two || 'Your Name'}</span>
