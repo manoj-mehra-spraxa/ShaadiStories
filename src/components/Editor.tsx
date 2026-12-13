@@ -97,10 +97,18 @@ export default function Editor({ initial, onBack, onSaved }: {
       onSaved(next);
       setMsg(publish ? 'Your invitation is published!' : 'Draft saved successfully.');
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unable to save your invitation.';
-      setMsg(/duplicate key|unique constraint|slug/i.test(message)
-        ? 'This invitation link is already taken. Change the slug and try again.'
-        : message);
+      const failure = error as { message?: string; details?: string; hint?: string; code?: string };
+      const message = typeof failure?.message === 'string' ? failure.message : error instanceof Error ? error.message : String(error || 'Unknown save error');
+      const diagnostic = [message, failure?.details, failure?.hint].filter(Boolean).join(' · ');
+      if (failure?.code === '23505' || /duplicate key|unique constraint/i.test(diagnostic)) {
+        setMsg(/slug/i.test(diagnostic) ? 'This invitation link is already taken. Change the public slug and try again.' : 'This invitation already exists. Refresh your invitations and try again.');
+      } else if (failure?.code === '42501' || /row-level security|permission denied/i.test(diagnostic)) {
+        setMsg('You do not have permission to save this invitation. Please sign out and sign in again, then retry.');
+      } else if (/JWT|token.*expired|session.*missing/i.test(diagnostic)) {
+        setMsg('Your session may have expired. Sign in again, then save your invitation.');
+      } else {
+        setMsg(`Save failed${failure?.code ? ` (${failure.code})` : ''}: ${diagnostic || 'Unknown database error'}`);
+      }
     } finally {
       setSaving(false);
     }
