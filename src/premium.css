@@ -662,3 +662,37 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
   .template-card:hover{transform:none!important}
   .template-card:hover .template-image img{transform:none}
 }
+
+/* Invitation preview — photo-led cover, readable typography and useful controls. */
+.phone-frame{width:100%;transition:max-width .22s ease}
+.phone-frame .invite-preview.compact{width:100%;max-width:none;border-radius:0}
+.phone-frame .invite-cover{isolation:isolate;background:#5b3b3b}
+.phone-frame .invite-cover .cover-photo{position:absolute;z-index:-1;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;animation:none!important}
+.phone-frame .invite-cover:after{z-index:0;background:linear-gradient(180deg,rgba(24,15,18,.08) 12%,rgba(24,15,18,.12) 42%,rgba(24,15,18,.76) 100%)}
+.phone-frame .cover-art-kicker,.phone-frame .cover-art-medallion,.phone-frame .cover-art-names,.phone-frame .cover-art-date,.phone-frame .cover-caption,.phone-frame .cover-scroll-cue{z-index:1}
+.phone-frame .cover-art-kicker,.phone-frame .cover-art-names,.phone-frame .cover-art-date,.phone-frame .cover-caption{color:#fffaf4;text-shadow:0 2px 14px rgba(25,12,16,.7)}
+.phone-frame .invite-inner{padding:28px clamp(20px,6%,32px) 34px}
+.phone-frame .invite-inner h1{max-width:100%;font-size:clamp(30px,8.5vw,44px);line-height:1.16;overflow-wrap:anywhere}
+.phone-frame .invite-inner .eyebrow,.phone-frame .family-blessing span,.phone-frame .gallery-count{font-size:10px;line-height:1.5;letter-spacing:.12em}
+.phone-frame .intro,.phone-frame .family-blessing b,.phone-frame .family-blessing small,.phone-frame .story-copy{font-size:clamp(13px,3.7vw,16px);line-height:1.65}
+.phone-frame .date-line{font-size:clamp(15px,4vw,18px);line-height:1.5}
+.phone-frame .address-line,.phone-frame .event-row span,.phone-frame .venue-kicker{font-size:12px;line-height:1.55}
+.preview-toolbar{align-items:center;gap:12px;flex-wrap:wrap}
+.preview-controls{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #e8dfd6;border-radius:999px;background:#fffefa}
+.preview-controls button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#766b6b;font:600 10px/1 'DM Sans',sans-serif;cursor:pointer}
+.preview-controls button.active{background:#692c40;color:#fffaf4}
+.preview-controls button:focus-visible{outline:2px solid #b68d58;outline-offset:2px}
+.preview-controls .preview-reset{width:34px;padding:0;border-left:1px solid #e8dfd6;border-radius:0 999px 999px 0}
+.preview-controls svg{width:14px;height:14px}
+@media(max-width:680px){
+ .preview-stage{padding:18px 10px 40px;overflow-x:hidden}
+ .preview-toolbar{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:12px}
+ .preview-controls{width:100%;justify-content:space-between}
+ .preview-controls button{flex:1;min-height:40px;padding-inline:7px}
+ .preview-controls .preview-reset{flex:0 0 40px}
+ .phone-frame{max-width:min(100%,400px)!important;border-width:6px;border-radius:27px}
+ .phone-frame .invite-inner{padding-left:20px;padding-right:20px}
+ .phone-frame .invite-inner h1{font-size:clamp(28px,8vw,38px)}
+ .phone-frame .invite-envelope{min-height:460px;padding:38px 22px}
+}
+@media(prefers-reduced-motion:reduce){.phone-frame,.preview-controls button{transition:none!important}}
