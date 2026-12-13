@@ -779,3 +779,14 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .youtube-editor-preview iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#21191b}
 .youtube-editor-preview small{color:#766b6b;font-size:11px;line-height:1.5}
 @media(max-width:680px){.youtube-preview-toggle{width:100%}.youtube-editor-preview{padding:8px}}
+
+/* Public YouTube playback: explicit play controls and an accessible fallback. */
+.youtube-player-wrap{display:grid;gap:10px;width:100%;max-width:720px;margin:16px auto;padding:14px;border:1px solid #e8ddd2;border-radius:16px;background:#fffdf9;box-shadow:0 10px 28px rgba(45,29,30,.07)}
+.youtube-player-heading{display:grid;gap:4px}
+.youtube-player-heading b{color:#382c2b;font-size:14px}
+.youtube-player-heading span,.youtube-player-footer>span{color:#766b6b;font-size:12px;line-height:1.5}
+.youtube-player-wrap iframe{display:block;width:100%;aspect-ratio:16/9;min-height:180px;border:0;border-radius:10px;background:#21191b}
+.youtube-player-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.youtube-player-footer a{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 13px;border:1px solid #e4d5c7;border-radius:999px;color:#692c40;font-size:12px;font-weight:700;text-decoration:none}
+.youtube-player-footer a:focus-visible{outline:3px solid #b68d58;outline-offset:3px}
+@media(max-width:680px){.youtube-player-wrap{padding:10px;margin:12px 0}.youtube-player-wrap iframe{min-height:0}.youtube-player-footer{align-items:flex-start;flex-direction:column;gap:5px}}
