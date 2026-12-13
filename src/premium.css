@@ -696,3 +696,49 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
  .phone-frame .invite-envelope{min-height:460px;padding:38px 22px}
 }
 @media(prefers-reduced-motion:reduce){.phone-frame,.preview-controls button{transition:none!important}}
+
+
+/* Mobile editor refinement — stable single-column flow and safe-area aware actions. */
+@media(max-width:680px){
+  .editor-shell{min-height:100dvh;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .editor-header{
+    position:sticky;top:0;z-index:30;
+    padding-top:max(10px,env(safe-area-inset-top,0px));
+    background:rgba(255,253,250,.97);
+    box-shadow:0 5px 18px rgba(48,31,31,.07);
+  }
+  .editor-body,.editor-body.preview-mode{
+    display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;
+    min-height:calc(100dvh - 110px);
+  }
+  .editor-panel,.preview-stage{width:100%;min-width:0;grid-column:1/-1}
+  .editor-panel{padding:0 16px 28px;border-right:0}
+  .editor-tabs{position:sticky;top:110px;z-index:15;background:rgba(255,253,250,.97);backdrop-filter:blur(12px)}
+  .form-stack{max-width:620px;margin-inline:auto}
+  .form-stack label{font-size:12px;gap:9px;margin:18px 0}
+  .form-stack input,.form-stack select,.form-stack textarea{width:100%;min-height:48px;font-size:16px}
+  .form-stack textarea{min-height:88px}
+  .editor-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .editor-actions button{min-height:48px;border-radius:12px;font-size:11px}
+  .editor-actions button:active{transform:scale(.98)}
+  .preview-stage{padding:18px 12px 34px}
+  .preview-toolbar{max-width:440px;margin:0 auto 12px}
+  .preview-controls{max-width:440px;margin-inline:auto}
+  .phone-frame{width:100%;max-width:min(100%,400px)!important;margin-inline:auto;border-width:6px;border-radius:26px}
+  .phone-frame .invite-preview{width:100%;max-width:none}
+  .phone-frame .invite-envelope{min-height:clamp(410px,118vw,500px);padding:38px 22px 34px;gap:15px}
+  .phone-frame .invite-inner{padding:26px 20px 30px}
+  .phone-frame .invite-inner h1{font-size:clamp(29px,8vw,38px);line-height:1.16}
+  .preview-mode .preview-stage{padding-top:18px}
+  .preview-mode .phone-frame{max-width:min(100%,440px)!important}
+}
+@media(max-width:380px){
+  .editor-header{padding-inline:10px}
+  .editor-actions{gap:5px}
+  .editor-actions button{font-size:10px;padding-inline:3px}
+  .preview-controls button{font-size:10px}
+  .phone-frame{border-width:5px;border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .editor-actions button,.phone-frame{transition:none!important}
+}
