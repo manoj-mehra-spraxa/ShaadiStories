@@ -666,11 +666,19 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 /* Invitation preview — photo-led cover, readable typography and useful controls. */
 .phone-frame{width:100%;transition:max-width .22s ease}
 .phone-frame .invite-preview.compact{width:100%;max-width:none;border-radius:0}
-.phone-frame .invite-cover{isolation:isolate;background:#5b3b3b}
-.phone-frame .invite-cover .cover-photo{position:absolute;z-index:-1;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;animation:none!important}
-.phone-frame .invite-cover:after{z-index:0;background:linear-gradient(180deg,rgba(24,15,18,.08) 12%,rgba(24,15,18,.12) 42%,rgba(24,15,18,.76) 100%)}
-.phone-frame .cover-art-kicker,.phone-frame .cover-art-medallion,.phone-frame .cover-art-names,.phone-frame .cover-art-date,.phone-frame .cover-caption,.phone-frame .cover-scroll-cue{z-index:1}
-.phone-frame .cover-art-kicker,.phone-frame .cover-art-names,.phone-frame .cover-art-date,.phone-frame .cover-caption{color:#fffaf4;text-shadow:0 2px 14px rgba(25,12,16,.7)}
+/* Photo cover: one full-bleed picture, one arched frame, details anchored at the bottom. */
+.invite-preview .invite-top-art:has(+ .invite-cover.cover-art){display:none}
+.invite-preview .invite-cover.cover-art{height:auto;min-height:clamp(440px,132vw,620px);margin:0 0 24px;padding:96px 30px 62px;justify-content:flex-end;gap:12px;background:#3a2428;color:#fffaf4}
+.invite-preview .invite-cover.cover-art .cover-photo{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:none!important}
+.invite-preview .invite-cover.cover-art:before{inset:14px;border:1px solid #f1d59ab3;border-radius:999px 999px 6px 6px;outline:0}
+.invite-preview .invite-cover.cover-art:after{inset:0;border:0;z-index:0;background:linear-gradient(180deg,#0000 28%,color-mix(in srgb,var(--accent) 45%,#160b0ecc) 58%,color-mix(in srgb,var(--accent) 30%,#12090bf2) 100%)}
+.invite-preview .cover-art .cover-art-medallion{display:none}
+.invite-preview .cover-art .cover-art-kicker{font-size:9px;letter-spacing:4px;color:#f3dcae;text-shadow:0 1px 10px #000a}
+.invite-preview .cover-art .cover-art-names{display:flex;flex-direction:column;align-items:center;font-size:clamp(34px,10.5vw,54px);line-height:1.12;color:#fffaf4;text-shadow:0 2px 16px #0008}
+.invite-preview .cover-art .cover-art-names i{font-size:.55em;line-height:1.4;color:#f1d59a}
+.invite-preview .cover-art .cover-art-date{margin-top:4px;padding:9px 18px;border-block:1px solid #f1d59a80;font-size:11px;letter-spacing:3px;color:#fbe9c6;text-shadow:none}
+.invite-preview .cover-art .cover-caption{position:relative;left:auto;right:auto;bottom:auto;margin:0;font-size:8px;letter-spacing:2.4px;line-height:1.7;color:#ecdcc4;text-shadow:none}
+.invite-preview .cover-art .cover-scroll-cue{position:absolute;left:0;right:0;bottom:30px;justify-content:center;color:#e8d3ac}
 .phone-frame .invite-inner{padding:28px clamp(20px,6%,32px) 34px}
 .phone-frame .invite-inner h1{max-width:100%;font-size:clamp(30px,8.5vw,44px);line-height:1.16;overflow-wrap:anywhere}
 .phone-frame .invite-inner .eyebrow,.phone-frame .family-blessing span,.phone-frame .gallery-count{font-size:10px;line-height:1.5;letter-spacing:.12em}
