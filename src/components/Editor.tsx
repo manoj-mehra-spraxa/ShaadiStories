@@ -167,7 +167,7 @@ export default function Editor({ initial, onBack, onSaved }: {
             <div className="youtube-music-heading"><Music2 size={19}/><div><b>Wedding music library</b><small>Search and select royalty-free Hindi and regional music.</small></div></div>
             <div className="music-library">
               <div className="music-category-chips" role="group" aria-label="Music language and region">
-                {['Hindi','Kumaoni','Garhwali','Pahadi','Instrumental','All music'].map(category => <button type="button" key={category} className={musicCategory === category ? 'active' : ''} aria-pressed={musicCategory === category} onClick={() => setMusicCategory(category)}>{category}</button>)}
+                {['Hindi','Kumaoni','Garhwali','Pahadi','Jaunsari','Instrumental','All music'].map(category => <button type="button" key={category} className={musicCategory === category ? 'active' : ''} aria-pressed={musicCategory === category} onClick={() => setMusicCategory(category)}>{category}</button>)}
               </div>
               <label>Search songs, artists, mood or instruments<input value={musicQuery} onChange={e=>setMusicQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')void searchLibrary()}} placeholder="e.g. Bedu Pako, romantic, flute, folk"/></label>
               <button type="button" className="youtube-preview-toggle" disabled={musicSearching || !musicQuery.trim()} onClick={()=>void searchLibrary()}>{musicSearching ? 'Searching music…' : 'Search music library'}</button>
