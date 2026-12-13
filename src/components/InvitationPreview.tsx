@@ -72,6 +72,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
+  const [youtubeOpen, setYoutubeOpen] = useState(false);
+  const youtubeId = (() => { try { const url = new URL(i.music_url); if (url.hostname === 'youtu.be') return url.pathname.slice(1).split('/')[0] || ''; if (['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(url.hostname)) return url.pathname === '/watch' ? url.searchParams.get('v') || '' : url.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/)?.[1] || ''; } catch { return ''; } return ''; })();
+  const youtubeEmbedUrl = youtubeId ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(youtubeId) + '?autoplay=1&playsinline=1&rel=0&start=' + Math.max(0, i.music_start_seconds || 0) + (i.music_end_seconds > 0 ? '&end=' + Math.max((i.music_start_seconds || 0) + 1, i.music_end_seconds) : '') : '';
   useLayoutEffect(() => {
     if (compact || !opened || template === 'rajwada') return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -192,9 +195,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const controls = <>
       <div className="invite-interactions">
         {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
-        {i.music_url && <button className="invite-action" onClick={() => void toggleMusic()}>{musicPlaying ? <Pause size={15}/> : <Music2 size={15}/>} {musicPlaying ? 'Pause music' : 'Play our song'}</button>}
+        {youtubeEmbedUrl && <button className="invite-action" onClick={() => setYoutubeOpen(v => !v)}>{youtubeOpen ? <Pause size={15}/> : <Play size={15}/>} {youtubeOpen ? "Close music player" : "Play our song"}</button>}
       </div>
-      {i.music_url && <audio ref={audioRef} src={i.music_url} loop onEnded={() => setMusicPlaying(false)} onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)}/>}
+      {youtubeOpen && youtubeEmbedUrl && <div className="youtube-player-wrap"><iframe title={`Wedding soundtrack for ${i.couple_one} and ${i.couple_two}`} src={youtubeEmbedUrl} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><p>Music plays in the official YouTube player.</p></div>}
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
   </>;
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
