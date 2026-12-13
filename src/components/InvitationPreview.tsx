@@ -6,7 +6,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Pause, Play, Copy, Check } from 'lucide-react';
-import { buildYouTubeEmbedUrl, parseYouTubeVideoId } from '../lib/youtube';
 import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
 import UnionScene from './UnionScene';
@@ -71,13 +70,10 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
-  const [youtubeOpen, setYoutubeOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [audioNeedsTap, setAudioNeedsTap] = useState(false);
-  const youtubeId = parseYouTubeVideoId(i.music_url);
-  const usesLibraryTrack = i.music_source === 'library' && Boolean(i.music_track_url);
-  const youtubeEmbedUrl = youtubeId ? buildYouTubeEmbedUrl(youtubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, true) : '';
-  const youtubeWatchUrl = youtubeId ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(youtubeId) : '';
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const usesLibraryTrack = Boolean(i.music_track_url);
   useLayoutEffect(() => {
     if (compact || !opened || template === 'rajwada') return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -191,16 +187,18 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
   function openInvitation() {
     setOpened(true);
-    if (usesLibraryTrack && audioRef.current) void audioRef.current.play().then(() => setAudioNeedsTap(false)).catch(() => setAudioNeedsTap(true));
-    else if (youtubeEmbedUrl) setYoutubeOpen(true);
+    if (usesLibraryTrack && audioRef.current) void audioRef.current.play().then(() => { setAudioNeedsTap(false); setAudioPlaying(true); }).catch(() => { setAudioNeedsTap(true); setAudioPlaying(false); });
   }
   const controls = <>
       <div className="invite-interactions">
         {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
-        {youtubeEmbedUrl && <button className="invite-action" onClick={() => setYoutubeOpen(v => !v)}>{youtubeOpen ? <Pause size={15}/> : <Play size={15}/>} {youtubeOpen ? "Close music player" : "Listen to our song"}</button>}
+        {usesLibraryTrack && opened && <button type="button" className="invite-action" onClick={() => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          if (audioPlaying) { audio.pause(); setAudioPlaying(false); }
+          else void audio.play().then(() => { setAudioNeedsTap(false); setAudioPlaying(true); }).catch(() => { setAudioNeedsTap(true); setAudioPlaying(false); });
+        }}>{audioPlaying ? <Pause size={15}/> : <Play size={15}/>} {audioPlaying ? 'Pause music' : 'Play wedding music'}</button>}
       </div>
-      {youtubeOpen && youtubeEmbedUrl && <div className="youtube-player-wrap"><div className="youtube-player-heading"><b>Our wedding soundtrack</b><span>Tap play inside the YouTube player to listen.</span></div><iframe title={`Wedding soundtrack for ${i.couple_one} and ${i.couple_two}`} src={youtubeEmbedUrl} loading="eager" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><div className="youtube-player-footer"><span>Playback is provided by YouTube.</span><a href={youtubeWatchUrl} target="_blank" rel="noopener noreferrer">Open in YouTube <span aria-hidden="true">↗</span></a></div></div>}
-      {usesLibraryTrack && audioNeedsTap && <button type="button" className="invite-action" onClick={() => void audioRef.current?.play().then(() => setAudioNeedsTap(false)).catch(() => setAudioNeedsTap(true))}><Play size={15}/> Play music</button>}
       {usesLibraryTrack && <div className="music-attribution"><span>♪ {i.music_track_title} · {i.music_track_artist}</span>{i.music_track_license === 'by' && <a href={i.music_track_license_url} target="_blank" rel="noreferrer">Creative Commons Attribution</a>}<a href={i.music_track_page_url} target="_blank" rel="noreferrer">Track source</a></div>}
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
   </>;
@@ -278,6 +276,6 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     <div className="invite-bottom-ornament" aria-hidden="true"><span>✦</span><i/><span>{template === 'marigold' ? '✿' : '❀'}</span><i/><span>✦</span></div>
     </>}
     </div>
-    {usesLibraryTrack && <audio ref={audioRef} src={i.music_track_url} preload="none" loop aria-label="Wedding background music" />}
+    {usesLibraryTrack && <audio ref={audioRef} src={i.music_track_url} preload="none" loop aria-label="Wedding background music" onPlay={() => { setAudioPlaying(true); setAudioNeedsTap(false); }} onPause={() => setAudioPlaying(false)} onError={() => { setAudioPlaying(false); setAudioNeedsTap(true); }} />}
   </article>;
 }
