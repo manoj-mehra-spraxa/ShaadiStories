@@ -3,6 +3,7 @@ import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Music2, Check } f
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
 import { uid, saveInvitation } from '../lib/data';
+import { supabase } from '../lib/supabase';
 
 function makeSlug(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
@@ -41,16 +42,15 @@ export default function Editor({ initial, onBack, onSaved }: {
   const patch = (p: Partial<Invitation>) => setI(v => ({ ...v, ...p }));
   async function searchLibrary() {
     if (!musicQuery.trim()) return;
+    if (!supabase) { setMusicSearchError('Music search requires the connected ShaadiStories service.'); return; }
     setMusicSearching(true); setMusicSearchError(''); setMusicResults([]);
     try {
-      const regionalQuery = musicCategory === 'All music' ? musicQuery.trim() : `${musicQuery.trim()} ${musicCategory === 'Hindi' ? 'Hindi Indian' : musicCategory === 'Kumaoni' ? 'Kumaoni Uttarakhand' : musicCategory === 'Garhwali' ? 'Garhwali Uttarakhand' : musicCategory === 'Pahadi' ? 'Pahadi Himalayan folk' : 'Indian wedding instrumental'}`;
-      const params = new URLSearchParams({ q: regionalQuery, category: 'music', license: 'cc0,by', license_type: 'commercial', page_size: '20', filter_dead: 'true' });
-      const response = await fetch('https://api.openverse.org/v1/audio/?' + params.toString());
-      if (!response.ok) throw new Error('Music library is temporarily unavailable.');
-      const payload = await response.json();
-      const results = (payload.results || []).filter((track: any) => track.url && track.url.startsWith('https://') && ['cc0','by'].includes(track.license));
+      const { data, error } = await supabase.functions.invoke('music-search', { body: { query: musicQuery.trim(), category: musicCategory } });
+      if (error) throw error;
+      const results = Array.isArray(data?.results) ? data.results : [];
       setMusicResults(results);
-      if (!results.length) setMusicSearchError('No CC0 or CC BY tracks found. Try another search.');
+      const failed = data?.providers?.failed ?? [];
+      if (!results.length) setMusicSearchError(failed.length ? 'Music providers could not return licensed results right now. Try another search.' : 'No openly licensed tracks found. Try a different song, artist or search term.');
     } catch (error) { setMusicSearchError(error instanceof Error ? error.message : 'Music search failed.'); }
     finally { setMusicSearching(false); }
   }
