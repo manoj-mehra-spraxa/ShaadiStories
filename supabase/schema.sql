@@ -18,6 +18,8 @@ create table if not exists public.invitations (
   accent text not null default '#8c3948',
   cover_image text not null default '',
   music_url text not null default '',
+  music_start_seconds integer not null default 0 check (music_start_seconds >= 0),
+  music_end_seconds integer not null default 60 check (music_end_seconds >= 0),
   events jsonb not null default '[]'::jsonb,
   published boolean not null default false,
   created_at timestamptz not null default now(),
