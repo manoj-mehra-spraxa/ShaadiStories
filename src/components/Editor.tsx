@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Music2, Check } from 'lucide-react';
+import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Music2 } from 'lucide-react';
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
 import { parseYouTubeVideoId } from '../lib/youtube';
+import YouTubeTrimmer from './YouTubeTrimmer';
 import { uid, saveInvitation } from '../lib/data';
 import { supabase } from '../lib/supabase';
 
@@ -35,26 +36,8 @@ export default function Editor({ initial, onBack, onSaved }: {
   const [msg, setMsg] = useState('');
   const [previewWidth, setPreviewWidth] = useState(360);
   const [previewRevision, setPreviewRevision] = useState(0);
-  const [musicQuery, setMusicQuery] = useState('romantic');
-  const [musicCategory, setMusicCategory] = useState('Hindi');
-  const [musicResults, setMusicResults] = useState<any[]>([]);
-  const [musicSearching, setMusicSearching] = useState(false);
-  const [musicSearchError, setMusicSearchError] = useState('');
+  const songId = parseYouTubeVideoId(i.music_url);
   const patch = (p: Partial<Invitation>) => setI(v => ({ ...v, ...p }));
-  async function searchLibrary() {
-    if (!musicQuery.trim()) return;
-    if (!supabase) { setMusicSearchError('Music search requires the connected ShaadiStories service.'); return; }
-    setMusicSearching(true); setMusicSearchError(''); setMusicResults([]);
-    try {
-      const { data, error } = await supabase.functions.invoke('music-search', { body: { query: musicQuery.trim(), category: musicCategory } });
-      if (error) throw error;
-      const results = Array.isArray(data?.results) ? data.results : [];
-      setMusicResults(results);
-      const failed = data?.providers?.failed ?? [];
-      if (!results.length) setMusicSearchError(failed.length ? 'Music providers could not return licensed results right now. Try another search.' : 'No openly licensed tracks found. Try a different song, artist or search term.');
-    } catch (error) { setMusicSearchError(error instanceof Error ? error.message : 'Music search failed.'); }
-    finally { setMusicSearching(false); }
-  }
   const patchEvent = (id: string, p: Partial<EventItem>) =>
     setI(v => ({ ...v, events: v.events.map(event => event.id === id ? { ...event, ...p } : event) }));
 
@@ -66,8 +49,7 @@ export default function Editor({ initial, onBack, onSaved }: {
       setTab('details');
       return;
     }
-    if (i.music_track_url && !/^https:\/\//i.test(i.music_track_url)) { setMsg('Please select a valid HTTPS music track.'); setTab('style'); return; }
-    if (i.music_source === 'youtube' && i.music_url && !parseYouTubeVideoId(i.music_url)) { setMsg('Please paste a valid YouTube video link.'); setTab('style'); return; }
+    if (i.music_url && !parseYouTubeVideoId(i.music_url)) { setMsg('Please paste a valid YouTube video link.'); setTab('style'); return; }
     if (publish && !i.wedding_date) {
       setMsg('Add your wedding date before publishing.');
       setTab('details');
@@ -167,33 +149,15 @@ export default function Editor({ initial, onBack, onSaved }: {
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
           <div className="youtube-music-editor">
             <div className="youtube-music-heading"><Music2 size={19}/><div><b>YouTube song</b><small>Only the sound plays on your invitation, starting when a guest taps to open it.</small></div></div>
-            <label>YouTube video link<input type="url" inputMode="url" value={i.music_source === 'youtube' ? i.music_url : ''} placeholder="https://youtu.be/…" onChange={e => {
+            <label>YouTube video link<input type="url" inputMode="url" value={i.music_url} placeholder="https://youtu.be/…" onChange={e => {
               const url = e.target.value;
-              patch({ music_url: url, music_source: url ? 'youtube' : 'library', music_track_url: '', music_track_title: '', music_track_artist: '', music_track_provider: '', music_track_region: '', music_track_attribution: '', music_track_license: '', music_track_license_url: '', music_track_page_url: '', ...(i.music_source !== 'youtube' ? { music_start_seconds: 0, music_end_seconds: 0 } : {}) });
+              if (parseYouTubeVideoId(url) !== parseYouTubeVideoId(i.music_url)) patch({ music_url: url, music_source: 'youtube', music_start_seconds: 0, music_end_seconds: 0 });
+              else patch({ music_url: url });
             }}/></label>
-            {i.music_source === 'youtube' && i.music_url && <>
-              <span className={`youtube-url-status ${parseYouTubeVideoId(i.music_url) ? 'valid' : 'invalid'}`} role="status">{parseYouTubeVideoId(i.music_url) ? 'Link looks good. Open the preview envelope to hear it.' : 'This is not a YouTube video link.'}</span>
-              <div className="youtube-trim-grid">
-                <label>Start at (seconds)<input type="number" min={0} value={i.music_start_seconds} onChange={e => patch({ music_start_seconds: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}/></label>
-                <label>End at (0 = full song)<input type="number" min={0} value={i.music_end_seconds} onChange={e => patch({ music_end_seconds: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}/></label>
-              </div>
-            </>}
-          </div>
-          <div className="youtube-music-editor music-library-editor">
-            <div className="youtube-music-heading"><Music2 size={19}/><div><b>Wedding music library</b><small>Search Hindi, Punjabi, Haryanvi, Kumaoni, Garhwali and Pahadi recordings across open music sources.</small></div></div>
-            <div className="music-library">
-              <div className="music-category-chips" role="group" aria-label="Music language and region">
-                {['Hindi','Punjabi','Haryanvi','Kumaoni','Garhwali','Pahadi','Jaunsari','Instrumental','All music'].map(category => <button type="button" key={category} className={musicCategory === category ? 'active' : ''} aria-pressed={musicCategory === category} onClick={() => setMusicCategory(category)}>{category}</button>)}
-              </div>
-              <label>Search songs, artists, mood or instruments<input value={musicQuery} onChange={e=>setMusicQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')void searchLibrary()}} placeholder="e.g. Bedu Pako, romantic, flute, folk"/></label>
-              <button type="button" className="youtube-preview-toggle" disabled={musicSearching || !musicQuery.trim()} onClick={()=>void searchLibrary()}>{musicSearching ? 'Searching music…' : 'Search music library'}</button>
-              {musicSearchError && <small role="status">{musicSearchError}</small>}
-              {!musicSearching && musicResults.length === 0 && <p className="muted">Search across Openverse, Wikimedia Commons and Internet Archive, plus artist-approved tracks. Regional availability depends on the recordings creators have shared.</p>}
-              {musicResults.map((track:any)=>{const selected=i.music_source === 'library' && i.music_track_url === track.url;return <article className={`music-library-result ${selected ? 'is-selected' : ''}`} key={track.id}><div className="music-track-info"><b>{track.title || 'Untitled track'}</b><span>{track.creator || 'Unknown creator'} · {String(track.license).toUpperCase()} · {track.provider}</span><audio className="music-track-audio" controls preload="none" src={track.url} aria-label={`Preview ${track.title || 'audio track'}`}>Your browser does not support audio playback.</audio><small className="music-rights-note">{track.rights_note}</small></div><button type="button" aria-pressed={selected} className={selected ? 'is-selected' : ''} onClick={()=>patch({music_source:'library',music_url:'',music_track_url:track.url,music_track_provider:track.provider || '',music_track_region:track.region || musicCategory,music_track_attribution:track.attribution || '',music_track_title:track.title || 'Untitled track',music_track_artist:track.creator || 'Unknown artist',music_track_license:track.license,music_track_license_url:track.license_url,music_track_page_url:track.foreign_landing_url})}>{selected ? <><Check size={14}/> Selected</> : 'Select song'}</button></article>})}
-              {i.music_track_url && <div className="music-selected"><b><Check size={15}/> Selected: {i.music_track_title}</b><span>{i.music_track_artist} · {i.music_track_region || 'Music'} · {i.music_track_provider || 'Music library'}</span><span>{i.music_track_attribution}</span><a href={i.music_track_page_url} target="_blank" rel="noreferrer">View source and licence</a></div>}
-              <small className="muted">Sources: Openverse, Wikimedia Commons and Internet Archive. CC0, CC BY and CC BY-SA metadata is included where available. Check each source's rights and attribution before publishing. Music streams from its source; ShaadiStories stores no audio files.</small>
-            </div>
-            <button type="button" className="youtube-clear" onClick={()=>patch({music_source:'library',music_url:'',music_track_url:'',music_track_title:'',music_track_artist:'',music_track_license:'',music_track_license_url:'',music_track_page_url:'',music_start_seconds:0,music_end_seconds:60})}>Remove background music</button>
+            {i.music_url && (songId
+              ? <YouTubeTrimmer key={songId} videoId={songId} start={i.music_start_seconds} end={i.music_end_seconds} onChange={(start, end) => patch({ music_start_seconds: start, music_end_seconds: end })}/>
+              : <span className="youtube-url-status invalid" role="status">This is not a YouTube video link.</span>)}
+            {i.music_url && <button type="button" className="youtube-clear" onClick={() => patch({ music_url: '', music_start_seconds: 0, music_end_seconds: 0 })}>Remove song</button>}
           </div><div className="template-swatches">
             <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948', template: 'royal' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
             <button type="button" onClick={() => patch({ theme: '#fff5ef', accent: '#bd796d', template: 'blush' })}><i style={{ background: '#fff5ef' }}/><i style={{ background: '#bd796d' }}/>Blush</button>

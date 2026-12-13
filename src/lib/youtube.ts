@@ -16,10 +16,13 @@ export function parseYouTubeVideoId(value: string): string | null {
   } catch { return null; }
 }
 
-export function buildYouTubeEmbedUrl(videoId: string, startSeconds = 0, endSeconds = 0): string {
-  const start = Math.max(0, Math.floor(startSeconds));
-  // enablejsapi lets the invitation control playback with postMessage.
-  const params = new URLSearchParams({ enablejsapi: '1', playsinline: '1', controls: '0', rel: '0', start: String(start), origin: window.location.origin });
-  if (endSeconds > start) params.set('end', String(Math.floor(endSeconds)));
+export function buildYouTubeEmbedUrl(videoId: string): string {
+  // enablejsapi lets us control playback with postMessage.
+  const params = new URLSearchParams({ enablejsapi: '1', playsinline: '1', controls: '0', rel: '0', origin: window.location.origin });
   return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+}
+
+export function formatClock(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds));
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
 }
