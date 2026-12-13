@@ -73,7 +73,8 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const hasLocation = Boolean(i.venue || i.address);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
   const youtubeId = parseYouTubeVideoId(i.music_url);
-  const youtubeEmbedUrl = youtubeId ? buildYouTubeEmbedUrl(youtubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, true) : '';
+  const youtubeEmbedUrl = youtubeId ? buildYouTubeEmbedUrl(youtubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, false) : '';
+  const youtubeWatchUrl = youtubeId ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(youtubeId) : '';
   useLayoutEffect(() => {
     if (compact || !opened || template === 'rajwada') return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -188,9 +189,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const controls = <>
       <div className="invite-interactions">
         {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
-        {youtubeEmbedUrl && <button className="invite-action" onClick={() => setYoutubeOpen(v => !v)}>{youtubeOpen ? <Pause size={15}/> : <Play size={15}/>} {youtubeOpen ? "Close music player" : "Play our song"}</button>}
+        {youtubeEmbedUrl && <button className="invite-action" onClick={() => setYoutubeOpen(v => !v)}>{youtubeOpen ? <Pause size={15}/> : <Play size={15}/>} {youtubeOpen ? "Close music player" : "Listen to our song"}</button>}
       </div>
-      {youtubeOpen && youtubeEmbedUrl && <div className="youtube-player-wrap"><iframe title={`Wedding soundtrack for ${i.couple_one} and ${i.couple_two}`} src={youtubeEmbedUrl} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><p>Music plays in the official YouTube player.</p></div>}
+      {youtubeOpen && youtubeEmbedUrl && <div className="youtube-player-wrap"><div className="youtube-player-heading"><b>Our wedding soundtrack</b><span>Tap play inside the YouTube player to listen.</span></div><iframe title={`Wedding soundtrack for ${i.couple_one} and ${i.couple_two}`} src={youtubeEmbedUrl} loading="eager" allow="encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><div className="youtube-player-footer"><span>Playback is provided by YouTube.</span><a href={youtubeWatchUrl} target="_blank" rel="noopener noreferrer">Open in YouTube <span aria-hidden="true">↗</span></a></div></div>}
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
   </>;
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
