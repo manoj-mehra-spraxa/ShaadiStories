@@ -817,3 +817,5 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .music-selected b{display:flex;align-items:center;gap:8px}
 .music-library-result.is-selected{border-color:#8c3948;background:#fff8f4;box-shadow:0 0 0 2px #8c39481c}
 @media(prefers-reduced-motion:no-preference){.music-library-result{transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}}
+
+.music-rights-note{display:block;color:#8b6b59;font-size:11px;line-height:1.5;margin-top:4px}.music-category-chips button:disabled{opacity:.55;cursor:not-allowed}.music-library-result .music-track-info{min-width:0;overflow-wrap:anywhere}.music-attribution{overflow-wrap:anywhere}
