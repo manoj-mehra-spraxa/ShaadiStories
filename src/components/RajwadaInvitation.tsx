@@ -6,14 +6,10 @@ import { ChevronLeft, ChevronRight, Copy, Check, MapPin, MessageCircle, Mail, Sh
 import type { Invitation } from '../types';
 import Countdown from './Countdown';
 import UnionScene from './UnionScene';
-import { GatewayFrame, PhotoBand, rajwadaPhotos } from './RajwadaArt';
+import { Garland, rajwadaPhotos as p } from './RajwadaArt';
+import PhotoViewer from './PhotoViewer';
 
 type Props = { invitation: Invitation; compact: boolean; opened: boolean; actions: ReactNode };
-const photos = [
-  'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80',
-  'https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80',
-  'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=900&q=80',
-];
 const dateLabel = (value: string, options: Intl.DateTimeFormatOptions, fallback: string) =>
   value ? new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', options) : fallback;
 
@@ -22,7 +18,9 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
   const track = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
   const [copied, setCopied] = useState(false);
-  const slides = i.cover_image ? [i.cover_image, ...photos] : photos;
+  const [viewing, setViewing] = useState<number | null>(null);
+  const hero = i.cover_image || p.palace;
+  const slides = [hero, p.couple, p.mehndi, p.rings, p.groom, p.flowers, p.arches, p.lotus];
   const place = [i.venue, i.address].filter(Boolean).join(', ');
   const link = typeof window !== 'undefined' ? window.location.href : '';
   const message = `${i.couple_one} & ${i.couple_two} invite you to their wedding: ${link}`;
@@ -33,15 +31,26 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.raj-photo', { scale: 1.25, duration: 2.2, ease: 'power3.out' });
-      gsap.from('.raj-frame', { scale: 1.12, opacity: 0, transformOrigin: '50% 30%', duration: 1.5, ease: 'power3.out' });
-      gsap.to('.raj-photo', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.raj-hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+      // Prints are dealt onto the page, then drift at different speeds while scrolling.
+      gsap.from('.raj-collage .raj-print', { x: (n: number) => [0, -160, 160, -120, 120][n], y: (n: number) => [140, 60, 40, 180, 160][n], rotation: (n: number) => [0, -28, 26, 20, -22][n], scale: .7, opacity: 0, duration: 1.4, stagger: .14, ease: 'back.out(1.2)' });
+      gsap.from('.raj-garland', { y: -60, opacity: 0, duration: 1, ease: 'bounce.out' });
+      gsap.utils.toArray<HTMLElement>('[data-depth]').forEach(element => {
+        gsap.to(element, { yPercent: Number(element.dataset.depth), ease: 'none', scrollTrigger: { trigger: element.parentElement, start: 'top center', end: 'bottom top', scrub: .8 } });
+      });
       gsap.utils.toArray<HTMLElement>('.raj-reveal').forEach(section => {
         gsap.from(section.children, { y: 36, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 85%' } });
       });
-      gsap.utils.toArray<HTMLElement>('.raj-band').forEach(band => {
-        gsap.fromTo(band.querySelector('img'), { yPercent: -8, scale: 1.18 }, { yPercent: 8, scale: 1.18, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: .6 } });
-      });
+      // Tilt the collage toward the finger or mouse.
+      const collage = node.querySelector<HTMLElement>('.raj-collage');
+      if (!collage) return;
+      const tilt = (event: PointerEvent) => {
+        const box = collage.getBoundingClientRect();
+        gsap.to(collage, { rotateY: ((event.clientX - box.left) / box.width - .5) * 12, rotateX: -((event.clientY - box.top) / box.height - .5) * 9, duration: .6, overwrite: 'auto' });
+      };
+      const rest = () => gsap.to(collage, { rotateX: 0, rotateY: 0, duration: 1, ease: 'elastic.out(1,.5)', overwrite: 'auto' });
+      collage.addEventListener('pointermove', tilt);
+      collage.addEventListener('pointerleave', rest);
+      return () => { collage.removeEventListener('pointermove', tilt); collage.removeEventListener('pointerleave', rest); };
     }, node);
     return () => media.revert();
   }, [i.id, compact, opened]);
@@ -65,10 +74,26 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
 
   const names = <><span>{i.couple_one || 'Your Name'}</span><i>and</i><span>{i.couple_two || 'Your Name'}</span></>;
 
+  // The outer button takes the GSAP entrance; scroll drift is applied to the same element.
+  const print = (index: number, className: string, label: string, depth: number) =>
+    <button type="button" className={`raj-print ${className}`} data-depth={depth} onClick={() => setViewing(index)} aria-label={`Open photo: ${label}`}>
+      <img loading={index ? 'lazy' : 'eager'} decoding="async" src={slides[index]} alt=""/>
+    </button>;
+
   return <div className="raj" ref={root}>
     <header className="raj-hero">
-      <img className="raj-photo" decoding="async" src={i.cover_image || rajwadaPhotos.palace} alt="Wedding venue"/>
-      <GatewayFrame/>
+      <Garland/>
+      <p className="raj-kicker">The wedding of</p>
+      <h1 className="raj-title">{names}</h1>
+      <div className="raj-collage">
+        {print(0, 'raj-main', 'Wedding venue', -4)}
+        {print(1, 'raj-left', 'The couple', 10)}
+        {print(2, 'raj-right', 'Mehndi hands', -12)}
+        {print(3, 'raj-low-left', 'Wedding rings', 16)}
+        {print(4, 'raj-low-right', "Groom's hand", -8)}
+      </div>
+      <div className="union-seal" aria-hidden="true">✦</div>
+      <p className="raj-hint">Tap a photo to open it</p>
       {!compact && opened && <UnionScene/>}
     </header>
 
@@ -77,11 +102,13 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
       <p className="raj-shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br/>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
       <p className="raj-kicker">With the blessings of</p>
       <p className="raj-family">{i.family_line || 'Together with our families'}</p>
-      <h1>{names}</h1>
       <p className="raj-text">{i.intro}</p>
     </section>
 
-    <PhotoBand arch src={rajwadaPhotos.arches}/>
+    <div className="raj-duo">
+      {print(6, 'raj-duo-arch', 'Palace arches', -10)}
+      {print(7, 'raj-duo-round', 'Lotus pond', 18)}
+    </div>
     <section className="raj-block raj-reveal">
       <p className="raj-script">save the date</p>
       <h2>{dateLabel(i.wedding_date, { day: 'numeric', month: 'long', year: 'numeric' }, 'Your wedding date')}</h2>
@@ -112,7 +139,7 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
       <p className="raj-script">moments we keep</p>
       <h2>Our Gallery</h2>
       <div className="raj-track" ref={track} onScroll={onScroll}>
-        {slides.map((src, index) => <figure className={index === slide ? 'active' : ''} key={src}><img loading="lazy" decoding="async" src={src} alt={`Gallery photo ${index + 1}`}/></figure>)}
+        {slides.map((src, index) => <figure className={index === slide ? 'active' : ''} key={src}><button type="button" onClick={() => setViewing(index)} aria-label={`Open gallery photo ${index + 1}`}><img loading="lazy" decoding="async" src={src} alt=""/></button></figure>)}
       </div>
       <div className="raj-controls">
         <button type="button" onClick={() => show(slide - 1)} aria-label="Previous photo"><ChevronLeft size={18}/></button>
@@ -137,6 +164,6 @@ export default function RajwadaInvitation({ invitation: i, compact, opened, acti
         </div>
       </>}
     </section>
-    <PhotoBand src={rajwadaPhotos.lotus}/>
+    {viewing !== null && <PhotoViewer photos={slides} index={viewing} onChange={setViewing} onClose={() => setViewing(null)}/>}
   </div>;
 }

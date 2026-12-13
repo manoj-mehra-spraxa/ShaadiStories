@@ -35,6 +35,8 @@ function regionFor(q: string) {
   if (/garhwal|garhwali|jagar|thadiya|chhopati/.test(s)) return "Garhwali";
   if (/pahadi|uttarakhand|uttaranchal|jaunsari|jaunsar/.test(s)) return "Pahadi";
   if (/hindi|bollywood/.test(s)) return "Hindi";
+  if (/punjabi/.test(s)) return "Punjabi";
+  if (/haryanvi|haryana/.test(s)) return "Haryanvi";
   return "Indian / regional";
 }
 function languageFor(q: string) {
@@ -42,6 +44,8 @@ function languageFor(q: string) {
   if (/kumaon|kumaoni|bedu pako|jhora|chanchari/.test(s)) return "Kumaoni";
   if (/garhwal|garhwali|jagar|thadiya|chhopati/.test(s)) return "Garhwali";
   if (/hindi|bollywood/.test(s)) return "Hindi";
+  if (/punjabi/.test(s)) return "Punjabi";
+  if (/haryanvi|haryana/.test(s)) return "Haryanvi";
   return "Regional / instrumental";
 }
 async function fetchJson(url: string, timeout = 8500): Promise<any> {
@@ -125,7 +129,7 @@ Deno.serve(async (req: Request) => {
     const category = String(body.category ?? "All music").slice(0, 24);
     if (q.length < 2) return Response.json({ error: "Enter at least two characters to search." }, { status: 400, headers: cors });
     const regional = category === "All music" ? q : q + " " + ({
-      Hindi: "Hindi Indian", Kumaoni: "Kumaoni Uttarakhand", Garhwali: "Garhwali Uttarakhand",
+      Hindi: "Hindi Indian", Punjabi: "Punjabi", Haryanvi: "Haryanvi", Kumaoni: "Kumaoni Uttarakhand", Garhwali: "Garhwali Uttarakhand",
       Pahadi: "Pahadi Himalayan folk Uttarakhand", Instrumental: "Indian wedding instrumental",
       Jaunsari: "Jaunsari Uttarakhand folk",
     }[category] ?? category);

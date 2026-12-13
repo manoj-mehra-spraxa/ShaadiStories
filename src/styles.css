@@ -808,11 +808,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .invite-preview.design-rajwada{--paper:#fdf3e4;padding:0;border:0;background:var(--paper)}
 .invite-preview.design-rajwada:before{display:none}
 .raj{color:#5a3a35;text-align:center;overflow:hidden;background:var(--paper)}
-.raj-frame{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2}
-.raj-hero{position:relative;aspect-ratio:600/780;overflow:hidden;background:linear-gradient(180deg,#f3c3a0,#fbe3c4)}
-.invite-preview .raj-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.raj-hero .union-scene{z-index:3}
-.raj-arch{margin:-34px 14px 0;position:relative;z-index:4;padding:78px 20px 38px;background:#fffaf0;border:2px solid #d3a957;border-bottom-width:1px;border-radius:50% 50% 14px 14px/130px 130px 14px 14px;box-shadow:0 -8px 30px #7a3d2a1f,inset 0 0 0 6px #fffaf0,inset 0 0 0 7px #d3a95799}
+.raj-arch{margin:8px 14px 0;position:relative;z-index:4;padding:78px 20px 38px;background:#fffaf0;border:2px solid #d3a957;border-bottom-width:1px;border-radius:50% 50% 14px 14px/130px 130px 14px 14px;box-shadow:0 -8px 30px #7a3d2a1f,inset 0 0 0 6px #fffaf0,inset 0 0 0 7px #d3a95799}
 .raj p{margin:8px 0}
 .raj-shri{font-size:18px;color:var(--accent);font-weight:600}
 .raj-shloka{font-size:12px;line-height:1.9;color:#8a5a44}
@@ -843,9 +839,6 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .raj-track img{width:100%;height:100%;object-fit:cover}
 .raj-controls{display:flex;align-items:center;justify-content:center;gap:20px;font-size:13px}
 .raj-controls button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #d3a95788;background:#fffaf0;color:var(--accent);cursor:pointer}
-.raj-band{margin:0;height:clamp(220px,68vw,340px);overflow:hidden;background:linear-gradient(160deg,#e9c9a7,#c98f66)}
-.raj-band img{display:block;width:100%;height:100%;object-fit:cover}
-.raj-band-arch{margin:28px 22px 0;height:clamp(280px,90vw,440px);border-radius:999px 999px 14px 14px;border:6px solid #fffaf0;outline:1px solid #d3a957;box-shadow:0 18px 36px #7a3d2a2b}
 @media(prefers-reduced-motion:reduce){.raj-track figure{transition:none}}
 
 
@@ -999,3 +992,33 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){
  .invite-preview .celebrations-section *{transition:none!important}
 }
+
+.raj-hero{position:relative;padding:0 14px 24px;overflow:hidden}
+.raj-garland{display:block;width:calc(100% + 28px);height:auto;margin:0 -14px}
+.raj .raj-title{margin:8px 0 4px;font-size:clamp(38px,11vw,56px)}
+.raj-collage{position:relative;width:100%;max-width:420px;aspect-ratio:1/1.16;margin:14px auto 0;transform-style:preserve-3d;perspective:900px;touch-action:pan-y}
+.raj .raj-print{position:absolute;display:block;padding:6px;margin:0;border:0;background:#fffdf8;box-shadow:0 2px 3px #4a2c1c1f,0 18px 34px -10px #4a2c1c66;cursor:zoom-in}
+.raj .raj-print img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(150deg,#ecd5b8,#c99a78)}
+.raj-print:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.raj .raj-main{left:21%;top:6%;width:58%;height:78%;border-radius:999px 999px 8px 8px;outline:1px solid #d3a957;outline-offset:5px;z-index:2}
+.raj .raj-main img{border-radius:999px 999px 4px 4px}
+.raj .raj-left{left:0;top:17%;width:31%;aspect-ratio:3/4;rotate:-8deg;z-index:1}
+.raj .raj-right{right:0;top:10%;width:30%;aspect-ratio:1;border-radius:50%;z-index:3}
+.raj .raj-right img{border-radius:50%}
+.raj .raj-low-left{left:2%;bottom:1%;width:35%;aspect-ratio:1;rotate:7deg;padding:6px 6px 22px;z-index:4}
+.raj .raj-low-right{right:1%;bottom:4%;width:33%;aspect-ratio:4/5;rotate:-6deg;z-index:4}
+.raj-hero .union-seal{margin:18px auto 0}
+.raj-hero .union-scene{z-index:6}
+.raj-hero.has-scene .union-seal{visibility:hidden;height:70px}
+.raj .raj-hint{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#9a7350}
+.raj-duo{position:relative;height:clamp(300px,96vw,450px);max-width:440px;margin:26px auto 0}
+.raj .raj-duo-arch{left:7%;top:0;width:58%;height:92%;border-radius:999px 999px 8px 8px}
+.raj .raj-duo-arch img{border-radius:999px 999px 4px 4px}
+.raj .raj-duo-round{right:6%;bottom:4%;width:42%;aspect-ratio:1;border-radius:50%}
+.raj .raj-duo-round img{border-radius:50%}
+.raj-track figure button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.photo-viewer{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:64px 14px 24px;background:#1d1013f2;touch-action:none}
+.photo-viewer>img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;border-radius:6px;user-select:none}
+.photo-viewer button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #e8d4ad66;background:#ffffff12;color:#fff4df;cursor:pointer}
+.photo-viewer .viewer-close{position:absolute;top:12px;right:12px}
+.viewer-controls{display:flex;align-items:center;gap:22px;color:#fff4df;font:13px 'DM Sans',sans-serif}
