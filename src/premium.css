@@ -751,8 +751,3 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
   .preview-stage .phone-frame[style*="max-width: 360px"]{max-width:min(360px,100%)!important}
   .preview-stage .phone-frame[style*="max-width: 400px"]{max-width:min(400px,100%)!important}
 }
-@media(max-width:380px){
-  .preview-stage .phone-frame[style*="max-width: 320px"],
-  .preview-stage .phone-frame[style*="max-width: 360px"],
-  .preview-stage .phone-frame[style*="max-width: 400px"]{max-width:100%!important}
-}
