@@ -3,6 +3,7 @@ import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Youtube } from 'l
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
 import { uid, saveInvitation } from '../lib/data';
+import { buildYouTubeEmbedUrl, MAX_YOUTUBE_SECONDS, parseYouTubeVideoId } from '../lib/youtube';
 
 function makeSlug(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
@@ -33,9 +34,9 @@ export default function Editor({ initial, onBack, onSaved }: {
   const [msg, setMsg] = useState('');
   const [previewWidth, setPreviewWidth] = useState(360);
   const [previewRevision, setPreviewRevision] = useState(0);
+  const [youtubePreviewOpen, setYoutubePreviewOpen] = useState(false);
   const patch = (p: Partial<Invitation>) => setI(v => ({ ...v, ...p }));
-  const youtubeId = (value: string) => { try { const url = new URL(value); if (url.hostname === 'youtu.be') return url.pathname.slice(1).split('/')[0] || ''; if (['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(url.hostname)) return url.pathname === '/watch' ? url.searchParams.get('v') || '' : url.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/)?.[1] || ''; } catch { return ''; } return ''; };
-  const validYouTubeId = youtubeId(i.music_url);
+  const validYouTubeId = parseYouTubeVideoId(i.music_url);
   const patchEvent = (id: string, p: Partial<EventItem>) =>
     setI(v => ({ ...v, events: v.events.map(event => event.id === id ? { ...event, ...p } : event) }));
 
@@ -48,7 +49,7 @@ export default function Editor({ initial, onBack, onSaved }: {
       return;
     }
     if (i.music_url.trim() && !validYouTubeId) { setMsg('Enter a valid YouTube video URL, or clear the field to remove music.'); setTab('style'); return; }
-    if (i.music_end_seconds > 0 && i.music_end_seconds <= i.music_start_seconds) { setMsg('The music end time must be later than the start time.'); setTab('style'); return; }
+    if (i.music_url.trim() && (!Number.isInteger(i.music_start_seconds) || !Number.isInteger(i.music_end_seconds) || i.music_start_seconds < 0 || i.music_end_seconds < 0 || i.music_start_seconds > MAX_YOUTUBE_SECONDS || i.music_end_seconds > MAX_YOUTUBE_SECONDS || (i.music_end_seconds > 0 && i.music_end_seconds <= i.music_start_seconds))) { setMsg('Check the soundtrack trim: use whole seconds, and make the end later than the start. Set end to 0 to play to the end.'); setTab('style'); return; }
     if (publish && !i.wedding_date) {
       setMsg('Add your wedding date before publishing.');
       setTab('details');
@@ -138,7 +139,7 @@ export default function Editor({ initial, onBack, onSaved }: {
           </select></label>
           <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
-          <div className="youtube-music-editor"><div className="youtube-music-heading"><Youtube size={19}/><div><b>Wedding soundtrack</b><small>YouTube only. Choose the section guests will hear.</small></div></div><label>YouTube video URL<input type="url" inputMode="url" autoCapitalize="none" maxLength={1000} value={i.music_url} onChange={e => patch({ music_url: e.target.value })} placeholder="https://www.youtube.com/watch?v=..."/></label><div className="youtube-trim-grid"><label>Start · seconds<input type="number" min={0} max={86400} step={1} inputMode="numeric" value={i.music_start_seconds ?? 0} onChange={e => patch({ music_start_seconds: Math.max(0, Number(e.target.value) || 0) })}/></label><label>End · seconds<input type="number" min={0} max={86400} step={1} inputMode="numeric" value={i.music_end_seconds ?? 60} onChange={e => patch({ music_end_seconds: Math.max(0, Number(e.target.value) || 0) })}/></label></div><small className="muted">Example: 35 to 95 plays a 60-second section. Guests use the official YouTube player.</small>{i.music_url && <div className={validYouTubeId ? "youtube-url-status valid" : "youtube-url-status invalid"} role="status">{validYouTubeId ? "YouTube link recognised" : "Paste a valid YouTube video link"}</div>}<button type="button" className="youtube-clear" onClick={() => patch({ music_url: "", music_start_seconds: 0, music_end_seconds: 60 })}>Remove background music</button></div>
+          <div className="youtube-music-editor"><div className="youtube-music-heading"><Youtube size={19}/><div><b>Wedding soundtrack</b><small>YouTube only. Choose the section guests will hear.</small></div></div><label>YouTube video URL<input type="url" inputMode="url" autoCapitalize="none" maxLength={1000} value={i.music_url} onChange={e => { patch({ music_url: e.target.value }); setYoutubePreviewOpen(false); }} placeholder="https://www.youtube.com/watch?v=..."/></label><div className="youtube-trim-grid"><label>Start · seconds<input type="number" min={0} max={MAX_YOUTUBE_SECONDS} step={1} inputMode="numeric" value={i.music_start_seconds ?? 0} onChange={e => patch({ music_start_seconds: Math.max(0, Number(e.target.value) || 0) })}/></label><label>End · seconds<input type="number" min={0} max={86400} step={1} inputMode="numeric" value={i.music_end_seconds ?? 60} onChange={e => patch({ music_end_seconds: Math.max(0, Number(e.target.value) || 0) })}/></label></div><small className="muted">Use seconds. Example: 35 to 95 plays a 60-second section. Set End to 0 to play until the video ends. Playback uses YouTube’s official player.</small>{i.music_url && <div className={validYouTubeId ? "youtube-url-status valid" : "youtube-url-status invalid"} role="status">{validYouTubeId ? "YouTube video link recognised" : "This link is not a supported YouTube video URL"}</div>}{validYouTubeId && <><button type="button" className="youtube-preview-toggle" aria-expanded={youtubePreviewOpen} onClick={() => setYoutubePreviewOpen(v => !v)}>{youtubePreviewOpen ? "Hide clip preview" : "Preview selected clip"}</button>{youtubePreviewOpen && <div className="youtube-editor-preview"><iframe title="Preview selected wedding soundtrack clip" src={buildYouTubeEmbedUrl(validYouTubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, true)} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><small>Preview starts at {i.music_start_seconds ?? 0}s and {i.music_end_seconds ? `ends at ${i.music_end_seconds}s` : "plays to the end"}.</small></div>}</>}<button type="button" className="youtube-clear" onClick={() => { patch({ music_url: "", music_start_seconds: 0, music_end_seconds: 60 }); setYoutubePreviewOpen(false); }}>Remove background music</button></div>
           <div className="template-swatches">
             <button type="button" onClick={() => patch({ theme: '#f8eee8', accent: '#8c3948', template: 'royal' })}><i style={{ background: '#f8eee8' }}/><i style={{ background: '#8c3948' }}/>Royal rose</button>
             <button type="button" onClick={() => patch({ theme: '#fff5ef', accent: '#bd796d', template: 'blush' })}><i style={{ background: '#fff5ef' }}/><i style={{ background: '#bd796d' }}/>Blush</button>
