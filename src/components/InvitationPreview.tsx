@@ -5,7 +5,8 @@ import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Music2, Pause, Play, Copy, Check } from 'lucide-react';
+import { Heart, Flower2, Sparkles, CalendarPlus, MapPin, Pause, Play, Copy, Check } from 'lucide-react';
+import { buildYouTubeEmbedUrl, parseYouTubeVideoId } from '../lib/youtube';
 import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
 import UnionScene from './UnionScene';
@@ -66,15 +67,13 @@ function downloadCalendar(i: Invitation) {
 
 export default function InvitationPreview({ invitation: i, compact = false, onRSVP }: Props) {
   const template = ['royal', 'blush', 'minimal', 'marigold', 'palace', 'sacred', 'garden', 'elephant', 'sacred-union', 'rajwada'].includes(i.template) ? i.template : 'royal';
-  const audioRef = useRef<HTMLAudioElement>(null);
   const previewRef = useRef<HTMLElement>(null);
-  const [musicPlaying, setMusicPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
   const hasLocation = Boolean(i.venue || i.address);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
-  const youtubeId = (() => { try { const url = new URL(i.music_url); if (url.hostname === 'youtu.be') return url.pathname.slice(1).split('/')[0] || ''; if (['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(url.hostname)) return url.pathname === '/watch' ? url.searchParams.get('v') || '' : url.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/)?.[1] || ''; } catch { return ''; } return ''; })();
-  const youtubeEmbedUrl = youtubeId ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(youtubeId) + '?autoplay=1&playsinline=1&rel=0&start=' + Math.max(0, i.music_start_seconds || 0) + (i.music_end_seconds > 0 ? '&end=' + Math.max((i.music_start_seconds || 0) + 1, i.music_end_seconds) : '') : '';
+  const youtubeId = parseYouTubeVideoId(i.music_url);
+  const youtubeEmbedUrl = youtubeId ? buildYouTubeEmbedUrl(youtubeId, i.music_start_seconds ?? 0, i.music_end_seconds ?? 60, true) : '';
   useLayoutEffect(() => {
     if (compact || !opened || template === 'rajwada') return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -181,12 +180,6 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     }, root);
     return () => media.revert();
   }, [i.id, compact, opened, template]);
-  async function toggleMusic() {
-    const audio = audioRef.current;
-    if (!audio || !i.music_url) return;
-    if (musicPlaying) { audio.pause(); setMusicPlaying(false); return; }
-    try { await audio.play(); setMusicPlaying(true); } catch { setMusicPlaying(false); }
-  }
   async function copyHashtag() {
     if (!i.hashtag) return;
     try { await navigator.clipboard.writeText(i.hashtag); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setCopied(false); }
