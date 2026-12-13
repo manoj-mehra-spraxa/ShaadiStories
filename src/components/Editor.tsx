@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Trash2, Save, Eye, Globe, ArrowLeft } from 'lucide-react';
+import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw } from 'lucide-react';
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
 import { uid, saveInvitation } from '../lib/data';
@@ -31,6 +31,8 @@ export default function Editor({ initial, onBack, onSaved }: {
   const [preview, setPreview] = useState(false);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
+  const [previewWidth, setPreviewWidth] = useState(360);
+  const [previewRevision, setPreviewRevision] = useState(0);
   const patch = (p: Partial<Invitation>) => setI(v => ({ ...v, ...p }));
   const patchEvent = (id: string, p: Partial<EventItem>) =>
     setI(v => ({ ...v, events: v.events.map(event => event.id === id ? { ...event, ...p } : event) }));
@@ -143,8 +145,16 @@ export default function Editor({ initial, onBack, onSaved }: {
         {msg && <p className="status-note" role="status">{msg}</p>}
       </section>
       <section className="preview-stage">
-        <div className="preview-toolbar"><span><Eye size={15}/> Live preview</span><span>Mobile invitation</span></div>
-        <div className="phone-frame"><InvitationPreview invitation={i} compact/></div>
+        <div className="preview-toolbar">
+          <span><Eye size={15}/> Live preview</span>
+          <div className="preview-controls" role="group" aria-label="Preview size">
+            <button type="button" className={previewWidth === 320 ? 'active' : ''} aria-pressed={previewWidth === 320} onClick={() => setPreviewWidth(320)}>Small</button>
+            <button type="button" className={previewWidth === 360 ? 'active' : ''} aria-pressed={previewWidth === 360} onClick={() => setPreviewWidth(360)}>Default</button>
+            <button type="button" className={previewWidth === 400 ? 'active' : ''} aria-pressed={previewWidth === 400} onClick={() => setPreviewWidth(400)}>Large</button>
+            <button type="button" className="preview-reset" onClick={() => setPreviewRevision(v => v + 1)} aria-label="Restart invitation preview"><RotateCcw size={14}/></button>
+          </div>
+        </div>
+        <div className="phone-frame" style={{maxWidth: previewWidth}}><InvitationPreview key={i.id + '-' + previewRevision} invitation={i} compact/></div>
       </section>
     </div>
   </div>;
