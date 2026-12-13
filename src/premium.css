@@ -790,3 +790,16 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .youtube-player-footer a{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 13px;border:1px solid #e4d5c7;border-radius:999px;color:#692c40;font-size:12px;font-weight:700;text-decoration:none}
 .youtube-player-footer a:focus-visible{outline:3px solid #b68d58;outline-offset:3px}
 @media(max-width:680px){.youtube-player-wrap{padding:10px;margin:12px 0}.youtube-player-wrap iframe{min-height:0}.youtube-player-footer{align-items:flex-start;flex-direction:column;gap:5px}}
+
+.music-library{display:grid;gap:12px;margin-top:8px}
+.music-library-results{display:grid;gap:8px;max-height:340px;overflow:auto}
+.music-library-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e8ddd2;border-radius:12px;background:#fffdf9}
+.music-library-result>div{display:grid;gap:4px;min-width:0}
+.music-library-result b,.music-selected b{font-size:13px;color:#382c2b}
+.music-library-result span,.music-selected span{font-size:11px;color:#766b6b}
+.music-library-result button{flex:none;min-height:40px;padding:8px 12px;border:1px solid #d9c3b7;border-radius:999px;background:#fff;color:#692c40;font-size:12px;font-weight:700}
+.music-selected{display:grid;gap:5px;padding:12px;border:1px solid #cdb69f;border-radius:12px;background:#fffaf2}
+.music-selected a,.music-attribution a{color:#692c40;font-size:12px;text-decoration:underline}
+.music-attribution{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto;color:#766b6b;font-size:11px;text-align:center}
+.music-library-result button:focus-visible,.music-library button:focus-visible{outline:3px solid #b68d58;outline-offset:3px}
+@media(max-width:600px){.music-library-result{align-items:flex-start}.music-library-result button{min-height:44px}}
