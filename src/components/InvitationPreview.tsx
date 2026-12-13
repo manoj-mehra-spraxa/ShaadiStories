@@ -10,6 +10,8 @@ import Countdown from './Countdown';
 import ThreeDecor from './ThreeDecor';
 import UnionScene from './UnionScene';
 import RajwadaInvitation from './RajwadaInvitation';
+import YouTubeAudio, { type YouTubeAudioHandle } from './YouTubeAudio';
+import { parseYouTubeVideoId } from '../lib/youtube';
 
 type Props = { invitation: Invitation; compact?: boolean; onRSVP?: () => void };
 
@@ -73,7 +75,9 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const audioRef = useRef<HTMLAudioElement>(null);
   const [audioNeedsTap, setAudioNeedsTap] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
-  const usesLibraryTrack = Boolean(i.music_track_url);
+  const youtubeRef = useRef<YouTubeAudioHandle>(null);
+  const youtubeId = i.music_source === 'youtube' ? parseYouTubeVideoId(i.music_url) : null;
+  const usesLibraryTrack = !youtubeId && Boolean(i.music_track_url);
   useLayoutEffect(() => {
     if (compact || !opened || template === 'rajwada') return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -187,11 +191,17 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
   function openInvitation() {
     setOpened(true);
+    // Browsers only allow sound after a tap, so music starts when the envelope is opened.
+    youtubeRef.current?.play();
     if (usesLibraryTrack && audioRef.current) void audioRef.current.play().then(() => { setAudioNeedsTap(false); setAudioPlaying(true); }).catch(() => { setAudioNeedsTap(true); setAudioPlaying(false); });
   }
   const controls = <>
       <div className="invite-interactions">
         {i.wedding_date && <button className="invite-action" onClick={() => downloadCalendar(i)}><CalendarPlus size={15}/> Save the date</button>}
+        {youtubeId && opened && <button type="button" className="invite-action" onClick={() => {
+          if (audioPlaying) youtubeRef.current?.pause();
+          else youtubeRef.current?.play();
+        }}>{audioPlaying ? <Pause size={15}/> : <Play size={15}/>} {audioPlaying ? 'Pause music' : 'Play wedding music'}</button>}
         {usesLibraryTrack && opened && <button type="button" className="invite-action" onClick={() => {
           const audio = audioRef.current;
           if (!audio) return;
@@ -276,6 +286,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
     <div className="invite-bottom-ornament" aria-hidden="true"><span>✦</span><i/><span>{template === 'marigold' ? '✿' : '❀'}</span><i/><span>✦</span></div>
     </>}
     </div>
+    {youtubeId && <YouTubeAudio key={youtubeId} ref={youtubeRef} videoId={youtubeId} start={i.music_start_seconds || 0} end={i.music_end_seconds || 0} onPlayingChange={setAudioPlaying}/>}
     {usesLibraryTrack && <audio ref={audioRef} src={i.music_track_url} preload="none" loop aria-label="Wedding background music" onPlay={() => { setAudioPlaying(true); setAudioNeedsTap(false); }} onPause={() => setAudioPlaying(false)} onError={() => { setAudioPlaying(false); setAudioNeedsTap(true); }} />}
   </article>;
 }

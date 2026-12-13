@@ -16,9 +16,10 @@ export function parseYouTubeVideoId(value: string): string | null {
   } catch { return null; }
 }
 
-export function buildYouTubeEmbedUrl(videoId: string, startSeconds = 0, endSeconds = 0, autoplay = false): string {
-  const params = new URLSearchParams({ playsinline: '1', rel: '0', start: String(Math.max(0, Math.floor(startSeconds))) });
-  if (endSeconds > 0) params.set('end', String(Math.max(Math.floor(startSeconds) + 1, Math.floor(endSeconds))));
-  if (autoplay) params.set('autoplay', '1');
+export function buildYouTubeEmbedUrl(videoId: string, startSeconds = 0, endSeconds = 0): string {
+  const start = Math.max(0, Math.floor(startSeconds));
+  // enablejsapi lets the invitation control playback with postMessage.
+  const params = new URLSearchParams({ enablejsapi: '1', playsinline: '1', controls: '0', rel: '0', start: String(start), origin: window.location.origin });
+  if (endSeconds > start) params.set('end', String(Math.floor(endSeconds)));
   return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
 }

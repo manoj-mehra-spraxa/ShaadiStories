@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Music2, Check } from 'lucide-react';
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
+import { parseYouTubeVideoId } from '../lib/youtube';
 import { uid, saveInvitation } from '../lib/data';
 import { supabase } from '../lib/supabase';
 
@@ -66,6 +67,7 @@ export default function Editor({ initial, onBack, onSaved }: {
       return;
     }
     if (i.music_track_url && !/^https:\/\//i.test(i.music_track_url)) { setMsg('Please select a valid HTTPS music track.'); setTab('style'); return; }
+    if (i.music_source === 'youtube' && i.music_url && !parseYouTubeVideoId(i.music_url)) { setMsg('Please paste a valid YouTube video link.'); setTab('style'); return; }
     if (publish && !i.wedding_date) {
       setMsg('Add your wedding date before publishing.');
       setTab('details');
@@ -163,6 +165,20 @@ export default function Editor({ initial, onBack, onSaved }: {
           </select></label>
           <label>Paper color<div className="color-row"><input type="color" value={i.theme} onChange={e => patch({ theme: e.target.value })}/><span>{i.theme}</span></div></label>
           <label>Accent color<div className="color-row"><input type="color" value={i.accent} onChange={e => patch({ accent: e.target.value })}/><span>{i.accent}</span></div></label>
+          <div className="youtube-music-editor">
+            <div className="youtube-music-heading"><Music2 size={19}/><div><b>YouTube song</b><small>Only the sound plays on your invitation, starting when a guest taps to open it.</small></div></div>
+            <label>YouTube video link<input type="url" inputMode="url" value={i.music_source === 'youtube' ? i.music_url : ''} placeholder="https://youtu.be/…" onChange={e => {
+              const url = e.target.value;
+              patch({ music_url: url, music_source: url ? 'youtube' : 'library', music_track_url: '', music_track_title: '', music_track_artist: '', music_track_provider: '', music_track_region: '', music_track_attribution: '', music_track_license: '', music_track_license_url: '', music_track_page_url: '', ...(i.music_source !== 'youtube' ? { music_start_seconds: 0, music_end_seconds: 0 } : {}) });
+            }}/></label>
+            {i.music_source === 'youtube' && i.music_url && <>
+              <span className={`youtube-url-status ${parseYouTubeVideoId(i.music_url) ? 'valid' : 'invalid'}`} role="status">{parseYouTubeVideoId(i.music_url) ? 'Link looks good. Open the preview envelope to hear it.' : 'This is not a YouTube video link.'}</span>
+              <div className="youtube-trim-grid">
+                <label>Start at (seconds)<input type="number" min={0} value={i.music_start_seconds} onChange={e => patch({ music_start_seconds: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}/></label>
+                <label>End at (0 = full song)<input type="number" min={0} value={i.music_end_seconds} onChange={e => patch({ music_end_seconds: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}/></label>
+              </div>
+            </>}
+          </div>
           <div className="youtube-music-editor music-library-editor">
             <div className="youtube-music-heading"><Music2 size={19}/><div><b>Wedding music library</b><small>Search Hindi, Punjabi, Haryanvi, Kumaoni, Garhwali and Pahadi recordings across open music sources.</small></div></div>
             <div className="music-library">
