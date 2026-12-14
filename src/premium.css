@@ -890,3 +890,25 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
  .invite-preview .invite-sleeve,.invite-sleeve .sleeve-seal,.invite-sleeve .sleeve-names,.invite-sleeve .sleeve-sheen{transition:none;transform:none}
  .invite-sleeve.is-opening,.invite-sleeve.is-opening *{animation:none!important}
 }
+
+/* ── Alive pass: split-text reveals, scroll-lit statement, ritual marquee, magnetic CTAs ── */
+.hero h1 [class*="-mask"],.section-intro h2 [class*="-mask"],.features-copy h2 [class*="-mask"],.closing-cta h2 [class*="-mask"]{padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 em,.section-intro h2 em,.features-copy h2 em,.closing-cta h2 em{background:linear-gradient(currentColor,currentColor) 0 92%/0 1px no-repeat}
+.is-revealed em{animation:em-underline 1s .35s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes em-underline{to{background-size:100% 1px}}
+.atelier-band h2 div{will-change:opacity}
+
+.ritual-marquee{overflow:hidden;padding:clamp(48px,8vw,96px) 0;background:#fcfaf6;border-block:1px solid #e9e0d7}
+.ritual-marquee .marquee-row{display:flex;align-items:center;gap:clamp(18px,3vw,40px);width:max-content;white-space:nowrap;font:500 clamp(48px,9vw,128px)/1.05 'Playfair Display',serif;letter-spacing:-.02em;color:#692c40;will-change:transform}
+.ritual-marquee .marquee-row.outline{font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1px #b68d58}
+.ritual-marquee .marquee-row i{flex:none;width:clamp(10px,1.2vw,16px);aspect-ratio:1;border-radius:2px;background:#b68d58;transform:rotate(45deg)}
+.ritual-marquee .marquee-row span{transition:color .3s ease,-webkit-text-stroke-color .3s ease}
+@media(hover:hover){.ritual-marquee .marquee-row span:hover{color:#b68d58}.ritual-marquee .marquee-row.outline span:hover{color:#692c40;-webkit-text-stroke-color:transparent}}
+
+.hero-actions .primary-btn,.closing-cta .light-btn,.features-copy .primary-btn{will-change:transform}
+
+@media(prefers-reduced-motion:reduce){
+ .hero h1 em,.section-intro h2 em,.features-copy h2 em,.closing-cta h2 em{animation:none;background-size:100% 1px}
+ .ritual-marquee .marquee-row{transform:none!important}
+}
+.atelier-band h2{color:#fffaf4}
