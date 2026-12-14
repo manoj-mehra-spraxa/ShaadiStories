@@ -1,5 +1,5 @@
 import type { Invitation } from '../types';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
@@ -55,6 +55,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   const previewRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [opening, setOpening] = useState(false);
   const hasLocation = Boolean(i.venue || i.address)
 
   const one = i.couple_one || 'Your Name'
@@ -120,9 +121,25 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([i.venue,i.address].filter(Boolean).join(', '))}`;
   function openInvitation() {
-    setOpened(true);
+    if (opening) return;
     // Browsers only allow sound after a tap, so music starts when the envelope is opened.
     youtubeRef.current?.play();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setOpened(true); return; }
+    setOpening(true);
+    window.setTimeout(() => setOpened(true), 640);
+  }
+  // Mouse-only tilt and light sheen; written straight to CSS vars so it never re-renders.
+  function tiltSleeve(e: ReactPointerEvent<HTMLButtonElement>) {
+    if (e.pointerType !== 'mouse' || opening) return;
+    const el = e.currentTarget, r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--rx', `${(0.5 - y) * 6}deg`);
+    el.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
+    el.style.setProperty('--gx', `${x * 100}%`);
+    el.style.setProperty('--gy', `${y * 100}%`);
+  }
+  function resetSleeve(e: ReactPointerEvent<HTMLButtonElement>) {
+    ['--rx', '--ry', '--gx', '--gy'].forEach(v => e.currentTarget.style.removeProperty(v));
   }
   const controls = <>
       <div className="invite-interactions">
@@ -135,7 +152,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       {onRSVP && <button className="invite-rsvp" onClick={onRSVP}>Kindly reply · RSVP</button>}
   </>;
   return <article ref={previewRef} className={`invite-preview design-${template} ${compact ? 'compact' : ''} ${opened ? 'is-opened' : ''}`} style={{ '--paper': i.theme, '--accent': i.accent } as CSSProperties}>
-    {!opened && <button className='invite-sleeve' type='button' onClick={openInvitation} aria-label={`Open the wedding invitation of ${one} and ${two}`}>
+    {!opened && <button className={`invite-sleeve ${opening ? 'is-opening' : ''}`} type='button' onClick={openInvitation} onPointerMove={tiltSleeve} onPointerLeave={resetSleeve} aria-label={`Open the wedding invitation of ${one} and ${two}`}>
       <span className='sleeve-window'><img src={coverSrc} alt='' loading='eager' decoding='async'/></span>
       <span className='sleeve-seal' aria-hidden='true'>{initial(one)}<i>&</i>{initial(two)}</span>
       <span className='sleeve-kicker'>You’re invited to the wedding of</span>
@@ -143,6 +160,7 @@ export default function InvitationPreview({ invitation: i, compact = false, onRS
       <span className='sleeve-family'>{i.family_line || 'Together with their families'}</span>
       <span className='sleeve-date'>{dateLabel(i.wedding_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'A day to remember')}{i.venue ? `, ${i.venue}` : ''}</span>
       <span className='sleeve-hint'>Tap to open</span>
+      <span className='sleeve-sheen' aria-hidden='true'/>
     </button>}
     <div className='invitation-content'>
     {template === 'rajwada' ? <RajwadaInvitation invitation={i} compact={compact} opened={opened} actions={controls}/> : <>

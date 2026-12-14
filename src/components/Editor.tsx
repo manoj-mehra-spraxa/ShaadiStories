@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Plus, Trash2, Save, Eye, Globe, ArrowLeft, RotateCcw, Music2 } from 'lucide-react';
 import type { EventItem, Invitation } from '../types';
 import InvitationPreview from './InvitationPreview';
@@ -169,7 +169,7 @@ export default function Editor({ initial, onBack, onSaved }: {
         </div>}
         {msg && <p className="status-note" role="status">{msg}</p>}
       </section>
-      <section className="preview-stage">
+      <section className="preview-stage" style={{ '--accent': i.accent, '--paper': i.theme } as CSSProperties}>
         <div className="preview-toolbar">
           <span><Eye size={15}/> Live preview</span>
           <div className="preview-controls" role="group" aria-label="Preview size">
@@ -180,6 +180,7 @@ export default function Editor({ initial, onBack, onSaved }: {
           </div>
         </div>
         <div className="phone-frame" style={{maxWidth: previewWidth}}><InvitationPreview key={i.id + '-' + previewRevision} invitation={i} compact/></div>
+        <p className="preview-hint">Tap the card to open it, as your guests will. <RotateCcw size={12} aria-hidden="true"/> replays the opening.</p>
       </section>
     </div>
   </div>;
